@@ -340,3 +340,43 @@
 0885141c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
 08850a9c	verified	10 settings	passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped
 08851430	done	10 settings	passes on to a system function; not reached in the replay and not callable safely with test values
+088048e0	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08819c18	done	11 steps	works on float registers, which the test can neither set nor read; ran in 20000 direct calls without a difference
+0881a590	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0881a5b8	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0881a914	done	11 steps	works on float registers, which the test can neither set nor read; ran in 20000 direct calls without a difference
+0881bb64	done	11 steps	works on float registers, which the test can neither set nor read; ran in 20000 direct calls without a difference
+08829a7c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08829a8c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0882aa68	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0882ac88	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0883b92c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0883b93c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0883b94c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0883cc88	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0884a7e0	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0884b424	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08858a1c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0885c8d4	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863254	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863260	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863294	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+088632f8	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863304	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863310	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0886331c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863328	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863334	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863340	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0886334c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863358	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08863364	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08867360	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0886736c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08867378	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0886749c	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+08867d20	done	11 steps	passes on to a system function (delete a memory pool); not reached in the replay and not callable safely with test values
+0886c168	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0886c284	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0886c3b4	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
+0886c3c0	verified	11 steps	20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean
