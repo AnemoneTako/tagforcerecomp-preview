@@ -19,6 +19,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Wrappers that pass the call on to another function (sound, music, movies, files, models, packs, network), and a few engine settings | [wrappers.cpp](wrappers.cpp), [small.h](small.h) | 40 |
 | Engine settings: one word read or stored at a fixed address, engine block addresses, short steps that pass the call on | [settings.cpp](settings.cpp), [small.h](small.h) | 45 |
 | Sound commands for fixed sound groups, network settings, small decimal-number helpers, the draw clear values, comparisons | [steps.cpp](steps.cpp), [small.h](small.h) | 40 |
+| Short steps on movie, card, module and sound objects, vector setters, hooks swapped and settings cleared | [fields.cpp](fields.cpp), [small.h](small.h) | 38 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -309,3 +310,22 @@ Checked:
 - Marked "done", not "verified":
   - the three float helpers, because the test can neither set nor read float registers;
   - `NetHoldDelete`, because it deletes a system memory pool and is never reached.
+
+## Object fields ([fields.cpp](fields.cpp), [small.h](small.h))
+
+Short steps on engine objects:
+- the movie reader and the video and sound queues (attach, start, free room);
+- card pictures and lists (loaded mark, table address, drawing, clearing, the top list count, whether card information is shown);
+- modules (compare, add or remove a user);
+- sound (heap reserve and free, music play and fade, data addresses, list start, random seed, mute flag).
+
+Also: 2D, 3D and colour setters, float "absolute" and "not a number", hooks that are installed and give back the previous
+one, video memory reset, and the 96 request flags.
+
+Checked:
+- A test-only plugin filled every setting with random values and caught every BOOT destination with a hook, then made
+  20,000 random calls, each function at least 482 times. The hash was the same with the swaps on, skipped and under
+  `TF_DECOMP_VERIFY` (`155d8110403a5b6f`), and a deliberate mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  23 of the 38 are reached in it.
+- The two float helpers are marked "done", because the test can neither set nor read float registers.

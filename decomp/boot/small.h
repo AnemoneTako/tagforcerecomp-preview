@@ -157,6 +157,45 @@ constexpr uint32_t NetSyncSetMode = off(0x0886C168);
 constexpr uint32_t NetLocalRecord = off(0x0886C284);
 constexpr uint32_t NetPeerCount = off(0x0886C3B4);
 constexpr uint32_t NetPeerSelf = off(0x0886C3C0);
+/* batch 12 (fields.cpp) */
+constexpr uint32_t MovieReaderAttach = off(0x0884E724);
+constexpr uint32_t MovieSoundFree = off(0x0885022C);
+constexpr uint32_t MoviePictureFree = off(0x088513B4);
+constexpr uint32_t CardPictureLoaded = off(0x08851B08);
+constexpr uint32_t CardPictureTable = off(0x088522E0);
+constexpr uint32_t CardListDraw = off(0x08852668);
+constexpr uint32_t ModuleCompare = off(0x088572BC);
+constexpr uint32_t ModuleAddRef = off(0x088572CC);
+constexpr uint32_t ModuleRelease = off(0x088572DC);
+constexpr uint32_t SoundHeapAlloc = off(0x08862F50);
+constexpr uint32_t SoundHeapFree = off(0x08862F60);
+constexpr uint32_t MusicFade = off(0x0886323C);
+constexpr uint32_t FloatAbsBits = off(0x08809F38);
+constexpr uint32_t FloatIsNan = off(0x0880A028);
+constexpr uint32_t Vec2NegZero = off(0x0881A5C8);
+constexpr uint32_t Vec3Set = off(0x0881AB1C);
+constexpr uint32_t Vec3Zero = off(0x0881AB50);
+constexpr uint32_t Vec4SetXyz = off(0x0881B25C);
+constexpr uint32_t ColorSetRgb = off(0x0881D2E0);
+constexpr uint32_t TextureHookASwap = off(0x0882BD08);
+constexpr uint32_t TextureHookBSwap = off(0x0882BD1C);
+constexpr uint32_t GraphicsFlipHookSwap = off(0x08834C6C);
+constexpr uint32_t VideoMemoryReset = off(0x088355F8);
+constexpr uint32_t RequestFlagsClear = off(0x08840238);
+constexpr uint32_t RequestFlag = off(0x08840264);
+constexpr uint32_t CardTopCount = off(0x0884BA50);
+constexpr uint32_t MovieReaderStart = off(0x0884E734);
+constexpr uint32_t MovieSetMemory = off(0x0884EFDC);
+constexpr uint32_t MovieVideoClear = off(0x0885091C);
+constexpr uint32_t CardListClear = off(0x08852654);
+constexpr uint32_t CardListDrawPair = off(0x088529A4);
+constexpr uint32_t CardInfoIsActive = off(0x088589D8);
+constexpr uint32_t SoundDataPointer18 = off(0x0885BF00);
+constexpr uint32_t SoundDataPointer10 = off(0x0885BF14);
+constexpr uint32_t SoundListInit = off(0x0885C114);
+constexpr uint32_t SoundRandomSeed = off(0x08860874);
+constexpr uint32_t SoundIsMuted = off(0x08863228);
+constexpr uint32_t MusicPlay = off(0x0886326C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -215,4 +254,20 @@ constexpr uint32_t kNetPeerCount = 0x08E26FEC;    /* how many players are connec
 constexpr uint32_t kNetPeerSelf = 0x08E26FF0;     /* this console's player number */
 constexpr uint32_t kNetLocalRecord = 0x08E3B8E0;  /* this console's player record */
 constexpr uint32_t kNetSyncMode = 0x08E3C1F8;     /* the network sync mode */
+/* batch 12: more engine settings (fields.cpp) */
+constexpr uint32_t kCardTopList = 0x088ED718;      /* pointer to the card list block (+40: the list, its first halfword is the count) */
+constexpr uint32_t kTextureHookA = 0x08901C28;     /* texture set hook A */
+constexpr uint32_t kTextureHookB = 0x08901C2C;     /* texture set hook B */
+constexpr uint32_t kGraphicsFlipHook = 0x08903914; /* called when the screen buffers swap */
+constexpr uint32_t kVideoMemoryStart = 0x08903918; /* the first free video memory address */
+constexpr uint32_t kVideoMemoryNext = 0x0890391C;  /* the next free video memory address */
+constexpr uint32_t kRequestFlags = 0x08A653B8;     /* 96 request flag bytes */
+constexpr uint32_t kMovieMemoryB = 0x08BEF774;     /* the movie player's memory: second value */
+constexpr uint32_t kMovieMemoryA = 0x08BEF778;     /* the movie player's memory: first value */
+constexpr uint32_t kCardList = 0x08BF07BC;         /* the card list state (68 bytes) */
+constexpr uint32_t kCardInfoMode = 0x08BF0D36;     /* the card information screen's mode (halfword; 2 = shown) */
+constexpr uint32_t kSoundRandomA = 0x08C21880;     /* the sound random seed (two copies) */
+constexpr uint32_t kSoundRandomB = 0x08C21884;
+constexpr uint32_t kSoundFlags = 0x08C265B8;       /* sound flags (bit 0: muted) */
+constexpr uint32_t kSoundHeap = 0x08C265BC;        /* the sound memory heap */
 }  // namespace boot
