@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 3, todo 1854, verified 251 (of 2108).
+Totals: done 4, todo 1769, verified 335 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -200,7 +200,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0880CDD4` | CurrentLibraryState | clib.cpp | verified | 01 clib | replay identical on/off; TF_DECOMP_VERIFY clean in replay and direct-call test |
 | `0880CDFC` | IsSpace | clib.cpp | verified | 01 clib | replay identical on/off; TF_DECOMP_VERIFY clean in replay and direct-call test |
 | `0880CE24` |  |  | todo |  |  |
-| `0880CEC4` |  |  | todo |  |  |
+| `0880CEC4` | LocaleInfo | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0880CED0` |  |  | todo |  |  |
 | `0880CF10` |  |  | todo |  |  |
 | `0880CF34` |  |  | todo |  |  |
@@ -636,8 +636,8 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `088209B4` |  |  | todo |  |  |
 | `08820A14` |  |  | todo |  |  |
 | `08820A74` |  |  | todo |  |  |
-| `08820E14` |  |  | todo |  |  |
-| `08820E20` |  |  | todo |  |  |
+| `08820E14` | PostEffectGet | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `08820E20` | PostEffectSet | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08820E2C` |  |  | todo |  |  |
 | `08822F70` |  |  | todo |  |  |
 | `08822FD0` |  |  | todo |  |  |
@@ -756,8 +756,8 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882AA90` | FileStubStart | small.cpp | verified | 08 small | verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped |
 | `0882AA98` |  |  | todo |  |  |
 | `0882AB10` |  |  | todo |  |  |
-| `0882ABD4` |  |  | todo |  |  |
-| `0882ABE0` |  |  | todo |  |  |
+| `0882ABD4` | CameraClear | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `0882ABE0` | CameraGet | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0882ABEC` |  |  | todo |  |  |
 | `0882AC88` |  |  | todo |  |  |
 | `0882AC98` |  |  | todo |  |  |
@@ -768,10 +768,10 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882AE60` |  |  | todo |  |  |
 | `0882AE88` |  |  | todo |  |  |
 | `0882AF88` |  |  | todo |  |  |
-| `0882B090` |  |  | todo |  |  |
+| `0882B090` | LightSetAmbient | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882B09C` |  |  | todo |  |  |
 | `0882B20C` |  |  | todo |  |  |
-| `0882B318` |  |  | todo |  |  |
+| `0882B318` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882B324` |  |  | todo |  |  |
 | `0882B528` |  |  | todo |  |  |
 | `0882B5E4` |  |  | todo |  |  |
@@ -782,8 +782,8 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882BE30` |  |  | todo |  |  |
 | `0882BED8` |  |  | todo |  |  |
 | `0882BFA8` |  |  | todo |  |  |
-| `0882C0BC` |  |  | todo |  |  |
-| `0882C0C8` |  |  | todo |  |  |
+| `0882C0BC` | TmsAlloc | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0882C0C8` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0882C0D0` |  |  | todo |  |  |
 | `0882C194` |  |  | todo |  |  |
 | `0882C1D4` |  |  | todo |  |  |
@@ -791,7 +791,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882C6B0` |  |  | todo |  |  |
 | `0882C758` | ModelAnimationIndex | small.cpp | verified | 08 small | not reached in replay; 10000 direct calls: same results with swaps on and skipped, TF_DECOMP_VERIFY clean |
 | `0882C760` |  |  | todo |  |  |
-| `0882C7BC` |  |  | todo |  |  |
+| `0882C7BC` | ModelSetTgma | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882C7C8` |  |  | todo |  |  |
 | `0882CA60` |  |  | todo |  |  |
 | `0882CC28` |  |  | todo |  |  |
@@ -801,11 +801,11 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882CC9C` | ModelGetMask | small.cpp | verified | 08 small | not reached in replay; 10000 direct calls: same results with swaps on and skipped, TF_DECOMP_VERIFY clean |
 | `0882CCA4` |  |  | todo |  |  |
 | `0882CD88` |  |  | todo |  |  |
-| `0882CDDC` |  |  | todo |  |  |
+| `0882CDDC` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0882CDE4` |  |  | todo |  |  |
-| `0882CE28` |  |  | todo |  |  |
+| `0882CE28` | ModelStencilEnd | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0882CE30` |  |  | todo |  |  |
-| `0882D404` |  |  | todo |  |  |
+| `0882D404` | ModelOutlineEnd | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882D410` |  |  | todo |  |  |
 | `0882D534` |  |  | todo |  |  |
 | `0882D600` |  |  | todo |  |  |
@@ -817,12 +817,12 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882E484` |  |  | todo |  |  |
 | `0882E88C` |  |  | todo |  |  |
 | `0882E954` |  |  | todo |  |  |
-| `0882E9B4` |  |  | todo |  |  |
+| `0882E9B4` | FileReadSimple | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882E9C0` |  |  | todo |  |  |
 | `0882E9D8` |  |  | todo |  |  |
 | `0882EAD0` |  |  | todo |  |  |
 | `0882EBEC` |  |  | todo |  |  |
-| `0882EC04` |  |  | todo |  |  |
+| `0882EC04` | FileMakePath | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0882EC0C` |  |  | todo |  |  |
 | `0882ECD4` |  |  | todo |  |  |
 | `0882ED0C` |  |  | todo |  |  |
@@ -835,7 +835,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882F024` |  |  | todo |  |  |
 | `0882F048` |  |  | todo |  |  |
 | `0882F088` |  |  | todo |  |  |
-| `0882F2CC` |  |  | todo |  |  |
+| `0882F2CC` | FileCompareSector | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882F2D8` |  |  | todo |  |  |
 | `0882F34C` |  |  | todo |  |  |
 | `0882F4F8` |  |  | todo |  |  |
@@ -843,7 +843,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882F660` |  |  | todo |  |  |
 | `0882F730` |  |  | todo |  |  |
 | `0882F750` |  |  | todo |  |  |
-| `0882F80C` |  |  | todo |  |  |
+| `0882F80C` | FileClose | wrappers.cpp | verified | 09 wrappers | passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped |
 | `0882F814` |  |  | todo |  |  |
 | `0882F8B4` |  |  | todo |  |  |
 | `0882F914` | ScriptGetWord28 | small.cpp | verified | 08 small | not reached in replay; 10000 direct calls: same results with swaps on and skipped, TF_DECOMP_VERIFY clean |
@@ -853,11 +853,11 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0882FAC0` |  |  | todo |  |  |
 | `0882FB88` |  |  | todo |  |  |
 | `0882FC4C` |  |  | todo |  |  |
-| `0882FC8C` |  |  | todo |  |  |
+| `0882FC8C` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0882FC94` |  |  | todo |  |  |
-| `0882FCC8` |  |  | todo |  |  |
+| `0882FCC8` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882FCD4` |  |  | todo |  |  |
-| `0882FD6C` |  |  | todo |  |  |
+| `0882FD6C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0882FD78` |  |  | todo |  |  |
 | `0882FDF0` |  |  | todo |  |  |
 | `0882FE30` |  |  | todo |  |  |
@@ -893,8 +893,8 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08833238` |  |  | todo |  |  |
 | `088333A0` |  |  | todo |  |  |
 | `08833430` |  |  | todo |  |  |
-| `08833530` |  |  | todo |  |  |
-| `08833538` |  |  | todo |  |  |
+| `08833530` | PackFindEntry | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `08833538` | PackFindData | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08833540` |  |  | todo |  |  |
 | `088335CC` |  |  | todo |  |  |
 | `08833600` |  |  | todo |  |  |
@@ -913,8 +913,8 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08833E88` |  |  | todo |  |  |
 | `08833FC4` |  |  | todo |  |  |
 | `088340B0` |  |  | todo |  |  |
-| `088340D4` |  |  | todo |  |  |
-| `088340E0` |  |  | todo |  |  |
+| `088340D4` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `088340E0` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `088340EC` |  |  | todo |  |  |
 | `08834160` |  |  | todo |  |  |
 | `088341B4` |  |  | todo |  |  |
@@ -927,9 +927,9 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08834B04` |  |  | todo |  |  |
 | `08834BC0` |  |  | todo |  |  |
 | `08834C6C` |  |  | todo |  |  |
-| `08834C80` |  |  | todo |  |  |
+| `08834C80` | GimReset | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08834C8C` |  |  | todo |  |  |
-| `08834D34` |  |  | todo |  |  |
+| `08834D34` | GimSetTexture | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08834D3C` |  |  | todo |  |  |
 | `08834DF0` |  |  | todo |  |  |
 | `08835028` |  |  | todo |  |  |
@@ -941,7 +941,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `088355F8` |  |  | todo |  |  |
 | `0883560C` |  |  | todo |  |  |
 | `08835658` |  |  | todo |  |  |
-| `088357AC` |  |  | todo |  |  |
+| `088357AC` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `088357B8` |  |  | todo |  |  |
 | `088357D0` |  |  | todo |  |  |
 | `088357E8` |  |  | todo |  |  |
@@ -949,9 +949,9 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0883599C` |  |  | todo |  |  |
 | `08835A04` |  |  | todo |  |  |
 | `08835C98` |  |  | todo |  |  |
-| `08835D34` |  |  | todo |  |  |
+| `08835D34` | MatrixCommit | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08835D40` |  |  | todo |  |  |
-| `08835DD4` |  |  | todo |  |  |
+| `08835DD4` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08835DDC` |  |  | todo |  |  |
 | `08835E74` |  |  | todo |  |  |
 | `08835F00` |  |  | todo |  |  |
@@ -974,7 +974,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0883655C` |  |  | todo |  |  |
 | `088365CC` |  |  | todo |  |  |
 | `08836600` |  |  | todo |  |  |
-| `08836614` |  |  | todo |  |  |
+| `08836614` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08836620` |  |  | todo |  |  |
 | `0883670C` |  |  | todo |  |  |
 | `0883677C` |  |  | todo |  |  |
@@ -1004,24 +1004,24 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08838704` |  |  | todo |  |  |
 | `08838920` |  |  | todo |  |  |
 | `0883895C` |  |  | todo |  |  |
-| `08838B6C` |  |  | todo |  |  |
+| `08838B6C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08838B78` |  |  | todo |  |  |
 | `08838BF8` |  |  | todo |  |  |
 | `08838C4C` |  |  | todo |  |  |
 | `08838C74` |  |  | todo |  |  |
 | `08838C94` |  |  | todo |  |  |
-| `08838D9C` |  |  | todo |  |  |
+| `08838D9C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08838DA8` |  |  | todo |  |  |
 | `08838DF4` |  |  | todo |  |  |
 | `08838E50` |  |  | todo |  |  |
 | `08838F9C` |  |  | todo |  |  |
 | `08839098` |  |  | todo |  |  |
 | `088391B0` |  |  | todo |  |  |
-| `088391DC` |  |  | todo |  |  |
-| `088391E8` |  |  | todo |  |  |
+| `088391DC` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `088391E8` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `088391F4` |  |  | todo |  |  |
-| `08839214` |  |  | todo |  |  |
-| `08839220` |  |  | todo |  |  |
+| `08839214` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `08839220` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0883922C` |  |  | todo |  |  |
 | `088392D4` |  |  | todo |  |  |
 | `088394BC` |  |  | todo |  |  |
@@ -1095,7 +1095,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0883BE5C` |  |  | todo |  |  |
 | `0883BE7C` |  |  | todo |  |  |
 | `0883BEB8` |  |  | todo |  |  |
-| `0883BF24` |  |  | todo |  |  |
+| `0883BF24` | ScriptWakeMain | settings.cpp | verified | 10 settings | passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped |
 | `0883BF30` |  |  | todo |  |  |
 | `0883C084` |  |  | todo |  |  |
 | `0883C0A0` |  |  | todo |  |  |
@@ -1114,24 +1114,24 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0883CAD0` |  |  | todo |  |  |
 | `0883CAF8` |  |  | todo |  |  |
 | `0883CB5C` |  |  | todo |  |  |
-| `0883CC7C` |  |  | todo |  |  |
+| `0883CC7C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0883CC88` |  |  | todo |  |  |
 | `0883CC98` |  |  | todo |  |  |
 | `0883CCD4` |  |  | todo |  |  |
 | `0883CD0C` |  |  | todo |  |  |
-| `0883CD44` |  |  | todo |  |  |
-| `0883CD50` |  |  | todo |  |  |
-| `0883CD5C` |  |  | todo |  |  |
+| `0883CD44` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CD50` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CD5C` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0883CD64` |  |  | todo |  |  |
 | `0883CD88` |  |  | todo |  |  |
-| `0883CE54` |  |  | todo |  |  |
-| `0883CE60` |  |  | todo |  |  |
-| `0883CE6C` |  |  | todo |  |  |
-| `0883CE78` |  |  | todo |  |  |
-| `0883CE84` |  |  | todo |  |  |
-| `0883CE90` |  |  | todo |  |  |
-| `0883CE9C` |  |  | todo |  |  |
-| `0883CEA8` |  |  | todo |  |  |
+| `0883CE54` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CE60` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CE6C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CE78` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CE84` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CE90` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CE9C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883CEA8` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0883CEB4` |  |  | todo |  |  |
 | `0883D11C` |  |  | todo |  |  |
 | `0883D14C` |  |  | todo |  |  |
@@ -1139,10 +1139,10 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0883D298` |  |  | todo |  |  |
 | `0883D30C` |  |  | todo |  |  |
 | `0883D3E8` |  |  | todo |  |  |
-| `0883D64C` |  |  | todo |  |  |
+| `0883D64C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0883D658` |  |  | todo |  |  |
-| `0883D68C` |  |  | todo |  |  |
-| `0883D698` |  |  | todo |  |  |
+| `0883D68C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
+| `0883D698` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0883D6A4` |  |  | todo |  |  |
 | `0883D70C` | SystemSaveSize | small.cpp | verified | 08 small | verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped |
 | `0883D714` |  |  | todo |  |  |
@@ -1158,7 +1158,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0883DA7C` |  |  | todo |  |  |
 | `0883DA9C` |  |  | todo |  |  |
 | `0883DDB4` |  |  | todo |  |  |
-| `0883DE34` |  |  | todo |  |  |
+| `0883DE34` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0883DE3C` |  |  | todo |  |  |
 | `0883DEAC` |  |  | todo |  |  |
 | `0883DED8` |  |  | todo |  |  |
@@ -1227,12 +1227,12 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0883F400` |  |  | todo |  |  |
 | `0883F480` |  |  | todo |  |  |
 | `0883F4C4` |  |  | todo |  |  |
-| `0883F4EC` |  |  | todo |  |  |
+| `0883F4EC` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0883F4F8` |  |  | todo |  |  |
 | `0883F7B0` |  |  | todo |  |  |
 | `0883F7D4` |  |  | todo |  |  |
 | `0883F7F4` |  |  | todo |  |  |
-| `0883F814` |  |  | todo |  |  |
+| `0883F814` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0883F820` |  |  | todo |  |  |
 | `0883F844` |  |  | todo |  |  |
 | `0883F86C` |  |  | todo |  |  |
@@ -1319,8 +1319,8 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08843A04` |  |  | todo |  |  |
 | `08843AA0` | FadeColour | window_layout.cpp | verified | window path | captures matched with swaps on/off (earlier work) |
 | `08843B00` |  |  | todo |  |  |
-| `08843D8C` |  |  | todo |  |  |
-| `08843D98` |  |  | todo |  |  |
+| `08843D8C` | FontTextReset | settings.cpp | verified | 10 settings | enters the C library text converter; reached in a full replay, same screenshots with the swap on and skipped |
+| `08843D98` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08843DA0` |  |  | todo |  |  |
 | `08843DC0` |  |  | todo |  |  |
 | `08843F88` |  |  | todo |  |  |
@@ -1421,10 +1421,10 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0884B140` |  |  | todo |  |  |
 | `0884B1A0` |  |  | todo |  |  |
 | `0884B424` |  |  | todo |  |  |
-| `0884B434` |  |  | todo |  |  |
+| `0884B434` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0884B43C` |  |  | todo |  |  |
 | `0884B46C` |  |  | todo |  |  |
-| `0884B4AC` |  |  | todo |  |  |
+| `0884B4AC` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0884B4B8` |  |  | todo |  |  |
 | `0884B4F8` |  |  | todo |  |  |
 | `0884B528` |  |  | todo |  |  |
@@ -1520,10 +1520,10 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0884E734` |  |  | todo |  |  |
 | `0884E748` | MovieReaderStop | small.cpp | verified | 08 small | verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped |
 | `0884E750` | MovieReaderState | small.cpp | verified | 08 small | verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped |
-| `0884E758` |  |  | todo |  |  |
+| `0884E758` | MovieReaderSetState | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0884E764` |  |  | todo |  |  |
 | `0884E794` |  |  | todo |  |  |
-| `0884E7EC` |  |  | todo |  |  |
+| `0884E7EC` | MovieReaderFree | wrappers.cpp | verified | 09 wrappers | passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped |
 | `0884E7F4` |  |  | todo |  |  |
 | `0884E818` |  |  | todo |  |  |
 | `0884E83C` |  |  | todo |  |  |
@@ -1535,11 +1535,11 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0884ED1C` |  |  | todo |  |  |
 | `0884EEF4` |  |  | todo |  |  |
 | `0884EF64` |  |  | todo |  |  |
-| `0884EF9C` |  |  | todo |  |  |
+| `0884EF9C` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0884EFA4` |  |  | todo |  |  |
 | `0884EFDC` |  |  | todo |  |  |
 | `0884EFF0` |  |  | todo |  |  |
-| `0884F08C` |  |  | todo |  |  |
+| `0884F08C` | MoviePlayDefault | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0884F094` |  |  | todo |  |  |
 | `0884F858` |  |  | todo |  |  |
 | `0884F944` |  |  | todo |  |  |
@@ -1561,14 +1561,14 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08850274` |  |  | todo |  |  |
 | `0885039C` |  |  | todo |  |  |
 | `08850440` |  |  | todo |  |  |
-| `08850470` |  |  | todo |  |  |
+| `08850470` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `0885047C` |  |  | todo |  |  |
 | `08850594` |  |  | todo |  |  |
 | `088506C4` |  |  | todo |  |  |
 | `088506EC` |  |  | todo |  |  |
 | `08850724` |  |  | todo |  |  |
 | `08850798` |  |  | todo |  |  |
-| `08850838` |  |  | todo |  |  |
+| `08850838` | MovieSeek | wrappers.cpp | verified | 09 wrappers | passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped |
 | `08850840` |  |  | todo |  |  |
 | `08850860` |  |  | todo |  |  |
 | `088508E0` |  |  | todo |  |  |
@@ -1577,13 +1577,13 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08850930` |  |  | todo |  |  |
 | `08850990` |  |  | todo |  |  |
 | `088509D4` |  |  | todo |  |  |
-| `08850A9C` |  |  | todo |  |  |
+| `08850A9C` | MovieVblankHandler | settings.cpp | verified | 10 settings | passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped |
 | `08850AA8` |  |  | todo |  |  |
 | `08850B18` |  |  | todo |  |  |
 | `08850B5C` |  |  | todo |  |  |
 | `08850B98` |  |  | todo |  |  |
 | `08850BC8` |  |  | todo |  |  |
-| `08850BF8` |  |  | todo |  |  |
+| `08850BF8` | MovieSetEvent | wrappers.cpp | verified | 09 wrappers | passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped |
 | `08850C00` |  |  | todo |  |  |
 | `08850C40` |  |  | todo |  |  |
 | `08850C70` |  |  | todo |  |  |
@@ -1602,9 +1602,9 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `088513B4` |  |  | todo |  |  |
 | `088513C4` | MoviePictureCount | small.cpp | verified | 08 small | verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped |
 | `088513CC` |  |  | todo |  |  |
-| `0885141C` |  |  | todo |  |  |
+| `0885141C` | MoviePictureSetState | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08851428` | MoviePictureState | small.cpp | verified | 08 small | verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped |
-| `08851430` |  |  | todo |  |  |
+| `08851430` | MovieClearDelay | settings.cpp | done | 10 settings | passes on to a system function; not reached in the replay and not callable safely with test values |
 | `0885143C` |  |  | todo |  |  |
 | `08851488` |  |  | todo |  |  |
 | `0885160C` |  |  | todo |  |  |
@@ -1690,7 +1690,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08856740` |  |  | todo |  |  |
 | `088569A8` |  |  | todo |  |  |
 | `08856A24` |  |  | todo |  |  |
-| `08856B08` |  |  | todo |  |  |
+| `08856B08` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08856B10` |  |  | todo |  |  |
 | `08856C38` |  |  | todo |  |  |
 | `08856C7C` |  |  | todo |  |  |
@@ -1826,7 +1826,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0885EC20` |  |  | todo |  |  |
 | `0885EC40` |  |  | todo |  |  |
 | `0885EC98` |  |  | todo |  |  |
-| `0885ECF0` |  |  | todo |  |  |
+| `0885ECF0` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0885ECF8` |  |  | todo |  |  |
 | `0885ED14` |  |  | todo |  |  |
 | `0885EDCC` |  |  | todo |  |  |
@@ -1918,16 +1918,16 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08863204` |  |  | todo |  |  |
 | `08863228` |  |  | todo |  |  |
 | `0886323C` |  |  | todo |  |  |
-| `0886324C` |  |  | todo |  |  |
+| `0886324C` | MusicCommand3 | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08863254` |  |  | todo |  |  |
 | `08863260` |  |  | todo |  |  |
 | `0886326C` |  |  | todo |  |  |
 | `08863280` |  |  | todo |  |  |
 | `08863294` |  |  | todo |  |  |
-| `088632A0` |  |  | todo |  |  |
+| `088632A0` | EffectPlayAt | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `088632A8` |  |  | todo |  |  |
-| `088632E8` |  |  | todo |  |  |
-| `088632F0` |  |  | todo |  |  |
+| `088632E8` | MusicStop | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `088632F0` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `088632F8` |  |  | todo |  |  |
 | `08863304` |  |  | todo |  |  |
 | `08863310` |  |  | todo |  |  |
@@ -1938,14 +1938,14 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `0886334C` |  |  | todo |  |  |
 | `08863358` |  |  | todo |  |  |
 | `08863364` |  |  | todo |  |  |
-| `08863370` |  |  | todo |  |  |
-| `08863378` |  |  | todo |  |  |
-| `08863380` |  |  | todo |  |  |
-| `08863388` |  |  | todo |  |  |
-| `08863390` |  |  | todo |  |  |
-| `08863398` |  |  | todo |  |  |
-| `088633A0` |  |  | todo |  |  |
-| `088633A8` |  |  | todo |  |  |
+| `08863370` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `08863378` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `08863380` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `08863388` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `08863390` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `08863398` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `088633A0` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
+| `088633A8` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `088633B0` |  |  | todo |  |  |
 | `088634C4` |  |  | todo |  |  |
 | `0886351C` |  |  | todo |  |  |
@@ -1993,7 +1993,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08866DF4` |  |  | todo |  |  |
 | `08866F38` |  |  | todo |  |  |
 | `088670C8` |  |  | todo |  |  |
-| `08867334` |  |  | todo |  |  |
+| `08867334` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0886733C` |  |  | todo |  |  |
 | `08867360` |  |  | todo |  |  |
 | `0886736C` |  |  | todo |  |  |
@@ -2001,7 +2001,7 @@ Totals: done 3, todo 1854, verified 251 (of 2108).
 | `08867384` |  |  | todo |  |  |
 | `08867444` |  |  | todo |  |  |
 | `0886749C` |  |  | todo |  |  |
-| `088674A8` |  |  | todo |  |  |
+| `088674A8` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `088674B0` |  |  | todo |  |  |
 | `088675AC` |  |  | todo |  |  |
 | `0886766C` |  |  | todo |  |  |

@@ -12,15 +12,15 @@ void regions_store(SwapCtx &x, Regions &out) { out.push_back({x.arg(0), 0x80}); 
 /* answers a fixed number */
 #define ANSWER(Name, function, value)                                                                                    \
     static void swap_##Name(SwapCtx &x) { x.ret(value); }                                                                \
-    static SwapReg reg_##Name({"BOOT." #Name, MODULE, function, swap_##Name, false, nullptr});
+    static SwapReg reg_##Name({"BOOT." #Name, MODULE, function, swap_##Name, true, nullptr});
 /* does nothing (r2 untouched) */
 #define NOTHING(Name, function)                                                                                          \
     static void swap_##Name(SwapCtx &) {}                                                                                \
-    static SwapReg reg_##Name({"BOOT." #Name, MODULE, function, swap_##Name, false, nullptr});
+    static SwapReg reg_##Name({"BOOT." #Name, MODULE, function, swap_##Name, true, nullptr});
 /* answers the word at a field of the object given */
 #define FIELD(Name, function, offset)                                                                                    \
     static void swap_##Name(SwapCtx &x) { x.ret(x.at<uint32_t>(x.arg(0) + (offset))); }                                  \
-    static SwapReg reg_##Name({"BOOT." #Name, MODULE, function, swap_##Name, false, nullptr});
+    static SwapReg reg_##Name({"BOOT." #Name, MODULE, function, swap_##Name, true, nullptr});
 /* stores the second argument in a field of the object given (r2 untouched) */
 #define STORE(Name, function, offset)                                                                                    \
     static void swap_##Name(SwapCtx &x) { x.at<uint32_t>(x.arg(0) + (offset)) = x.arg(1); }                              \

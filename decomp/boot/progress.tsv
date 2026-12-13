@@ -255,3 +255,88 @@
 088513c4	verified	08 small	verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped
 08851428	verified	08 small	verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped
 0885c10c	verified	08 small	verify clean in a long replay; 10000 direct calls: same results with swaps on and skipped
+0882c0c8	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0882cddc	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0882ce28	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0882ec04	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0882f80c	verified	09 wrappers	passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped
+0882fc8c	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08833530	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08833538	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08834d34	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08835dd4	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0883cd5c	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0883de34	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08843d98	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0884b434	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0884e7ec	verified	09 wrappers	passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped
+0884ef9c	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0884f08c	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08850838	verified	09 wrappers	passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped
+08850bf8	verified	09 wrappers	passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped
+08856b08	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0885ecf0	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0886324c	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+088632a0	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+088632e8	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+088632f0	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08863370	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08863378	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08863380	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08863388	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08863390	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08863398	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+088633a0	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+088633a8	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08867334	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+088674a8	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0880cec4	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08820e14	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+08820e20	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0882abd4	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0882abe0	verified	09 wrappers	20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped
+0882b318	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882fcc8	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882fd6c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+088340d4	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+088340e0	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+088357ac	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08836614	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08838b6c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08838d9c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+088391dc	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+088391e8	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08839214	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08839220	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883cc7c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883cd44	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883cd50	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883ce54	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883ce60	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883ce6c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883ce78	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883ce84	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883ce90	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883ce9c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883cea8	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883d64c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883d68c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883d698	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883f4ec	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883f814	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0884b4ac	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08850470	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882b090	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882c0bc	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882c7bc	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882d404	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882e9b4	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0882f2cc	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08834c80	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08835d34	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0883bf24	verified	10 settings	passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped
+08843d8c	verified	10 settings	enters the C library text converter; reached in a full replay, same screenshots with the swap on and skipped
+0884e758	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+0885141c	verified	10 settings	20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean
+08850a9c	verified	10 settings	passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped
+08851430	done	10 settings	passes on to a system function; not reached in the replay and not callable safely with test values
