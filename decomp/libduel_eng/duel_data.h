@@ -79,6 +79,7 @@ constexpr uint32_t kDuelGlobal7D478 = 0x09F7D478, kDuelGlobal7D47C = 0x09F7D47C;
 constexpr uint32_t kDuelGlobal77880 = 0x09F77880;         /* set before the duel; meaning not settled (random seed or setup mode) */
 constexpr uint32_t kDuelSetupValue228Offset = 0x228;
 constexpr uint32_t kDuelSetupValue228 = kDuelGlobal77880 + kDuelSetupValue228Offset; /* meaning not mapped */
+constexpr uint32_t kDuelSetupValue10 = 0x09F77890;         /* setup word at +0x10; meaning not mapped */
 constexpr uint32_t kLocalPlayer = 0x09F77884;             /* the player shown at the bottom (the human) */
 constexpr uint32_t kPlayerControlTypes = 0x09F77888;      /* one word per player: 0 human, 1 CPU, 2 and 3 other controllers */
 constexpr uint32_t kPlayerDuelDeckBuffers = 0x09F77894;   /* 0x108-byte duel deck buffers, one per player */
