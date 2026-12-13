@@ -94,3 +94,91 @@ static void swap_DrawMessage(SwapCtx &x) {
     x.ret(ehsys::SetColor(x, cursor, 0xFFFFFFFF));
 }
 static SwapReg reg_DrawMessage({"libconv_machine.DrawMessage", MODULE, fn::DrawMessage, swap_DrawMessage});
+
+static void swap_Draw(SwapCtx &x) {
+    constexpr uint32_t kBlack = 0xFF000000;
+    constexpr uint32_t kAllClearFlags = 0x17;
+    constexpr uint32_t kLidSelectionActive = 0x01;
+    constexpr uint32_t kLidDrawGate = 0x10;
+    constexpr uint32_t kFlashHintMask = 0x04;
+
+    ConversionRuntimeState &state = runtimeState(x);
+    if (state.lidState & kLidSelectionActive) {
+        x.ret(x.callNid(nid::UnknownCfa64443));
+        return;
+    }
+
+    uint32_t list = ehsys::BeginList(x, 0);
+    list = ehsys::SetClearColor(x, list, kBlack);
+    list = ehsys::SetClearDepth(x, list, 0);
+    list = ehsys::SetClearStencil(x, list, 0);
+    list = ehsys::Clear(x, list, kAllClearFlags);
+    list = x.callNid(nid::EndList, list);
+
+    if (state.flowState == 0) {
+        x.ret(x.callNid(nid::EndList, list));
+        return;
+    }
+    if (state.lidState & kLidDrawGate) {
+        x.callNid(nid::UnknownC1f72ef5);
+        x.ret(x.callNid(nid::EndList, list));
+        return;
+    }
+
+    list = ehsys::BeginList(x, 1);
+    list = ehsys::EnableState(x, list, 9);
+    list = ehsys::EnableState(x, list, 4);
+    list = ehsys::SetTextureFunction(x, list, 0, 1);
+    list = ehsys::SetTextureFilter(x, list, 0, 0);
+    list = ehsys::SetBlend(x, list, 0, 2, 3, 0, 0);
+    list = ehsys::DisableState(x, list, 1);
+
+    list = x.callLocal(fn::DrawCards, list);
+    list = x.callLocal(fn::DrawBackground, list);
+    constexpr uint32_t kBackgroundAnimations[] = {0, 1, 2, 3, 5};
+    for (uint32_t animation : kBackgroundAnimations)
+        list = x.callLocal(fn::DrawAnimation, list, animation);
+    list = x.callLocal(fn::DrawMachine, list);
+    list = x.callLocal(fn::DrawMessage, list);
+    list = x.callNid(nid::EndList, list);
+
+    x.callLocal(fn::Begin3D);
+    x.callNid(nid::MatrixMode, 2);
+    x.callLocal(fn::DrawLid);
+
+    if (state.flowState == 3) {
+        const uint32_t cards = kConversionRuntimeState + offsetof(ConversionRuntimeState, flyingCards);
+        for (int32_t i = 0; i < (int32_t)state.selectedCardCount; ++i)
+            x.callLocal(fn::DrawCard3D, cards + i * sizeof(FlyingCard));
+    } else if (state.flowState == 4 || state.flowState == 5) {
+        if (state.unknown6C60[0]) {
+            list = ehsys::BeginList(x, 2);
+            list = x.callLocal(fn::DrawDim, list, state.unknown6C60[0]);
+            x.callNid(nid::EndList, list);
+        }
+        x.callLocal(fn::DrawResult3D);
+    }
+
+    list = ehsys::BeginList(x, 4);
+    list = ehsys::EnableState(x, list, 9);
+    list = ehsys::EnableState(x, list, 4);
+    list = ehsys::SetTextureFunction(x, list, 0, 1);
+    list = ehsys::SetTextureFilter(x, list, 0, 0);
+    list = ehsys::SetBlend(x, list, 0, 2, 3, 0, 0);
+    list = ehsys::DisableState(x, list, 1);
+    if (state.flowState == 5) {
+        list = x.callLocal(fn::DrawName, list, state.nameX, 221);
+        if (state.flashFadeFlags & kFlashHintMask)
+            list = x.callLocal(fn::DrawHint, list);
+    }
+    constexpr uint32_t kForegroundAnimations[] = {6, 7, 8};
+    for (uint32_t animation : kForegroundAnimations)
+        list = x.callLocal(fn::DrawAnimation, list, animation);
+    list = x.callNid(nid::EndList, list);
+
+    GuestStack cursor(x, sizeof(uint32_t));
+    x.at<uint32_t>(cursor.addr()) = list;
+    ehsys::DrawFade(x, cursor.addr());
+    x.ret(x.callNid(nid::EndList, x.at<uint32_t>(cursor.addr())));
+}
+static SwapReg reg_Draw({"libconv_machine.Draw", MODULE, fn::Draw, swap_Draw});

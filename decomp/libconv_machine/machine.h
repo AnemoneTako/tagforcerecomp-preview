@@ -173,6 +173,7 @@ struct Card3DState {
     uint32_t unknown000C;
     int32_t unknown0010;
 };
+static_assert(sizeof(Card3DState) == 20, "card 3D state size");
 static_assert(offsetof(Card3DState, unknown0010) == 0x10, "card 3D state offset");
 
 struct Result3DState {
@@ -256,6 +257,7 @@ static_assert(offsetof(ConversionRuntimeState, flash) == 0x6475, "runtime flash 
 static_assert(offsetof(ConversionRuntimeState, flashFadeFlags) == 0x6476, "runtime flash fade flags offset");
 static_assert(offsetof(ConversionRuntimeState, flyingCards) == 0x6478, "runtime flying card array offset");
 static_assert(offsetof(ConversionRuntimeState, output) == 0x6C48, "runtime output pose offset");
+static_assert(offsetof(ConversionRuntimeState, unknown6C60) == 0x6C60, "runtime result flags offset");
 static_assert(sizeof(ConversionRuntimeState) == 0x6C64, "conversion runtime state size");
 
 constexpr uint32_t kPackResources = 0x08F0513C;
@@ -286,7 +288,7 @@ constexpr uint32_t kPackLoadFlags = kPackLoadState + offsetof(PackLoadState, fla
 constexpr uint32_t kGraphicsLightA = kPackLoadState + 0xCB0;
 constexpr uint32_t kGraphicsLightB = kPackLoadState + 0xC74;
 constexpr uint32_t kConversionRuntimeState = 0x09500000;
-constexpr uint32_t kResult3DState = kConversionRuntimeState + 0x6C48;
+constexpr uint32_t kResult3DState = kConversionRuntimeState + offsetof(ConversionRuntimeState, output);
 constexpr uint32_t kSoundScene = 336;
 constexpr uint32_t kPackDevice = 3;
 
