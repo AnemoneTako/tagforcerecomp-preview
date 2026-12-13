@@ -357,6 +357,42 @@ constexpr uint32_t SaveDecksClear = off(0x0883E5F0);
 constexpr uint32_t SoundMuteOn = off(0x088631E4);
 constexpr uint32_t SoundMuteOff = off(0x08863204);
 constexpr uint32_t Vec2PairZero = off(0x0881B994);
+/* batch 18 (chains.cpp) */
+constexpr uint32_t FontGetBytePair = off(0x08844770);
+constexpr uint32_t StoreIfNotNegative = off(0x08856D68);
+constexpr uint32_t StoreIfPositive = off(0x08856D84);
+constexpr uint32_t Vec3Negate = off(0x0881AD18);
+constexpr uint32_t ZeroToBlockEnd = off(0x088391F4);
+constexpr uint32_t CardTableHalf = off(0x0884A5A4);
+constexpr uint32_t SoundTableWord = off(0x0885C238);
+constexpr uint32_t SaveEntryByte0 = off(0x0883EF28);
+constexpr uint32_t SaveEntryName = off(0x0883EFC4);
+constexpr uint32_t SaveEntryByte1Low = off(0x0883EF98);
+constexpr uint32_t SaveConfigBit3 = off(0x0883F300);
+constexpr uint32_t CardData = off(0x0884B4F8);
+constexpr uint32_t CardByte3Mask = off(0x0884B528);
+constexpr uint32_t CardTableA = off(0x0884B558);
+constexpr uint32_t CardTableB = off(0x0884B5B4);
+constexpr uint32_t CardField4HighSmall = off(0x0884C0D8);
+constexpr uint32_t SaveItemByte1 = off(0x0883DEAC);
+constexpr uint32_t SaveItemBit0 = off(0x0883E234);
+constexpr uint32_t SaveItemByte2 = off(0x0883E43C);
+constexpr uint32_t SaveDeckSlot = off(0x0883FD60);
+constexpr uint32_t SaveByteHigh = off(0x088402C8);
+constexpr uint32_t SoundCueByte0 = off(0x0885BF4C);
+constexpr uint32_t SoundCueByte2 = off(0x0885BF74);
+constexpr uint32_t SoundCueByte7 = off(0x0885BFE0);
+constexpr uint32_t NetLocalSetByte0 = off(0x0886C2E4);
+constexpr uint32_t NetLocalSetByte1 = off(0x0886C318);
+constexpr uint32_t SoundHeapSet = off(0x08862E78);
+constexpr uint32_t SoundHeapRestore = off(0x08862EAC);
+constexpr uint32_t SystemInfoCopy = off(0x088518DC);
+constexpr uint32_t MovieQueueCall = off(0x08850440);
+constexpr uint32_t NetStartCall = off(0x08866638);
+constexpr uint32_t CardInfoOpen = off(0x088589EC);
+constexpr uint32_t TextBoxReset = off(0x08849AD8);
+constexpr uint32_t ModuleChainCall = off(0x08857760);
+constexpr uint32_t TextureLookupCall = off(0x0882AC98);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -461,4 +497,10 @@ constexpr uint32_t kDrawFour = 0x08903F28;         /* four drawing values stored
 constexpr uint32_t kScriptThreadTable = 0x08903F9C; /* script thread records, 12 bytes each */
 constexpr uint32_t kScriptThreadIndex = 0x08903FFC; /* the current script thread's index */
 constexpr uint32_t kDrawListSlots = 0x08903E94;    /* draw list starts, one word per layer */
+/* batch 18 (chains.cpp) */
+constexpr uint32_t kCardHalfTable = 0x088ED430;    /* 352 halfwords, one per card group */
+constexpr uint32_t kSoundHeapSaved = 0x08C265C0;   /* the sound heap value put back by SoundHeapRestore */
+constexpr uint32_t kNetStarted = 0x08E26620;       /* set to 1 when the network start call is made */
+constexpr uint32_t kNetStartArg = 0x08E2663C;      /* the value passed to the network start call */
+constexpr uint32_t kNetLocalChanged = 0x08E3C1F4;  /* set to 1 when the console's own record is changed */
 }  // namespace boot
