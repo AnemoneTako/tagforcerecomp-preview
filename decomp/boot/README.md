@@ -21,6 +21,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Sound commands for fixed sound groups, network settings, small decimal-number helpers, the draw clear values, comparisons | [steps.cpp](steps.cpp), [small.h](small.h) | 40 |
 | Short steps on movie, card, module and sound objects, vector setters, hooks swapped and settings cleared | [fields.cpp](fields.cpp), [small.h](small.h) | 38 |
 | Vector and colour setters, file helpers, the font object's settings, sound and network resets | [objects.cpp](objects.cpp), [small.h](small.h) | 27 |
+| Small stack-frame wrappers: save data parts, C library steps, movie, sound and network steps | [frames.cpp](frames.cpp), [small.h](small.h) | 36 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -348,3 +349,21 @@ Checked:
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
 - The 3x3 trace is marked "done", because the test can't read float registers. The functions that use the vector unit
   or the system clock are left for a later batch.
+
+## Small stack frames ([frames.cpp](frames.cpp), [small.h](small.h))
+
+Many short functions open a 16-byte stack frame, keep the return address in it, call one or two other functions and
+adjust the answer. `framed()` does exactly that, so the stack and the return address are the same as in the game.
+- Save data parts: 0883D698 answers the save data block; these add the offset of one part (name, duel records, decks,
+  configuration, deck slots, deck names) or read the partner count.
+- C library steps (clean-up, locale, formatted input), movie control and disc steps, sound object checks.
+- Small field steps: audio output settings, sound faders and callbacks, a picture time slot, card picture close, the
+  network transfer setup and this console's record bytes.
+
+Checked:
+- The direct-call plugin hooks all 13 destinations, and the save data hook answers a scratch address. It made 20,000
+  random calls, each function at least 512 times. The hash was the same with the swaps on, skipped and under
+  `TF_DECOMP_VERIFY` (`857a40a12419a61b`), and a deliberate mistake changed the hash (it spread to all of them, because the game itself uses that function before the test starts).
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+- The first try of the picture time slot reused r4 after changing it, and the full replay crashed. The fix keeps the
+  arguments in local values first.

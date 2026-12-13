@@ -224,6 +224,43 @@ constexpr uint32_t FontSetLineExtra = off(0x08846D1C);
 constexpr uint32_t FontLineExtra = off(0x08846D34);
 constexpr uint32_t FontCursorX = off(0x0884823C);
 constexpr uint32_t FontCursorY = off(0x08848254);
+/* batch 14 (frames.cpp) */
+constexpr uint32_t AudioOutputInit = off(0x08850CA0);
+constexpr uint32_t CardPictureIsCompressed = off(0x088524E4);
+constexpr uint32_t ModuleLoadById = off(0x08856E28);
+constexpr uint32_t FadeIsDone = off(0x08857454);
+constexpr uint32_t SoundCallbacksClear = off(0x0885C258);
+constexpr uint32_t LibcCleanupWith = off(0x0880C2EC);
+constexpr uint32_t LibcLocale = off(0x0880CF10);
+constexpr uint32_t LibcScanWith = off(0x08815284);
+constexpr uint32_t Vec4NegZero = off(0x0881B2B0);
+constexpr uint32_t ParticleVelocityConst = off(0x08828010);
+constexpr uint32_t ViewEnd = off(0x0882ACD4);
+constexpr uint32_t ModelBoneCopy = off(0x0882CC28);
+constexpr uint32_t FileIsCompressed = off(0x0882F004);
+constexpr uint32_t SaveName = off(0x0883D748);
+constexpr uint32_t SaveDuelRecords = off(0x0883D9C4);
+constexpr uint32_t SaveDuelRecordsMore = off(0x0883DA7C);
+constexpr uint32_t SaveDecks = off(0x0883E534);
+constexpr uint32_t SavePartnerCount = off(0x0883E8E8);
+constexpr uint32_t SaveConfig = off(0x0883F0DC);
+constexpr uint32_t SaveDeckSlots = off(0x0883F7D4);
+constexpr uint32_t SaveDeckNames = off(0x0883F7F4);
+constexpr uint32_t MovieControlAbort = off(0x0884F9A4);
+constexpr uint32_t MovieDiscEnd = off(0x08850840);
+constexpr uint32_t MovieVideoReset = off(0x088508E0);
+constexpr uint32_t MoviePictureSetTime = off(0x08851314);
+constexpr uint32_t CardPictureClose = off(0x08851B18);
+constexpr uint32_t SoundDataPointerC = off(0x0885BEE4);
+constexpr uint32_t SoundObjectExists = off(0x0885EC20);
+constexpr uint32_t SoundObjectBaseId = off(0x0885ECF8);
+constexpr uint32_t SoundFaderInit = off(0x088600D8);
+constexpr uint32_t SoundFader8Init = off(0x088600F4);
+constexpr uint32_t NetSelfByte0 = off(0x0886C500);
+constexpr uint32_t NetSelfByte1 = off(0x0886C520);
+constexpr uint32_t NetSelfByte2 = off(0x0886C540);
+constexpr uint32_t NetPeerWord = off(0x0886C560);
+constexpr uint32_t NetTransferSetup = off(0x0886C580);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -306,4 +343,11 @@ constexpr uint32_t kSoundChannels = 0x08C263A8;    /* the sound channel state (5
 constexpr uint32_t kNetControlA = 0x08E372E0;      /* two network control values */
 constexpr uint32_t kNetControlB = 0x08E372E4;
 constexpr uint32_t kNetPeerRecords = 0x08E3B4E0;   /* one 256-byte record per player */
+/* batch 14: more settings (frames.cpp) */
+constexpr uint32_t kModuleTable = 0x08BF0800;      /* the module table */
+constexpr uint32_t kFadeTarget = 0x08BF0CD4;       /* the screen fade's target and current step (halfwords) */
+constexpr uint32_t kFadeStep = 0x08BF0CD6;
+constexpr uint32_t kSoundObjects = 0x08C2414C;     /* pointer to the sound object list (+32: the base ids) */
+constexpr uint32_t kNetTransfer = 0x08E3C200;      /* the network transfer setup (4 words) */
+constexpr uint32_t kCompressedPicture = 0x1A4D5043; /* the tag of a compressed card picture */
 }  // namespace boot
