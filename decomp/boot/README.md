@@ -16,6 +16,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Graphics library: setters on the current context, buffers, on/off states, callbacks, pause/resume | [gu_state.cpp](gu_state.cpp), [gu.h](gu.h) | 26 |
 | Graphics library: frame steps: buffers and their swap, sending and calling lists, ending objects, waiting for a signal | [gu_frame.cpp](gu_frame.cpp), [gu.h](gu.h) | 9 |
 | Small one-line functions from across the engine: fixed answers, empty steps, one field read or stored | [small.cpp](small.cpp), [small.h](small.h) | 25 |
+| Wrappers that pass the call on to another function (sound, music, movies, files, models, packs, network), and a few engine settings | [wrappers.cpp](wrappers.cpp), [small.h](small.h) | 40 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -252,3 +253,17 @@ into one field), plus `FloatAbs` and `SoundHandleRelease`. Each address and mean
 Checked: 10,000 random direct calls (on a scratch block of random words, with `r2` randomised before each call) gave the
 same hash with the swaps on, skipped and under `TF_DECOMP_VERIFY`; a deliberate mistake changed it; a long replay with
 verify was clean (13 reached). `FloatAbs` works on float registers, which the test cannot set or read: marked done.
+
+## Wrappers ([wrappers.cpp](wrappers.cpp), [small.h](small.h))
+
+Functions that only pass the call on to another function, often after setting one argument (for example, the music stop
+passes on to the music fade with a time of 0). The macro `PASS` covers the ones that change nothing. The arguments and the
+result pass through unchanged. Also here are the C library's number format table, the screen effect's setting (0x088F8880)
+and the current camera (0x08901A60).
+
+Checked:
+- A test-only plugin caught every destination with a hook that records the arguments arriving and answers a made-up result,
+  then made 20,000 random calls, each function at least 515 times. The hash was the same with the swaps on, skipped and
+  under `TF_DECOMP_VERIFY` (`aec6e69b5d461030`), and a deliberate mistake changed it (`da47dbf8668c45c2`).
+- The four that pass on to system functions (file close and seek, the movie buffer, the movie event flag) cannot be caught
+  that way. They are reached in a full replay, which gave 15 of 15 identical screenshots with the swaps on and skipped.
