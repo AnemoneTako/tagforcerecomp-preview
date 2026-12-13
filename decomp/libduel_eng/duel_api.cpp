@@ -41,6 +41,10 @@ SwapReg reg_GetDuelUnknown3830Value({"libduel_eng.GetDuelUnknown3830Value", MODU
 void swap_GetDuelSetupValue228(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelSetupValue228)); }
 SwapReg reg_GetDuelSetupValue228({"libduel_eng.GetDuelSetupValue228", MODULE, offsetOf(0x09F6240C), swap_GetDuelSetupValue228, true});
 
+/* FUN_09f627a4(): another export that returns the duel setup word at offset 0x228. */
+void swap_GetDuelSetupValue228Alt(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelSetupValue228)); }
+SwapReg reg_GetDuelSetupValue228Alt({"libduel_eng.GetDuelSetupValue228Alt", MODULE, offsetOf(0x09F627A4), swap_GetDuelSetupValue228Alt, true});
+
 /* FUN_09f62600(): whose turn it is (0 or 1). */
 void swap_GetTurnPlayer(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelTurnPlayer)); }
 SwapReg reg_GetTurnPlayer({"libduel_eng.GetTurnPlayer", MODULE, offsetOf(0x09F62600), swap_GetTurnPlayer, true});
