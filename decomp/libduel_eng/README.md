@@ -54,6 +54,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `GetTurnPlayer` / `GetPhase` / `GetTurnNumber` | `FUN_09f62600` / `FUN_09f6260c` / `FUN_09f62644` | Whose turn, the phase number, the turn counter (from 0). |
 | `IsMainPhase` | `FUN_09f62618` | True in phase 2 or 4 (Main 1 / Main 2). |
 | `IsGlobal7D478State3` / `GetGlobal7D47C` | `FUN_09f62650` / `FUN_09f62664` | Two duel-wide words whose meaning is not mapped yet. |
+| `GetDuelGlobal7D4B4` | `FUN_09f62b8c` | Reads the duel global at `0x09F7D4B4`; the US export calls it W624, but its meaning is not mapped. |
 | `SetGlobal77880` / `GetGlobal77880` | `FUN_09f62670` / `FUN_09f6267c` | Store/read `0x09F77880` (random seed or setup mode: not settled). |
 | `SetLocalPlayer` / `GetLocalPlayer` / `GetLocalOpponent` | `FUN_09f62688` / `FUN_09f62694` / `FUN_09f626a0` | The player shown at the bottom, and the other one. |
 | `IsLocalPlayer` / `IsLocalOpponent` | `FUN_09f626b0` / `FUN_09f626c4` | Compare a player with the local player / its opponent. |
@@ -74,6 +75,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelSetupValue228` (`FUN_09f6240c`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
+
+`GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 

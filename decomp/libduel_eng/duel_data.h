@@ -65,6 +65,7 @@ inline FieldCardSlot &fieldCardSlot(SwapCtx &x, uint32_t player, int32_t slot) {
 constexpr uint32_t kDuelGlobal7D4C8 = 0x09F7D4C8, kDuelGlobal7D4D0 = 0x09F7D4D0;
 constexpr uint32_t kDuelGlobal7D460 = 0x09F7D460, kDuelGlobal7D46C = 0x09F7D46C;
 constexpr uint32_t kDuelGlobal7D4A8 = 0x09F7D4A8;
+constexpr uint32_t kDuelGlobal7D4B4 = 0x09F7D4B4; /* meaning not mapped; exported as W624 by the US build */
 constexpr uint32_t kPlayerStateFlagsOffset = 0x11C;   /* word in the player record; bit 1 is read by PlayerStateBit1 */
 /* A growing list: [count at +0, items from +4, 8 bytes each]; the cursor is a separate counter. */
 constexpr uint32_t kCursorCounter = 0x09F7E008, kCursorList = 0x09F7E00C;

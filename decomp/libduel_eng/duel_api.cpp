@@ -72,6 +72,10 @@ SwapReg reg_IsGlobal7D478State3({"libduel_eng.IsGlobal7D478State3", MODULE, offs
 void swap_GetGlobal7D47C(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelGlobal7D47C)); }
 SwapReg reg_GetGlobal7D47C({"libduel_eng.GetGlobal7D47C", MODULE, offsetOf(0x09F62664), swap_GetGlobal7D47C, true});
 
+/* FUN_09f62b8c(): read the unmapped duel global exported as W624 in the US build. */
+void swap_GetDuelGlobal7D4B4(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelGlobal7D4B4)); }
+SwapReg reg_GetDuelGlobal7D4B4({"libduel_eng.GetDuelGlobal7D4B4", MODULE, offsetOf(0x09F62B8C), swap_GetDuelGlobal7D4B4, true});
+
 /* FUN_09f62670(value) / FUN_09f6267c(): store and read global 77880. */
 void swap_SetGlobal77880(SwapCtx &x) { x.at<uint32_t>(kDuelGlobal77880) = x.arg(0); }
 SwapReg reg_SetGlobal77880({"libduel_eng.SetGlobal77880", MODULE, offsetOf(0x09F62670), swap_SetGlobal77880, false,
