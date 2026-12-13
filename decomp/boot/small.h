@@ -196,6 +196,34 @@ constexpr uint32_t SoundListInit = off(0x0885C114);
 constexpr uint32_t SoundRandomSeed = off(0x08860874);
 constexpr uint32_t SoundIsMuted = off(0x08863228);
 constexpr uint32_t MusicPlay = off(0x0886326C);
+/* batch 13 (objects.cpp) */
+constexpr uint32_t MusicPlayFrom = off(0x08863280);
+constexpr uint32_t SoundChannelsReset = off(0x0886363C);
+constexpr uint32_t NetControlReset = off(0x08869284);
+constexpr uint32_t NetPeerRecord = off(0x0886C290);
+constexpr uint32_t Vec2Copy = off(0x0881A5A0);
+constexpr uint32_t Vec2IsZero = off(0x0881A968);
+constexpr uint32_t Vec3NegZero = off(0x0881AB64);
+constexpr uint32_t Vec4Set = off(0x0881B244);
+constexpr uint32_t Vec4Zero = off(0x0881B298);
+constexpr uint32_t Mat3Trace = off(0x0881C150);
+constexpr uint32_t ColorSet = off(0x0881D2C8);
+constexpr uint32_t ColorZero = off(0x0881D31C);
+constexpr uint32_t FileReadAsyncShort = off(0x0882E9C0);
+constexpr uint32_t FileDirectory = off(0x0882EBEC);
+constexpr uint32_t FileIsDiscPath = off(0x0882EFD0);
+constexpr uint32_t FileDecompress = off(0x0882EFE8);
+constexpr uint32_t VideoMemoryUsed = off(0x088357B8);
+constexpr uint32_t GimCheck = off(0x088357D0);
+constexpr uint32_t RequestFlagSet = off(0x0884024C);
+constexpr uint32_t SystemStateDefaultCallbacks = off(0x0884035C);
+constexpr uint32_t FontColor = off(0x088447EC);
+constexpr uint32_t FontSetFlags = off(0x08846A64);
+constexpr uint32_t FontFlags = off(0x08846A7C);
+constexpr uint32_t FontSetLineExtra = off(0x08846D1C);
+constexpr uint32_t FontLineExtra = off(0x08846D34);
+constexpr uint32_t FontCursorX = off(0x0884823C);
+constexpr uint32_t FontCursorY = off(0x08848254);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -270,4 +298,12 @@ constexpr uint32_t kSoundRandomA = 0x08C21880;     /* the sound random seed (two
 constexpr uint32_t kSoundRandomB = 0x08C21884;
 constexpr uint32_t kSoundFlags = 0x08C265B8;       /* sound flags (bit 0: muted) */
 constexpr uint32_t kSoundHeap = 0x08C265BC;        /* the sound memory heap */
+/* batch 13: more settings (objects.cpp) */
+constexpr uint32_t kDiscPathTag = 0x088EC1D0;      /* the first word of a path that is on the disc */
+constexpr uint32_t kFont = 0x088ED190;             /* pointer to the font object (its settings are 0x50000 bytes in) */
+constexpr uint32_t kFileDirectories = 0x08901C90;  /* pointer to the table of directory addresses */
+constexpr uint32_t kSoundChannels = 0x08C263A8;    /* the sound channel state (528 bytes) */
+constexpr uint32_t kNetControlA = 0x08E372E0;      /* two network control values */
+constexpr uint32_t kNetControlB = 0x08E372E4;
+constexpr uint32_t kNetPeerRecords = 0x08E3B4E0;   /* one 256-byte record per player */
 }  // namespace boot

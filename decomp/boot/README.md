@@ -20,6 +20,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Engine settings: one word read or stored at a fixed address, engine block addresses, short steps that pass the call on | [settings.cpp](settings.cpp), [small.h](small.h) | 45 |
 | Sound commands for fixed sound groups, network settings, small decimal-number helpers, the draw clear values, comparisons | [steps.cpp](steps.cpp), [small.h](small.h) | 40 |
 | Short steps on movie, card, module and sound objects, vector setters, hooks swapped and settings cleared | [fields.cpp](fields.cpp), [small.h](small.h) | 38 |
+| Vector and colour setters, file helpers, the font object's settings, sound and network resets | [objects.cpp](objects.cpp), [small.h](small.h) | 27 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -329,3 +330,21 @@ Checked:
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   23 of the 38 are reached in it.
 - The two float helpers are marked "done", because the test can neither set nor read float registers.
+
+## More objects ([objects.cpp](objects.cpp), [small.h](small.h))
+
+- 2D, 3D and 4D vector and colour setters, a 2D zero test, and a 3x3 trace.
+- File helpers: the short form of the asynchronous read, the directory table, the disc path test, and decompression (which
+  keeps one answer on its own small stack frame).
+- Video memory in use, the GIM picture check, setting a request flag, and the default system state callbacks.
+- The font object's settings (colour, flags, extra line space, cursor), which sit 0x50000 bytes into the object.
+- Music play from a position, the sound channel reset, the network control reset, and a player's record.
+
+Checked:
+- A test-only plugin aimed the font and directory pointers at a scratch block, randomised the settings and caught every
+  BOOT destination, then made 20,000 random calls, each function at least 692 times. The hash was the same with the swaps
+  on, skipped and under `TF_DECOMP_VERIFY` (`48d260480388f0b0`); it also covers r4, r5, sp and ra. A deliberate
+  mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+- The 3x3 trace is marked "done", because the test can't read float registers. The functions that use the vector unit
+  or the system clock are left for a later batch.
