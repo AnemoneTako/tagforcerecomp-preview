@@ -79,6 +79,10 @@ SwapReg reg_GetGlobal77880({"libduel_eng.GetGlobal77880", MODULE, offsetOf(0x09F
 void swap_GetDuelSetupValue10(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelSetupValue10)); }
 SwapReg reg_GetDuelSetupValue10({"libduel_eng.GetDuelSetupValue10", MODULE, offsetOf(0x09F62774), swap_GetDuelSetupValue10, true});
 
+/* FUN_09f6278c(): read the duel setup word at offset 0x224; its meaning is not mapped. */
+void swap_GetDuelSetupValue224(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelSetupValue224)); }
+SwapReg reg_GetDuelSetupValue224({"libduel_eng.GetDuelSetupValue224", MODULE, offsetOf(0x09F6278C), swap_GetDuelSetupValue224, true});
+
 /* ---- which player is local, and who controls each side ---- */
 
 /* FUN_09f62688(player) / FUN_09f62694(): store and read the local (bottom-screen) player. */
