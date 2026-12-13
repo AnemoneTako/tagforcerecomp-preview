@@ -261,6 +261,42 @@ constexpr uint32_t NetSelfByte1 = off(0x0886C520);
 constexpr uint32_t NetSelfByte2 = off(0x0886C540);
 constexpr uint32_t NetPeerWord = off(0x0886C560);
 constexpr uint32_t NetTransferSetup = off(0x0886C580);
+/* batch 15 (lookups.cpp) */
+constexpr uint32_t LibcCleanup = off(0x0880C30C);
+constexpr uint32_t Vec3IsZero = off(0x0881AFF8);
+constexpr uint32_t PostEffectClearDepth = off(0x0881FFB0);
+constexpr uint32_t EffectCommandIsNone = off(0x0882AA78);
+constexpr uint32_t EffectFileIsValid = off(0x08833600);
+constexpr uint32_t PadRepeat = off(0x08838C74);
+constexpr uint32_t ScriptRegister = off(0x0883BE5C);
+constexpr uint32_t SaveNextDay = off(0x0883D7C0);
+constexpr uint32_t SaveConfigBits = off(0x0883F168);
+constexpr uint32_t SaveCurrentDeck = off(0x0883F7B0);
+constexpr uint32_t SaveCurrentDeckNext = off(0x0883F820);
+constexpr uint32_t FontSwapLayer = off(0x08843DA0);
+constexpr uint32_t FontFlag1 = off(0x08846AE0);
+constexpr uint32_t FontFlag2 = off(0x08846B4C);
+constexpr uint32_t FontFlag4 = off(0x08846BB8);
+constexpr uint32_t FontFlag8 = off(0x08846C24);
+constexpr uint32_t FontFlag4000 = off(0x08846C90);
+constexpr uint32_t FontFlag8000 = off(0x08846CFC);
+constexpr uint32_t CardLevel = off(0x0884B77C);
+constexpr uint32_t CardAttribute = off(0x0884B7C8);
+constexpr uint32_t CardIconIs3 = off(0x0884C174);
+constexpr uint32_t CardIconIs2 = off(0x0884C198);
+constexpr uint32_t CardAttributeIs9 = off(0x0884C1BC);
+constexpr uint32_t CardAttributeIs6 = off(0x0884C1E0);
+constexpr uint32_t CardAttributeIs7 = off(0x0884C204);
+constexpr uint32_t CardAttributeIs8 = off(0x0884C228);
+constexpr uint32_t CardIs6764 = off(0x0884CE7C);
+constexpr uint32_t CardIs6815 = off(0x0884E648);
+constexpr uint32_t MovieReaderSignalError = off(0x0884E7F4);
+constexpr uint32_t MovieReaderSignalDone = off(0x0884E818);
+constexpr uint32_t MovieSoundPeekTime = off(0x088501A8);
+constexpr uint32_t MoviePicturePeekTime = off(0x08851330);
+constexpr uint32_t SoundEntryByte2 = off(0x0885BC84);
+constexpr uint32_t SoundEntryByte3 = off(0x0885BCA4);
+constexpr uint32_t SoundGroupData = off(0x0885BD70);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -350,4 +386,8 @@ constexpr uint32_t kFadeStep = 0x08BF0CD6;
 constexpr uint32_t kSoundObjects = 0x08C2414C;     /* pointer to the sound object list (+32: the base ids) */
 constexpr uint32_t kNetTransfer = 0x08E3C200;      /* the network transfer setup (4 words) */
 constexpr uint32_t kCompressedPicture = 0x1A4D5043; /* the tag of a compressed card picture */
+/* batch 15: more settings (lookups.cpp) */
+constexpr uint32_t kLibcState = 0x088E9E28;        /* pointer to the C library's state */
+constexpr uint32_t kPadRepeat = 0x08903DB0;        /* the pad repeat bytes (two signed bytes) */
+constexpr uint32_t kScriptCallbacks = 0x08903F7C;  /* the three script callbacks */
 }  // namespace boot
