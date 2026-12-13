@@ -24,6 +24,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Small stack-frame wrappers: save data parts, C library steps, movie, sound and network steps | [frames.cpp](frames.cpp), [small.h](small.h) | 36 |
 | Lookups: card level and attribute tests, font flags, save data fields, sound entries, movie queue peeks | [lookups.cpp](lookups.cpp), [small.h](small.h) | 35 |
 | Bit fields of card data, settings and sound entries; own network record; graphics slot marks | [fields2.cpp](fields2.cpp), [small.h](small.h) | 23 |
+| Small steps: save data parts and copies, vectors, drawing and script tables, font, movie reset, sound mute | [steps.cpp](steps.cpp), [small.h](small.h) | 35 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -398,4 +399,20 @@ Checked:
   data and save data destinations. It made 20,000 random calls, each function at least 822 times. The hash was the same
   with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`ffeea6d7d8a382aa`), and a deliberate mistake changed exactly
   that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+
+## Small steps ([steps.cpp](steps.cpp), [small.h](small.h))
+
+- Save data: settings bytes, the current deck number, deck names, flag bytes, words of the save state, and copies of
+  its parts to and from a buffer (and clearing the deck block).
+- Vectors: copies, "is zero" tests, absolute value, and zeroing two 2D vectors.
+- Drawing and script tables: storing four drawing values, the draw list start per layer, the current script thread's
+  words and its wait.
+- The font's write pointer and two settings bytes, a movie reset, sound mute on and off, and an unaligned word read.
+
+Checked:
+- The direct-call plugin hooked the 9 destinations (save state, deck block, copy, clear, volume and others). It aimed the
+  save state at a scratch block and randomised the drawing, movie, script and sound words. It made 20,000 random calls,
+  each function at least 514 times. The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY`
+  (`b88d8edb1747f90b`), and a deliberate mistake changed exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
