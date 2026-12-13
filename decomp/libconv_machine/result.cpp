@@ -85,7 +85,7 @@ void showCardDetails(SwapCtx &x, ConversionRuntimeState &state, uint32_t stackBa
     const uint32_t cardPicture = x.callLocal(fn::GetResource, kCardPictureResource);
     x.callNid(nid::Unknown50d6f57b, state.currentCardId, cardData, cardPicture);
 
-    if (x.callNidKeepRegs(nid::GetUiMode) != kPspUiMode) {
+    if (x.callNidKeepRegs(nid::GetUiMode) == kPspUiMode) {
         const uint32_t pairs = stackBase + 40;
         ResultResourceBuffers &resources = x.at<ResultResourceBuffers>(pairs);
         for (uint32_t i = 0; i < kCardDetailsResourceCount; ++i) {
@@ -94,22 +94,15 @@ void showCardDetails(SwapCtx &x, ConversionRuntimeState &state, uint32_t stackBa
         }
 
         const uint32_t detailResource = x.callLocal(fn::GetResource, kCardDetailsResource);
-        if (x.callNid(nid::UnknownCbf086d2, detailResource, pairs) != 0) {
-            const uint32_t implicitResourceId = x.c->r[4];
-            const uint32_t resource = x.callLocal(fn::GetResource, implicitResourceId);
-            const uint32_t first = x.callLocal(fn::GetResource, kCardDetailsExtraResource);
-            const uint32_t second = x.callLocal(fn::GetResource, kCardDetailsExtraCompanionResource);
-            x.callNid(nid::UnknownA582a8a9, resource, first, second);
-        }
+        x.callNid(nid::UnknownCbf086d2, detailResource, pairs);
+    } else {
+        const uint32_t resource = x.callLocal(fn::GetResource, kCardDetailsResource);
+        const uint32_t first = x.callLocal(fn::GetResource, kCardDetailsExtraResource);
+        const uint32_t second = x.callLocal(fn::GetResource, kCardDetailsExtraCompanionResource);
+        x.callNid(nid::UnknownA582a8a9, resource, first, second);
     }
 
-    if (x.callNidKeepRegs(nid::Unknown6d6c9b94) == 0) return;
-    if (x.callNidKeepRegs(nid::UnknownB779c0df) == 0) return;
-
-    state.lidState &= (uint8_t)~kLidDetailsBit;
-    ++state.step;
-    x.callNid(nid::FadeFrom, 1, kBlack, 16);
-    if (x.callNidKeepRegs(nid::IsFadeDone) != 0) state.step = kResultReady;
+    x.callNidKeepRegs(nid::Unknown6d6c9b94);
 }
 }  // namespace
 
