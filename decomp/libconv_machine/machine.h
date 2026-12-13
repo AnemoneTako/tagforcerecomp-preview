@@ -209,7 +209,7 @@ struct ConversionRuntimeState {
     uint16_t currentCardId;
     uint8_t glow;
     uint8_t zoom;
-    uint8_t unknown6058[2];
+    uint16_t nameWidth;
     uint16_t nameX;
     uint8_t nameFontWidth;
     uint8_t unknown605D;
@@ -241,6 +241,7 @@ static_assert(offsetof(ConversionRuntimeState, selectedCards) == 0x5F8C, "select
 static_assert(offsetof(ConversionRuntimeState, currentCardId) == 0x6054, "runtime card id offset");
 static_assert(offsetof(ConversionRuntimeState, glow) == 0x6056, "runtime glow offset");
 static_assert(offsetof(ConversionRuntimeState, zoom) == 0x6057, "runtime zoom offset");
+static_assert(offsetof(ConversionRuntimeState, nameWidth) == 0x6058, "runtime result name width offset");
 static_assert(offsetof(ConversionRuntimeState, nameX) == 0x605A, "runtime name position offset");
 static_assert(offsetof(ConversionRuntimeState, nameFontWidth) == 0x605C, "runtime font width offset");
 static_assert(offsetof(ConversionRuntimeState, messageTextLength) == 0x605E, "runtime text length offset");
