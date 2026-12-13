@@ -18,6 +18,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Small one-line functions from across the engine: fixed answers, empty steps, one field read or stored | [small.cpp](small.cpp), [small.h](small.h) | 25 |
 | Wrappers that pass the call on to another function (sound, music, movies, files, models, packs, network), and a few engine settings | [wrappers.cpp](wrappers.cpp), [small.h](small.h) | 40 |
 | Engine settings: one word read or stored at a fixed address, engine block addresses, short steps that pass the call on | [settings.cpp](settings.cpp), [small.h](small.h) | 45 |
+| Sound commands for fixed sound groups, network settings, small decimal-number helpers, the draw clear values, comparisons | [steps.cpp](steps.cpp), [small.h](small.h) | 40 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -288,3 +289,23 @@ Checked:
   destination twice.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   26 of the 45 are reached in it.
+
+## More short steps ([steps.cpp](steps.cpp), [small.h](small.h))
+
+Sound commands for five fixed sound groups (the group ids FEF7–FEFB, each with a "0" form and a "value" form), starting the
+sound thread, network settings (alive, watch, state, sync mode, player count and number), 2D vector helpers that use the float
+registers, the values the screen, depth and stencil buffers are cleared to, two sorting comparisons, and the effect system's
+"remove all" and "pause" requests.
+
+Trap: the game loads an address's upper half rounded up when its lower half is negative (0x08E3C1F8 is loaded as 0x08E40000
+minus 0x3E08). `SET` leaves r3 the same way. `TF_DECOMP_VERIFY` does not compare r3; the direct-call test does.
+
+Checked:
+- A test-only plugin filled every setting with random values and caught every BOOT destination with a hook, then made
+  20,000 random calls, each function at least 470 times. The hash was the same with the swaps on, skipped and under
+  `TF_DECOMP_VERIFY` (`4d0726dd2ac13825`), and a deliberate mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  14 of the 40 are reached in it.
+- Marked "done", not "verified":
+  - the three float helpers, because the test can neither set nor read float registers;
+  - `NetHoldDelete`, because it deletes a system memory pool and is never reached.
