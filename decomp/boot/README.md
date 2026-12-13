@@ -27,6 +27,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Small steps: save data parts and copies, vectors, drawing and script tables, font, movie reset, sound mute | [steps.cpp](steps.cpp), [small.h](small.h) | 35 |
 | Short call chains: card tables, save data entries, sound cues, network record and sound heap setters | [chains.cpp](chains.cpp), [small.h](small.h) | 35 |
 | More call chains: save item bits, deck slot halfwords, C library wrappers, movie status bits, random step, clears | [chains2.cpp](chains2.cpp), [small.h](small.h) | 36 |
+| Third call chain set: save item marks, settings bits, card texts and table entries, sound slots and cues, small checks | [chains3.cpp](chains3.cpp), [small.h](small.h) | 36 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -451,3 +452,24 @@ Checked:
   same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`19fc3f8b4eee832a`), and a deliberate mistake changed
   exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+
+## Third call chain set ([chains3.cpp](chains3.cpp), [small.h](small.h))
+
+- Save data: setting marks in save items, settings bits (low 3, top 2, a 4-bit value) and a save entry byte.
+- Cards: four card text lookups (text number + 500/530/550/570, the empty text for card 0), two card list
+  entries and a card state byte update.
+- Sound: clearing the 16 sound slots, a channel field, a cue pair, an object key and a conditional start.
+- Movie status bit 8, the movie name check, the module table search, the fade step, the pad repeat bytes,
+  this console's network record copy and a network control word.
+- Small checks: 1 or 2, a gzip header, a C library flush, a small block free, a graphics jump write and the font's
+  low-water word.
+
+Checked:
+- The direct-call plugin hooked 17 destinations. It made 20,000 random calls, each function at least 517 times. The
+  hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`322c54cd145e71db`), and a deliberate
+  mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+- Two slips were caught on the way:
+  - The search's compare routine is handed over as a value, so it must stay the game address (not `off()`).
+  - 088486EC lowers its word rather than raising it. Verify could not see this, because the word sits outside the
+    declared regions, but the skip comparison did.
