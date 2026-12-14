@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 11, todo 1109, verified 988 (of 2108).
+Totals: done 11, todo 1104, verified 993 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -655,7 +655,7 @@ Totals: done 11, todo 1109, verified 988 (of 2108).
 | `088237D8` |  |  | todo |  |  |
 | `088238F4` |  |  | todo |  |  |
 | `088239B4` |  |  | todo |  |  |
-| `08823A30` |  |  | todo |  |  |
+| `08823A30` |  |  | verified | 46 chains29 | 20000 direct calls: same results with swaps on and skipped |
 | `08823ABC` |  |  | todo |  |  |
 | `08823B58` |  |  | todo |  |  |
 | `08823BBC` |  |  | todo |  |  |
@@ -1005,7 +1005,7 @@ Totals: done 11, todo 1109, verified 988 (of 2108).
 | `08838920` |  |  | todo |  |  |
 | `0883895C` |  |  | todo |  |  |
 | `08838B6C` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
-| `08838B78` |  |  | todo |  |  |
+| `08838B78` |  |  | verified | 46 chains29 | 20000 direct calls: same results with swaps on and skipped |
 | `08838BF8` |  |  | verified | 22 chains5 | 20000 direct calls: same results with swaps on and skipped, 0 verify mismatches |
 | `08838C4C` |  |  | verified | 20 chains3 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08838C74` |  |  | verified | 15 lookups | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1284,7 +1284,7 @@ Totals: done 11, todo 1109, verified 988 (of 2108).
 | `08840AE8` | AppendWideTextUpTo | clib.cpp | verified | 01 clib | replay identical on/off; TF_DECOMP_VERIFY clean in replay and direct-call test |
 | `08840B3C` | ReverseWideText | clib.cpp | verified | 01 clib | replay identical on/off; TF_DECOMP_VERIFY clean in replay and direct-call test |
 | `08840BB0` |  |  | todo |  |  |
-| `08840C38` |  |  | todo |  |  |
+| `08840C38` |  |  | verified | 46 chains29 | 20000 direct calls: same results with swaps on and skipped |
 | `08840CC0` |  |  | todo |  |  |
 | `08840D6C` |  |  | todo |  |  |
 | `08840E6C` |  |  | todo |  |  |
@@ -1482,7 +1482,7 @@ Totals: done 11, todo 1109, verified 988 (of 2108).
 | `0884CAC8` |  |  | verified | 23 chains6 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0884CB00` |  |  | todo |  |  |
 | `0884CB80` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
-| `0884CBC4` |  |  | todo |  |  |
+| `0884CBC4` |  |  | verified | 46 chains29 | 20000 direct calls: same results with swaps on and skipped |
 | `0884CC38` |  |  | verified | 36 chains19 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0884CC94` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0884CCD8` |  |  | todo |  |  |
@@ -1698,7 +1698,7 @@ Totals: done 11, todo 1109, verified 988 (of 2108).
 | `08856D0C` |  |  | verified | 38 chains21 | 20000 direct calls: same results with swaps on and skipped |
 | `08856D68` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08856D84` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
-| `08856DA0` |  |  | todo |  |  |
+| `08856DA0` |  |  | verified | 46 chains29 | 20000 direct calls: same results with swaps on and skipped |
 | `08856E28` |  |  | verified | 14 frames | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08856E40` |  |  | todo |  |  |
 | `08856F7C` |  |  | verified | 30 chains13 | 20000 direct calls: same results with swaps on, skipped and under verify |

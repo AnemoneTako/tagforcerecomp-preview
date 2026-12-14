@@ -811,6 +811,12 @@ constexpr uint32_t StreamChunkNext = off(0x08852260);
 constexpr uint32_t PickEntryFind = off(0x08859EB0);
 constexpr uint32_t TextureFileBind = off(0x08828E70);
 constexpr uint32_t CommandModeSend = off(0x08839B00);
+/* batch 46 (chains29.cpp) */
+constexpr uint32_t InputRepeatTick = off(0x08838B78);
+constexpr uint32_t NumberToText16 = off(0x08840C38);
+constexpr uint32_t CardInFixedSet = off(0x0884CBC4);
+constexpr uint32_t ModuleTableSetup = off(0x08856DA0);
+constexpr uint32_t ScreenEffectSet = off(0x08823A30);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
