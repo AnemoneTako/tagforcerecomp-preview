@@ -66,6 +66,9 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-ninth call chain set: formatted text drawn in a box (two forms), adding experience with level-ups | [chains39.cpp](chains39.cpp), [small.h](small.h) | 3 |
 | Fortieth call chain set: a fixed set of nine card ids, copying graphics vertices with an offset, copying a table of nine records | [chains40.cpp](chains40.cpp), [small.h](small.h) | 3 |
 | Forty-first call chain set: two more fixed sets of nine card ids, a scene pass started only for kind 5 | [chains41.cpp](chains41.cpp), [small.h](small.h) | 3 |
+| Forty-second call chain set: another fixed set of nine card ids, removing an entry from a list of 260-byte entries, a two-mode setup on a handle | [chains42.cpp](chains42.cpp), [small.h](small.h) | 3 |
+| Forty-third call chain set: three values of a table entry, freeing four held blocks back to their pool | [chains43.cpp](chains43.cpp), [small.h](small.h) | 2 |
+| Forty-fourth call chain set: a small request for kinds 1, 2 and 5, two values scaled from 0..58 to 0..10 and passed on | [chains44.cpp](chains44.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1133,3 +1136,45 @@ Checked:
   for that check only. Active swaps went from 1,942 to 1,945.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   None of the 3 is reached in that replay, so they are marked done rather than verified.
+
+## Forty-second call chain set ([chains42.cpp](chains42.cpp), [small.h](small.h))
+
+- Another check against a fixed set of nine card ids.
+- Removing an entry from a list of 260-byte entries: the first one whose first word matches is covered by moving
+  the later entries down, and the count goes down by one (also when nothing matched).
+- A two-mode setup on a handle: mode 0 looks it up, binds it as kind 2 and starts it with 2; mode 1 binds the handle
+  itself as kind 6 and starts it with 0; other modes give back the handle.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,633 times. The hash was the same with
+  the swaps on and skipped (`4724edc9e4faa4f9`). A deliberate mistake (one card id changed) was flagged by verify
+  for that check only. Active swaps went from 1,945 to 1,948.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  None of the 3 is reached in that replay, so they are marked done rather than verified.
+
+## Forty-third call chain set ([chains43.cpp](chains43.cpp), [small.h](small.h))
+
+- Copying three values of a table into a caller's buffer: the first three words for 0, the 16-bit values at
+  +28/+30/+32 for 1, and those of a later entry (8 bytes apart) for any other number.
+- Freeing each of four held blocks that is set back to its pool and clearing it.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,953 times. The hash was the same with
+  the swaps on and skipped (`64e47c07d04a1b7c`). A deliberate mistake in the 16-bit offsets changed that
+  function's results only. Active swaps went from 1,948 to 1,950.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The block freeing is reached in play (verified); the table copy is not (done).
+
+## Forty-fourth call chain set ([chains44.cpp](chains44.cpp), [small.h](small.h))
+
+- Building a small request for kinds 1, 2 and 5: an object's word at +16 and two fixed bytes, sent on; other
+  kinds do nothing. Returns 0.
+- Scaling two values by 10/58 (86 when negative) and passing them on with a base value that has bit 20 cleared.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,913 times. The hash was the same with
+  the swaps on and skipped (`bbf5829d35e348c8`). A deliberate mistake in the negative-value case changed that
+  function's results only (the verify run did not flag it, because it only changes a value passed to another
+  function). Active swaps went from 1,950 to 1,952.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The scaling is reached in play (verified); the request is not (done).

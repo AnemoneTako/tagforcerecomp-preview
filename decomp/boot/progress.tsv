@@ -1048,3 +1048,10 @@
 0884cb00	done	58 chains41	20000 direct calls: same results with swaps on and skipped; not reached in the replay
 0884dddc	done	58 chains41	20000 direct calls: same results with swaps on and skipped; not reached in the replay
 08823dac	done	58 chains41	20000 direct calls: same results with swaps on and skipped; not reached in the replay
+0884e26c	done	59 chains42	20000 direct calls: same results with swaps on and skipped; not reached in the replay
+08833c24	done	59 chains42	20000 direct calls: same results with swaps on and skipped; not reached in the replay
+0882be30	done	59 chains42	20000 direct calls: same results with swaps on and skipped; not reached in the replay
+0883d9e4	done	60 chains43	20000 direct calls: same results with swaps on and skipped; not reached in the replay
+08863e30	verified	60 chains43	20000 direct calls: same results with swaps on and skipped
+08824fd8	done	61 chains44	20000 direct calls: same results with swaps on and skipped; not reached in the replay
+0885dfec	verified	61 chains44	20000 direct calls: same results with swaps on and skipped

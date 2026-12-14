@@ -872,6 +872,16 @@ constexpr uint32_t RecordTableCopy = off(0x088677D8);
 constexpr uint32_t CardInGroup65 = off(0x0884CB00);
 constexpr uint32_t CardNotInGroup67 = off(0x0884DDDC);
 constexpr uint32_t ScenePassKind5 = off(0x08823DAC);
+/* batch 59 (chains42.cpp) */
+constexpr uint32_t CardInGroup66 = off(0x0884E26C);
+constexpr uint32_t ListRemoveEntry = off(0x08833C24);
+constexpr uint32_t HandleModeSetup = off(0x0882BE30);
+/* batch 60 (chains43.cpp) */
+constexpr uint32_t EntryTripleGet = off(0x0883D9E4);
+constexpr uint32_t SlotsRelease4 = off(0x08863E30);
+/* batch 61 (chains44.cpp) */
+constexpr uint32_t KindCallBuild = off(0x08824FD8);
+constexpr uint32_t ScaledPairCall = off(0x0885DFEC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
