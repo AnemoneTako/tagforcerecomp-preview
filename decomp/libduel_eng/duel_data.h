@@ -186,6 +186,7 @@ constexpr uint32_t GetDuelPickCardAddressByIndex = offsetOf(0x09EB2B54);
 constexpr uint32_t GetDuelPickZoneByIndex = offsetOf(0x09EB2C34);
 constexpr uint32_t SetDuelPickOrdinalByIndex = offsetOf(0x09EB2EF4);
 constexpr uint32_t SetDuelPickIndex = offsetOf(0x09EB2B28);
+constexpr uint32_t GetDuelPickEntryCount = offsetOf(0x09EB2B8C);
 }
 
 }  // namespace duel_eng
