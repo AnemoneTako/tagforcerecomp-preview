@@ -211,5 +211,12 @@ SwapReg reg_GetDuelList2({"libduel_eng.GetDuelList2", MODULE, offsetOf(0x09F62BD
 /* FUN_09f62c10(): address of the partially mapped DuelSpecial state block. */
 void swap_GetDuelSpecialState(SwapCtx &x) { x.ret(kDuelSpecialState); }
 SwapReg reg_GetDuelSpecialState({"libduel_eng.GetDuelSpecialState", MODULE, offsetOf(0x09F62C10), swap_GetDuelSpecialState, true});
+/* FUN_09f62dd0(index): invalid indices are clear; valid indices use the engine's request-flag reader. */
+void swap_IsDuelRequestFlagSet(SwapCtx &x) {
+    const int32_t index = (int32_t)x.arg(0);
+    if (index < 0 || index >= 0x60) { x.ret(0); return; }
+    x.ret(x.callLocal(kRequestFlagGetter, (uint32_t)index));
+}
+SwapReg reg_IsDuelRequestFlagSet({"libduel_eng.IsDuelRequestFlagSet", MODULE, fn::IsDuelRequestFlagSet, swap_IsDuelRequestFlagSet, true});
 
 }  // namespace

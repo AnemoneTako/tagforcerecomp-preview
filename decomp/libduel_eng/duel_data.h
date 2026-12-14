@@ -98,6 +98,7 @@ constexpr uint32_t kChainRecords = 0x09F781E0;            /* start of the chain 
 constexpr uint32_t kCardIdList = 0x09F7BC58;              /* 4-byte entries; low 13 bits of the first halfword are a card id */
 constexpr uint32_t kDuelRequestBuffer = 0x09F7E000;       /* command/request data shared with the duel networking path */
 constexpr uint32_t kDuelHostArguments = 0x09F7E014;       /* four saved host callback arguments */
+constexpr uint32_t kRequestFlagGetter = offsetOf(0x09F67550); /* internal request-flag reader called by the exported API */
 constexpr int32_t kPhaseMain1 = 2, kPhaseMain2 = 4;
 
 struct DuelHostArguments {
@@ -165,6 +166,7 @@ constexpr uint32_t FindGraveyardIndexByUid = offsetOf(0x09F4A7A0);
 constexpr uint32_t FindZoneFIndexByUid = offsetOf(0x09F4A814);
 constexpr uint32_t FindHandIndexByUid = offsetOf(0x09F4A888);
 constexpr uint32_t CanPayCardCost = offsetOf(0x09F438D8);
+constexpr uint32_t IsDuelRequestFlagSet = offsetOf(0x09F62DD0);
 }
 
 }  // namespace duel_eng
