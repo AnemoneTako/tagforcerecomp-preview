@@ -51,6 +51,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-fourth call chain set: graphics commands 0x54 to 0x57, finding a rank, setting a table slot, finding an address in a list, drawing a scaled rectangle, a count tier, a sorted search | [chains24.cpp](chains24.cpp), [small.h](small.h) | 7 |
 | Twenty-fifth call chain set: giving sound channels to a record, a sound's state flags, composing a 4x4 matrix, refreshing the peer list, copying a directory entry's name | [chains25.cpp](chains25.cpp), [small.h](small.h) | 5 |
 | Twenty-sixth call chain set: draining the command list, setting a scroll position, starting a card pick, stopping sounds by range, unlinking a movie chunk | [chains26.cpp](chains26.cpp), [small.h](small.h) | 5 |
+| Twenty-seventh call chain set: submitting an audio buffer, opening a card pick, resetting a voice slot, a fixed list check, opening a file with a fixed extension | [chains27.cpp](chains27.cpp), [small.h](small.h) | 5 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -901,3 +902,18 @@ Checked:
   position changed only that function. None of these five are pure, so the verify run has nothing to compare here.
   Active swaps went from 1,882 to 1,887.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped (1 of the 5 reached in play).
+
+## Twenty-seventh call chain set ([chains27.cpp](chains27.cpp), [small.h](small.h))
+
+- Submitting one of two audio buffers (copying the data in, advancing the stream position around its length and
+  switching buffers).
+- Opening a card pick (clearing its 136-byte state and starting its fade), and resetting one of 8 voice slots.
+- Checking a value against a fixed sorted list of three, and opening a file after swapping its extension.
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,925 times.
+  The hash was the same with the swaps on and skipped (`ba3fed5e859395ab`). A deliberate mistake in the fixed list
+  check was flagged by verify (the function is pure) for that function only, 1,995 times. Active swaps went from
+  1,887 to 1,892.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 5 reached in play).

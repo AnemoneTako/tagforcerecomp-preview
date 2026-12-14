@@ -799,6 +799,12 @@ constexpr uint32_t ScrollPositionSet = off(0x08849A10);
 constexpr uint32_t CardPickBegin = off(0x08858950);
 constexpr uint32_t SoundStopByRange = off(0x0885E810);
 constexpr uint32_t MovieUnlinkCurrent = off(0x088522F0);
+/* batch 44 (chains27.cpp) */
+constexpr uint32_t AudioBufferSubmit = off(0x0885039C);
+constexpr uint32_t CardPickOpen = off(0x088578AC);
+constexpr uint32_t VoiceSlotReset = off(0x0886191C);
+constexpr uint32_t FixedListHas = off(0x08840884);
+constexpr uint32_t FileOpenWithExt = off(0x08833DF8);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
