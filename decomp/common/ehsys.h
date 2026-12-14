@@ -48,6 +48,7 @@ constexpr uint32_t RaiseSaveValue = 0x617B0C6D;   /* (guess) (value, minimum) ra
 constexpr uint32_t SetSaveFlag = 0xE9BCE3DF;   /* (flag) turns a save flag on */
 constexpr uint32_t GetStorySaveBlock = 0x4605E594;   /* (guess) the address of the story's part of the save data */
 constexpr uint32_t GetStartRequest = 0x885E0882;   /* (guess) the record that says how the story is entered (+0x20 the kind, +0x24 .. +0x2C its values) */
+constexpr uint32_t GetDuelSeriesResults = 0x885E0882;   /* (guess) duel context: series results and count */
 constexpr uint32_t GetSaveState = 0xD8A0DB10;   /* (guess) the save data's state record (+8 bit 0: set once the story has been played) */
 constexpr uint32_t FinishStoryStart = 0x9A80BEE4;   /* (guess) tells the engine the story is ready */
 constexpr uint32_t QueueLoad = 0x2BACAD04;   /* (kind, file name, callback, argument) puts a file or module in the load queue (kind 2 = module) */
@@ -89,10 +90,12 @@ constexpr uint32_t Free = 0x20E340D9;
 constexpr uint32_t FreeWindowSet = 0x5DF04F49;   /* frees the 16 windows of a set */
 constexpr uint32_t GetButtonMask = 0x8171F765;   /* pad mask of a button role: 0 = confirm, 1 = cancel (the confirm button depends on the region) */
 constexpr uint32_t GetCardAnimation = 0x085FA98E;   /* 0..3 */
+constexpr uint32_t GetDuelSpeedOptionIndex = 0x085FA98E;   /* (guess) index of the duel animation speed */
 constexpr uint32_t GetCardIndex = 0x3CD5EF4C;   /* card id -> table index; 0 when out of range */
 constexpr uint32_t GetCardRecordData = 0xE1677D35;   /* (count) data of a record count */
 constexpr uint32_t GetClock = 0xED2013FB;   /* (out) copies the 8 byte clock */
 constexpr uint32_t GetDuelOption = 0xD6E88BCA;   /* (0 duel effects, 2 activation confirm, 3 auto draw) 0/1 */
+constexpr uint32_t GetDuelGameState = 0x88B6C7F0;   /* (guess) duel context: state with mode bytes and character slots */
 constexpr uint32_t GetFontFlags = 0x0D961646;   /* 16-bit font flag word */
 constexpr uint32_t GetInput = 0xF5E3080C;   /* pad state */
 constexpr uint32_t GetLanguage = 0x31454993;   /* system language 0..5 */
