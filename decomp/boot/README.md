@@ -58,6 +58,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-first call chain set: a signed number as 16-bit text, a texture area, reading whole sectors, a shadow strength from a colour, opening a movie in the game's language | [chains31.cpp](chains31.cpp), [small.h](small.h) | 5 |
 | Thirty-second call chain set: a second localized movie open, a number read from 16-bit text, registering a file key, an identity matrix check | [chains32.cpp](chains32.cpp), [small.h](small.h) | 4 |
 | Thirty-third call chain set: adding a value to a small list, a handler chosen by name, an entry's size, starting a movie's buffer | [chains33.cpp](chains33.cpp), [small.h](small.h) | 4 |
+| Thirty-fourth call chain set: finding a chunk of one of two kinds, filling in a command header (two variants), checking a peer name | [chains34.cpp](chains34.cpp), [small.h](small.h) | 4 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1012,3 +1013,17 @@ Checked:
   return values caught it. Active swaps went from 1,916 to 1,920.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 4 reached in play).
+
+## Thirty-fourth call chain set ([chains34.cpp](chains34.cpp), [small.h](small.h))
+
+- Finding an object's chunks of kind 5 and kind 4, and answering the data of the one asked for.
+- Filling in the 16-byte command header (command number, value, length with 16 as the default). The two variants
+  differ only in the mode bits they set (1 or 0); they share one helper.
+- Checking whether a 6-byte name belongs to one of the 9 connected peer slots.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 4,937 times. The hash was the same with
+  the swaps on and skipped (`940f2d40631057d8`). A deliberate mistake in the chunk kind check changed that function's
+  results only. Active swaps went from 1,920 to 1,924.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (both header setters reached in play).
