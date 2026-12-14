@@ -29,6 +29,7 @@
 | `CountActiveCardIdOnAllowedSides` | `FUN_09f4c984` | Counts across both sides or applies the two exclusion bits to count only allowed sides. |
 | `IsDuelTargetAllowed` | `libduel_eng_331C6B94` | Checks continuous-effect and target-restriction records before allowing a monster or spell/trap zone as a target. |
 | `CanSelectFieldZone` | `FUN_09f4e2c4` | Requires an empty zone, no occupied target override there, and approval from `IsDuelTargetAllowed`. |
+| `CountSelectableMonsterZones` | `FUN_09f4e468` | Counts how many of the five monster zones pass `CanSelectFieldZone`; it does not apply the separate total-field-card cap. |
 | `FirstSelectableMonsterZone` | `FUN_09f4e500` | Returns the first monster zone from the game's priority table that can be selected, or `-1`. |
 | `CountAvailableMonsterZones` | `FUN_09f4e3b0` | Counts selectable monster zones, capped by card `0x16DF`'s total-field-card limit when active. |
 | `CopyGuestWord` | `FUN_09f49e44` | Copies one 32-bit word between guest addresses (33 callers). |
@@ -77,6 +78,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`CountSelectableMonsterZones` (`FUN_09f4e468`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this count remains unverified.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 

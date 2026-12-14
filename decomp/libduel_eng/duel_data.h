@@ -115,6 +115,7 @@ constexpr uint32_t CountActiveCardIdOnAllowedSides = offsetOf(0x09F4C984);
 constexpr uint32_t CountAvailableMonsterZones = offsetOf(0x09F4E3B0);
 constexpr uint32_t IsDuelTargetAllowed = offsetOf(0x09F4DF78);
 constexpr uint32_t CanSelectFieldZone = offsetOf(0x09F4E2C4);
+constexpr uint32_t CountSelectableMonsterZones = offsetOf(0x09F4E468);
 constexpr uint32_t FirstSelectableMonsterZone = offsetOf(0x09F4E500);
 constexpr uint32_t FindCardEffectEntry = offsetOf(0x09F462C8);
 constexpr uint32_t FindCardEffectEntryOfKind = offsetOf(0x09F4631C);
