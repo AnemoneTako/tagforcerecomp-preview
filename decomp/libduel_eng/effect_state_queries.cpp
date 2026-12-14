@@ -1,6 +1,6 @@
 /* libduel_eng: small native state queries and RNG step, independently checked against the EU PRX.
  * This is a guest-memory view; do not turn these native policies into generalized card rules. */
-#include "duel_data.h"
+#include "candidate_storage.h"
 
 namespace {
 using namespace duel_eng;
@@ -9,7 +9,6 @@ namespace fn {
 constexpr uint32_t IsSideInversionPolicyCard = offsetOf(0x09E88D4C);
 constexpr uint32_t AdvanceDuelRandomState = offsetOf(0x09EB3084);
 constexpr uint32_t IsResolverExecutionDeferred = offsetOf(0x09EB536C);
-constexpr uint32_t FindCandidateEnumeratorIndex = offsetOf(0x09F24358);
 constexpr uint32_t FindSerialByCardId = offsetOf(0x09F4A5A4);
 constexpr uint32_t CountOccupiedMonsterRecords = offsetOf(0x09F4DB54);
 }
@@ -22,8 +21,6 @@ constexpr uint32_t kResolverCurrentSideOffset = 0x10C084;
 constexpr uint32_t kSourceSideMask = 1;
 constexpr uint32_t kReverseSideMask = 1u << 6;
 constexpr uint32_t kCardIdMask = 0x1FFF;
-constexpr uint32_t kCandidateEnumeratorOffset = 0x10B018;
-constexpr uint32_t kCandidateEnumeratorLastIndex = 364; // includes the 0xFFFF sentinel
 constexpr uint32_t kSerialCardTableOffset = 0x110458;
 constexpr uint32_t kSerialsPerParity = 256;
 constexpr uint32_t kMissingIndex = 0xFFFFFFFFu;
@@ -34,12 +31,6 @@ struct EffectContextPrefix {
     uint8_t sourceEventHigh;
 };
 static_assert(sizeof(EffectContextPrefix) == 4, "effect context prefix layout");
-
-struct CandidateEnumeratorEntry {
-    uint32_t cardId;
-    uint32_t callback; // guest address
-};
-static_assert(sizeof(CandidateEnumeratorEntry) == 8, "candidate enumerator layout");
 
 struct SerialCardEntry {
     uint16_t cardIdAndFlags;
@@ -109,7 +100,7 @@ void swap_FindCandidateEnumeratorIndex(SwapCtx &x) {
         ? first : kMissingIndex);
 }
 SwapReg reg_FindCandidateEnumeratorIndex({"libduel_eng.FindCandidateEnumeratorIndex", kModule,
-    fn::FindCandidateEnumeratorIndex, swap_FindCandidateEnumeratorIndex, true});
+    candidate_lookup_fn::FindCandidateEnumeratorIndex, swap_FindCandidateEnumeratorIndex, true});
 
 /* Serial lookup checks the caller's preferred parity first, then its inverse.
  * The native input is used verbatim; 0 is also the miss value. */
