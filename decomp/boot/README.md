@@ -49,6 +49,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-second call chain set: a 0xC9 graphics command, retrying a sound start, a card id from its code, a value hook, a sound record by id | [chains22.cpp](chains22.cpp), [small.h](small.h) | 5 |
 | Twenty-third call chain set: making a sound id, drawing a label by kind, seeking a movie frame, swapping two blocks, resetting card flags, a record field address, a sound range index | [chains23.cpp](chains23.cpp), [small.h](small.h) | 7 |
 | Twenty-fourth call chain set: graphics commands 0x54 to 0x57, finding a rank, setting a table slot, finding an address in a list, drawing a scaled rectangle, a count tier, a sorted search | [chains24.cpp](chains24.cpp), [small.h](small.h) | 7 |
+| Twenty-fifth call chain set: giving sound channels to a record, a sound's state flags, composing a 4x4 matrix, refreshing the peer list, copying a directory entry's name | [chains25.cpp](chains25.cpp), [small.h](small.h) | 5 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -869,3 +870,18 @@ Checked:
   changed only that function, and verify (the function is pure) flagged only it. Active swaps went from 1,870 to 1,877.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 7 reached in play).
+
+## Twenty-fifth call chain set ([chains25.cpp](chains25.cpp), [small.h](small.h))
+
+- Giving the channels in a mask to a sound record (each channel's 12-byte entry points at the record), and a
+  sound's state flags.
+- Composing a 4x4 matrix from a position and two direction vectors.
+- Refreshing the list of 9 peers (dropping peers in state 5 whose address is gone), and copying the name of entry n
+  of a directory.
+
+Checked:
+- The direct-call plugin hooked 23 destinations and made 20,000 random calls, each function at least 3,900 times.
+  The hash was the same with the swaps on and skipped (`fd7606f9c6226831`). A deliberate mistake in the channel
+  entries changed the hash. None of these five are pure, so the verify run has nothing to compare here. Active swaps
+  went from 1,877 to 1,882.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped (4 of the 5 reached in play).
