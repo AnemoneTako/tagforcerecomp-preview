@@ -80,6 +80,12 @@ The engine's export table hands these small accessors to the manager, drawing an
 
 `GetDuelHostArguments` (`FUN_09f62e10`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it, and `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.GetDuelHostArguments` reported no mismatch or crash while comparing its 16-byte output region.
 | `GetDuelSpecialState` | `FUN_09f62c10` | Returns the base address `0x09F77DA0` of the partially mapped `DuelSpecial` state block. |
+| `GetDuelZoneCount` | `FUN_09f43664` | Returns the selected pile's count for zone codes `0xB`–`0xF`; other values return whether the corresponding field slot has a nonzero card id. |
+| `GetDuelPickLimit` | `FUN_09eb2a80` | Uses the pick-list kind to choose a limit capped by the entry count; kinds below 6 return 0, while kinds `0x26`, `0x47` and `0x48` allow the full list. |
+| `GetDuelPickCardAddressByIndex` | `FUN_09eb2b54` | Returns the address of the four-byte pick-list entry at the requested index. |
+| `GetDuelPickZoneByIndex` | `FUN_09eb2c34` | Returns the zone byte associated with the pick-list entry at the requested index. |
+| `SetDuelPickIndex` | `FUN_09eb2b28` | Stores the current selected index at offset +8 in the duel pick-state header. |
+| `GetDuelPickEntryCount` | `FUN_09eb2b8c` | Returns the number of entries in the active duel pick list. |
 | `IsDuelRequestFlagSet` | `FUN_09f62dd0` | Returns 0 for negative indices or indices at least 96; otherwise delegates to the module's request-flag reader. |
 
 Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,800, with the mods it was recorded with): `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.` reported no mismatch, and the captures at every 1,000 frames were byte-identical with and without this file's swaps. Reached by that duel: 19 of the 32 (turn player, phase, turn number, LP get/set, the hand/deck/Graveyard/Extra Deck counts, listed card id, local player get/set/opponent, `IsLocalPlayer`, `IsHumanControlled`, `SetPlayerControlType`, `SetGlobal77880`, `GetZoneDefense`, `GetChainRecords`). Not reached yet: `IsMainPhase`, `IsGlobal7D478State3`, `GetGlobal7D47C`, `GetGlobal77880`, `IsLocalOpponent`, `IsCpuControlled`, `IsControlType2`, `IsPlayer0ControlType3`, `GetCount1C`, `GetZoneCardId`, `GetZoneFaceUp`, `GetZoneStateBit5`, `GetZoneLink`.
@@ -93,6 +99,18 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`GetDuelPickLimit` (`FUN_09eb2a80`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this limit remains unverified.
+
+`GetDuelPickZoneByIndex` (`FUN_09eb2c34`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
+
+`GetDuelPickCardAddressByIndex` (`FUN_09eb2b54`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this address getter remains unverified.
+
+`GetDuelPickEntryCount` (`FUN_09eb2b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`SetDuelPickIndex` (`FUN_09eb2b28`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this write remains unverified.
+
+`GetDuelZoneCount` (`FUN_09f43664`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this accessor remains unverified.
 
 `GetDuelList2` (`FUN_09f62bd0`) returns the list2 state address. Its contents and runtime use are not yet mapped, so this getter remains unverified until a replay reaches it.
 `GetPlayerStateFlag` (`FUN_09f62be4`) reads an indexed bit from the player state-flags word. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this accessor remains unverified at runtime.

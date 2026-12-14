@@ -16,6 +16,7 @@ constexpr uint32_t kDrawFlagsWord = 0x09E4CAE4;
 constexpr uint32_t kSideToDuelPlayer = 0x09E6B6A8;
 /* A word the drawing code tests for "not zero"; its meaning is not mapped yet. */
 constexpr uint32_t kDrawStateWord09E6B6F4 = 0x09E6B6F4;
+constexpr uint32_t kDuelDrawHeapHandle = 0x09E67180;
 
 /* Per-slot scene records: 0xB00 bytes per player, 0xB0 bytes per slot, starting at kSceneRecords + kSceneRecordsFieldOffset. Slots 0xB..0xD
  * are shared "special" records, found through the player's entry in kSpecialSlotPlayerIndex. */
@@ -39,6 +40,7 @@ constexpr uint32_t GetTurnPlayer = 0x488D2E16;
 }
 
 namespace fn {
+constexpr uint32_t GetDuelDrawHeapHandle = offsetOf(0x09A2D8DC);
 constexpr uint32_t SetDrawFlags = offsetOf(0x09A1779C);
 constexpr uint32_t FindSortedTableIndex = offsetOf(0x09A16494);
 constexpr uint32_t GetSceneRecord = offsetOf(0x09A21638);
