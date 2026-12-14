@@ -799,6 +799,41 @@ constexpr uint32_t ScrollPositionSet = off(0x08849A10);
 constexpr uint32_t CardPickBegin = off(0x08858950);
 constexpr uint32_t SoundStopByRange = off(0x0885E810);
 constexpr uint32_t MovieUnlinkCurrent = off(0x088522F0);
+/* batch 44 (chains27.cpp) */
+constexpr uint32_t AudioBufferSubmit = off(0x0885039C);
+constexpr uint32_t CardPickOpen = off(0x088578AC);
+constexpr uint32_t VoiceSlotReset = off(0x0886191C);
+constexpr uint32_t FixedListHas = off(0x08840884);
+constexpr uint32_t FileOpenWithExt = off(0x08833DF8);
+/* batch 45 (chains28.cpp) */
+constexpr uint32_t ScreenEffectRun = off(0x08823F4C);
+constexpr uint32_t StreamChunkNext = off(0x08852260);
+constexpr uint32_t PickEntryFind = off(0x08859EB0);
+constexpr uint32_t TextureFileBind = off(0x08828E70);
+constexpr uint32_t CommandModeSend = off(0x08839B00);
+/* batch 46 (chains29.cpp) */
+constexpr uint32_t InputRepeatTick = off(0x08838B78);
+constexpr uint32_t NumberToText16 = off(0x08840C38);
+constexpr uint32_t CardInFixedSet = off(0x0884CBC4);
+constexpr uint32_t ModuleTableSetup = off(0x08856DA0);
+constexpr uint32_t ScreenEffectSet = off(0x08823A30);
+/* batch 47 (chains30.cpp) */
+constexpr uint32_t PeerTimeoutTick = off(0x08866D70);
+constexpr uint32_t CardInSetB = off(0x0884E1F8);
+constexpr uint32_t CardInSetC = off(0x0884E4D8);
+constexpr uint32_t ByteKeyLookup = off(0x088406E8);
+constexpr uint32_t FlagMessageHandle = off(0x0884AFA0);
+/* batch 48 (chains31.cpp) */
+constexpr uint32_t SignedToText16 = off(0x088413C8);
+constexpr uint32_t TextureAreaSetup = off(0x088340EC);
+constexpr uint32_t SectorRead = off(0x0884EEF4);
+constexpr uint32_t ShadowAlphaFromColor = off(0x088479D4);
+constexpr uint32_t MovieOpenLocalized = off(0x08851998);
+/* batch 49 (chains32.cpp) */
+constexpr uint32_t MovieOpenLocalizedB = off(0x08851A50);
+constexpr uint32_t TextToNumber16 = off(0x08840BB0);
+constexpr uint32_t FileKeyRegister = off(0x08833020);
+constexpr uint32_t MatrixIsIdentity = off(0x0881C830);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

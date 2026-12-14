@@ -51,6 +51,12 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-fourth call chain set: graphics commands 0x54 to 0x57, finding a rank, setting a table slot, finding an address in a list, drawing a scaled rectangle, a count tier, a sorted search | [chains24.cpp](chains24.cpp), [small.h](small.h) | 7 |
 | Twenty-fifth call chain set: giving sound channels to a record, a sound's state flags, composing a 4x4 matrix, refreshing the peer list, copying a directory entry's name | [chains25.cpp](chains25.cpp), [small.h](small.h) | 5 |
 | Twenty-sixth call chain set: draining the command list, setting a scroll position, starting a card pick, stopping sounds by range, unlinking a movie chunk | [chains26.cpp](chains26.cpp), [small.h](small.h) | 5 |
+| Twenty-seventh call chain set: submitting an audio buffer, opening a card pick, resetting a voice slot, a fixed list check, opening a file with a fixed extension | [chains27.cpp](chains27.cpp), [small.h](small.h) | 5 |
+| Twenty-eighth call chain set: running a screen effect, stepping a stream chunk, finding a pick entry, binding a texture file, sending a command mode | [chains28.cpp](chains28.cpp), [small.h](small.h) | 5 |
+| Twenty-ninth call chain set: a held-button repeat tick, a number as 16-bit text, a fixed set of cards, setting up the module table, setting a screen effect | [chains29.cpp](chains29.cpp), [small.h](small.h) | 5 |
+| Thirtieth call chain set: counting down peer timeouts, two more fixed card sets, a lookup by byte key, an on/off message handler | [chains30.cpp](chains30.cpp), [small.h](small.h) | 5 |
+| Thirty-first call chain set: a signed number as 16-bit text, a texture area, reading whole sectors, a shadow strength from a colour, opening a movie in the game's language | [chains31.cpp](chains31.cpp), [small.h](small.h) | 5 |
+| Thirty-second call chain set: a second localized movie open, a number read from 16-bit text, registering a file key, an identity matrix check | [chains32.cpp](chains32.cpp), [small.h](small.h) | 4 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -901,3 +907,91 @@ Checked:
   position changed only that function. None of these five are pure, so the verify run has nothing to compare here.
   Active swaps went from 1,882 to 1,887.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped (1 of the 5 reached in play).
+
+## Twenty-seventh call chain set ([chains27.cpp](chains27.cpp), [small.h](small.h))
+
+- Submitting one of two audio buffers (copying the data in, advancing the stream position around its length and
+  switching buffers).
+- Opening a card pick (clearing its 136-byte state and starting its fade), and resetting one of 8 voice slots.
+- Checking a value against a fixed sorted list of three, and opening a file after swapping its extension.
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,925 times.
+  The hash was the same with the swaps on and skipped (`ba3fed5e859395ab`). A deliberate mistake in the fixed list
+  check was flagged by verify (the function is pure) for that function only, 1,995 times. Active swaps went from
+  1,887 to 1,892.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 5 reached in play).
+
+## Twenty-eighth call chain set ([chains28.cpp](chains28.cpp), [small.h](small.h))
+
+- Running a screen effect (kind 5 only), and moving a stream on to its next chunk while dropping old links to it.
+- Finding an entry in the card pick's sorted table, and opening a picture file to make it the current texture.
+- Adding a one-word mode command to a command list.
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,922 times.
+  The hash was the same with the swaps on and skipped (`d2ade13e1daa01c5`). A deliberate mistake in the pick entry
+  search was flagged by verify (the function is pure) for that function only, 1,702 times. Active swaps went from
+  1,892 to 1,897.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (none of the 5 is reached in that replay, so the direct calls are the proof).
+
+## Twenty-ninth call chain set ([chains29.cpp](chains29.cpp), [small.h](small.h))
+
+- One tick of the repeat counters for 32 held buttons, and writing a number as 16-bit text with '0' padding.
+- A check against eight fixed card numbers, and setting up the module table (filling two placeholder values).
+- Setting a screen effect (kind 5 only).
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,927 times.
+  The hash was the same with the swaps on and skipped (`5acd0b0411c74b00`). A deliberate mistake in the card set
+  check was flagged by verify (the function is pure) for that function only, 258 times. Active swaps went from
+  1,897 to 1,902.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (3 of the 5 reached in play).
+
+## Thirtieth call chain set ([chains30.cpp](chains30.cpp), [small.h](small.h))
+
+- Counting down the timers of the 9 network peers (a peer whose timer runs out is passed on to expire).
+- Two more checks against eight fixed card numbers each, and a lookup in a fixed table of 111 entries by a byte key.
+- A small message handler for an on/off value (turn on, turn off, ask, copy).
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,928 times.
+  The hash was the same with the swaps on and skipped (`9ecd50abd00ebd52`). A deliberate mistake in one card set was
+  flagged by verify (the function is pure) for that function only, 255 times. Active swaps went from 1,902 to 1,907.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (none of the 5 is reached in that replay, so the direct calls are the proof).
+
+## Thirty-first call chain set ([chains31.cpp](chains31.cpp), [small.h](small.h))
+
+- Writing a signed number as 16-bit text, and setting up a texture area (two special sizes: a fixed one and one
+  worked out from the picture size, rounded up to 32 KB).
+- Reading whole 2 KB sectors from a file, and a shadow strength from a colour (a quarter of the alpha for a dark
+  colour, half for a bright one).
+- Opening a movie file whose name depends on the game's language.
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,956 times.
+  The hash was the same with the swaps on and skipped (`cffc7a02822d540a`). A deliberate mistake in the shadow
+  strength was flagged by verify (the function is pure) for that function only. Active swaps went from 1,907 to
+  1,912.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (4 of the 5 reached in play). A first version had the dark and bright cases of the shadow strength swapped; verify
+  and the replay (12 screenshots differed) caught it before this was published.
+
+## Thirty-second call chain set ([chains32.cpp](chains32.cpp), [small.h](small.h))
+
+- A second way to open a movie in the game's language (its own table of file names).
+- Reading a decimal number (with an optional minus sign) from 16-bit text, stopping at the first non-digit.
+- Registering a 4-byte file key: answers 0 if it is already known, otherwise adds it with its value and answers 1.
+- Checking whether a 4x4 matrix is the identity (1.0 on the diagonal, 0 everywhere else).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 4,858 times. The hash was the same with
+  the swaps on and skipped (`28a8d7220ab9080e`). A deliberate mistake in the matrix check (always answering yes) was
+  flagged by verify (the function is pure) for that function only. A first, weaker mistake changed only a case
+  the test never produces, so it was replaced. Active swaps went from 1,912 to 1,916.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 4 reached in play).
