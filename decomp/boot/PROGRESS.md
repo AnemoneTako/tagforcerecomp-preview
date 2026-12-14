@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 40, todo 1032, verified 1036 (of 2108).
+Totals: done 41, todo 1031, verified 1036 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -2005,7 +2005,7 @@ Totals: done 40, todo 1032, verified 1036 (of 2108).
 | `088674B0` |  |  | todo |  |  |
 | `088675AC` |  |  | todo |  |  |
 | `0886766C` |  |  | done | 62 chains45 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
-| `0886771C` |  |  | todo |  |  |
+| `0886771C` |  |  | done | 73 chains56 | 20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay |
 | `088677D8` |  |  | done | 57 chains40 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0886788C` |  |  | todo |  |  |
 | `08867960` |  |  | verified | 42 chains25 | 20000 direct calls: same results with swaps on and skipped |
