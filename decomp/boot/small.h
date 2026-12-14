@@ -664,6 +664,16 @@ constexpr uint32_t SaveByteMax = off(0x088402FC);
 constexpr uint32_t ThreadSetupThree = off(0x0880C330);
 constexpr uint32_t MatIsIdentityA = off(0x0881C0E8);
 constexpr uint32_t PairTableLookup = off(0x0883E4E4);
+/* batch 28 (chains11.cpp) */
+constexpr uint32_t SaveMarkSet = off(0x0883FF00);
+constexpr uint32_t SaveTripleSetC = off(0x0883E668);
+constexpr uint32_t KernelCallNoteA = off(0x0880A820);
+constexpr uint32_t KernelCallNoteB = off(0x08810ADC);
+constexpr uint32_t SaveDefaultsSet = off(0x0883D298);
+constexpr uint32_t SoundCueStart = off(0x0885E604);
+constexpr uint32_t DrawBlockReserve = off(0x088481C0);
+constexpr uint32_t CardText701 = off(0x0884B940);
+constexpr uint32_t EventKind5Transform = off(0x088245BC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -836,4 +846,6 @@ constexpr uint32_t kPanelTableB = 0x088EDD98;
 constexpr uint32_t kPanelTableC = 0x088EDCF8;    /* a two-entry panel table */
 constexpr uint32_t kPairTable = 0x08873080;      /* 83 pairs of halfwords: a key and its value */
 constexpr uint32_t kThreadCallback = 0x0880C2EC; /* routine address stored by ThreadSetupThree */
+/* batch 28 (chains11.cpp) */
+constexpr uint32_t kKernelError = 0x08E3C324;    /* the last system call's error code, cleared before each call */
 }  // namespace boot
