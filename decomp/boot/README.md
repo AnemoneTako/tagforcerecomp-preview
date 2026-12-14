@@ -31,6 +31,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fourth call chain set: settings bits, card number checks, effect set-up, movie queue, matrices, sound helpers | [chains4.cpp](chains4.cpp), [small.h](small.h) | 38 |
 | Fifth call chain set: font flag bits and sizes, module step pairs, 3x3 matrices, text matches, C library streams | [chains5.cpp](chains5.cpp), [small.h](small.h) | 35 |
 | Sixth call chain set: card record fields and checks, graphics table loads, sound voices and levels, movie queue peeks | [chains6.cpp](chains6.cpp), [small.h](small.h) | 29 |
+| Seventh call chain set: one-word GPU commands, the sound random step, a movie queue push, save data helpers, list and slot helpers, drawing chains | [chains7.cpp](chains7.cpp), [small.h](small.h) | 29 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -534,3 +535,24 @@ Checked:
   mistake changed exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (13 of the 29 reached).
+
+## Seventh call chain set ([chains7.cpp](chains7.cpp), [small.h](small.h))
+
+- Graphics: ten senders that build one GPU command word (a kind byte plus a value, or two values) on the stack and
+  send it, five drawing wrappers (a rectangle drawn from its size and place, two "get the owner and pass five values
+  on" wrappers and a chain of five drawing state steps) and a file header word.
+- Sound: one step of the sound random number state and setting a sound entry (a value scaled by 10/58).
+- Movie: pushing a value onto a movie queue (the index wraps with the MIPS divide's remainder).
+- Save data: resetting all 48 save entries, working out the save checksum, storing the player name and setting one
+  short value of a save entry.
+- Lists and slots: a module table lookup, finding a free slot among 16, adding to a linked list, freeing a script
+  slot's 16 memory slots, and calling a module when it reports ready.
+
+Checked:
+- The direct-call plugin hooked 22 destinations (the GPU send hook also folds in the word it is given). It made 20,000
+  random calls, each function at least 646 times. The hash was the same with the swaps on and skipped
+  (`ee0baab7b8416351`), with no verify mismatch, and a deliberate mistake changed exactly that function. Under
+  `TF_DECOMP_VERIFY` only the save checksum's hash differs: verify runs it twice, so the second run always reports
+  "unchanged".
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (16 of the 29 reached).
