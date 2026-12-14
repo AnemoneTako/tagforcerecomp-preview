@@ -64,6 +64,8 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-seventh call chain set: a best-fit block search, one of three 16-bit values from a table entry, stepping a ring of queued items | [chains37.cpp](chains37.cpp), [small.h](small.h) | 3 |
 | Thirty-eighth call chain set: a heap's used and free totals, setting a level on an "EHF" object, closing an entry by id | [chains38.cpp](chains38.cpp), [small.h](small.h) | 3 |
 | Thirty-ninth call chain set: formatted text drawn in a box (two forms), adding experience with level-ups | [chains39.cpp](chains39.cpp), [small.h](small.h) | 3 |
+| Fortieth call chain set: a fixed set of nine card ids, copying graphics vertices with an offset, copying a table of nine records | [chains40.cpp](chains40.cpp), [small.h](small.h) | 3 |
+| Forty-first call chain set: two more fixed sets of nine card ids, a scene pass started only for kind 5 | [chains41.cpp](chains41.cpp), [small.h](small.h) | 3 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1103,5 +1105,31 @@ Checked:
   growing need (8 times the level squared), so the level-up loop always ends. The hash was the same with the swaps on
   and skipped (`f3ab30e949e61fc8`). A deliberate mistake in the level-up test changed the results. Active swaps went
   from 1,936 to 1,939.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  None of the 3 is reached in that replay, so they are marked done rather than verified.
+
+## Fortieth call chain set ([chains40.cpp](chains40.cpp), [small.h](small.h))
+
+- Telling whether a card id is one of nine particular cards.
+- Reserving room for 10-byte vertices in a graphics list, copying them there and moving each by an offset.
+- Clearing a 616-byte copy and, when the table is ready (state 30), copying each of its 68-byte records into it.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,626 times. The hash was the same with
+  the swaps on and skipped (`da240c6684605fa0`). A deliberate mistake (one card id left out) was flagged by verify for
+  the card check only. Active swaps went from 1,939 to 1,942.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  None of the 3 is reached in that replay, so they are marked done rather than verified.
+
+## Forty-first call chain set ([chains41.cpp](chains41.cpp), [small.h](small.h))
+
+- Two more checks against fixed sets of nine card ids (one answers 1 on a match, the other 0), sharing one helper.
+- A scene pass for kind 5 only: a small description is built on the stack (two pointers and a 3-byte colour from a
+  fixed place), the pass is prepared for a target and run with scale 1.0. Any other kind answers 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,645 times. The hash was the same with
+  the swaps on and skipped (`413e8046b76e0546`). A deliberate mistake (one card id changed) was flagged by verify
+  for that check only. Active swaps went from 1,942 to 1,945.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   None of the 3 is reached in that replay, so they are marked done rather than verified.
