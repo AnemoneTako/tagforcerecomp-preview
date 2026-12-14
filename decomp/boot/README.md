@@ -43,6 +43,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Sixteenth call chain set: a handle pass-on, free sound slots, a sound entry's address, a sound player state, a panel's last value, a frame slot check, the steps on entering a scene, a sound group start | [chains16.cpp](chains16.cpp), [small.h](small.h) | 8 |
 | Seventeenth call chain set: two effect commands, reading and resetting a file header's size, random capital letters, a save entry flag, finding a sound by its id | [chains17.cpp](chains17.cpp), [small.h](small.h) | 7 |
 | Eighteenth call chain set: two packed graphics commands, a screen mode check, a file table search, swapping a stream limit, writing a 16-bit text character | [chains18.cpp](chains18.cpp), [small.h](small.h) | 6 |
+| Nineteenth call chain set: three six-card checks, removing an item from a linked list, adding to a capped save value, a kind 5 effect run, a card's save word address | [chains19.cpp](chains19.cpp), [small.h](small.h) | 7 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -754,3 +755,20 @@ Checked:
   Active swaps went from 1,831 to 1,837.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (3 of the 6 reached).
+
+## Nineteenth call chain set ([chains19.cpp](chains19.cpp), [small.h](small.h))
+
+- Three checks that answer 1 for six particular card ids each.
+- Taking an item out of a two-way linked list (the links are read again after every write, as the original does, so
+  an item that points at itself ends the same way) and lowering the list's count.
+- Adding to a save entry's value and keeping it between 0 and 8000, running the effect for kind 5 with three stored
+  values, and finding the address of a card's word in the system save (0 for no card or a card with attribute 9).
+
+Checked:
+- The direct-call plugin hooked 22 destinations and made 20,000 random calls, each function at least 2,789 times.
+  The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`2aae9e4655268a8a`), with no
+  mismatch. The first draft of the list removal read the links only once; the skip comparison caught it and it was
+  fixed. A deliberate mistake in one card id changed only that check, and verify flagged only it (75 times).
+  Active swaps went from 1,837 to 1,844.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (1 of the 7 reached).

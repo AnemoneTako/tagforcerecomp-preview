@@ -741,6 +741,14 @@ constexpr uint32_t ScreenModeCheck = off(0x08869914);
 constexpr uint32_t FileTableFind = off(0x0882F2D8);
 constexpr uint32_t StreamLimitSwap = off(0x0882CD88);
 constexpr uint32_t TextPutChar16 = off(0x08818EE0);
+/* batch 36 (chains19.cpp) */
+constexpr uint32_t CardIsSixA = off(0x0884C690);
+constexpr uint32_t CardIsSixB = off(0x0884CC38);
+constexpr uint32_t CardIsSixC = off(0x0884CF50);
+constexpr uint32_t ListRemove = off(0x0885C1D4);
+constexpr uint32_t SaveEntryAddCapped = off(0x0883FE2C);
+constexpr uint32_t EffectKind5Run = off(0x08824ACC);
+constexpr uint32_t CardSaveWordAddress = off(0x0883DE3C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
