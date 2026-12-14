@@ -48,7 +48,7 @@ static_assert(sizeof(DuelUnknown3830Entry) == kDuelUnknown3830EntryStride, "unkn
 
 /* Entries are linked by 16-bit indices; 0 is the end of the list. Only kinds 0..5 are considered by FindCardEffectEntry. */
 struct CardEffectEntry {
-    uint16_t effectCode;     /* +0x00 */
+    uint16_t effectCode;     /* +0x00; kind 10+ stores packed source player/zone here */
     uint8_t kindAndFlags;    /* +0x02; low nibble is the entry kind */
     uint8_t unknown03;
     uint16_t value;          /* +0x04; returned by GetFieldCardEffectValue */
@@ -106,6 +106,7 @@ inline DuelUnknown3830Entry &duelUnknown3830Entry(SwapCtx &x, uint32_t index) {
 
 namespace fn {
 constexpr uint32_t CopyBytes = offsetOf(0x09F62E50);
+constexpr uint32_t HasFieldZoneEffectFromSource = offsetOf(0x09F45878);
 constexpr uint32_t ReadCardSlotFlag9 = offsetOf(0x09F49CA0);
 constexpr uint32_t CardHasAttribute = offsetOf(0x09F49E18);
 constexpr uint32_t IsFieldCardCategoryInEffectSet = offsetOf(0x09F49CD8);

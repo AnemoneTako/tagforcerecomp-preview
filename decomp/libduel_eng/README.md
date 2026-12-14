@@ -12,6 +12,7 @@
 | `FindCardEffectEntryByValue` | `FUN_09f46378` | Finds kind 1/2 entries with no extra flags, optionally matching the 16-bit value. |
 | `CountCardEffectEntries` | `FUN_09f4640c` | Counts entries of kind 0–5 with a given effect code. |
 | `CountCardEffectEntriesByValue` | `FUN_09f464b4` | Counts entries by effect code and 16-bit value. |
+| `HasFieldZoneEffectFromSource` | `FUN_09f45878` | Checks a field zone's kind-10+ effects for an entry tagged with a given source player and zone. |
 | `HasFieldCardEffect` | `FUN_09f465c0` | Tests whether a field-card slot has an effect code. |
 | `HasFieldCardEffectWithValue` | `FUN_09f4670c` | Tests for a kind 0–5 entry with the effect code and value. |
 | `HasFieldCardEffectOfKind` | `FUN_09f4679c` | Tests for an effect code in one exact kind. |
@@ -77,6 +78,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`HasFieldZoneEffectFromSource` (`FUN_09f45878`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this effect query remains unverified at runtime.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
