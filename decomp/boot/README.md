@@ -46,6 +46,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Nineteenth call chain set: three six-card checks, removing an item from a linked list, adding to a capped save value, a kind 5 effect run, a card's save word address | [chains19.cpp](chains19.cpp), [small.h](small.h) | 7 |
 | Twentieth call chain set: a six-card check, a sound cue's remaining length, an 8-bit text reader, an effect handle, a card pick mark, a raw stream write, a music channel release | [chains20.cpp](chains20.cpp), [small.h](small.h) | 7 |
 | Twenty-first call chain set: pushing a script thread record, reading a movie chunk, a card icon check, copying profile texts, counting text lines, sorting values, a growing sum | [chains21.cpp](chains21.cpp), [small.h](small.h) | 7 |
+| Twenty-second call chain set: a 0xC9 graphics command, retrying a sound start, a card id from its code, a value hook, a sound record by id | [chains22.cpp](chains22.cpp), [small.h](small.h) | 5 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -817,3 +818,20 @@ Checked:
 - The first full replay stopped at the first movie read: the callback address was written as 0x088540AC (the direct
   test hooks the read, so it could not see this). With 0x088520AC the replay gave 15 of 15 identical screenshots with
   the swaps on and skipped, and a long verify replay was clean (`MovieReadChunk` and `ProfileTextsCopy` reached).
+
+## Twenty-second call chain set ([chains22.cpp](chains22.cpp), [small.h](small.h))
+
+- Sending graphics command 0xC9 (the kept high value with two packed values) and keeping both values.
+- Starting a sound, and when that fails without flag 0x8000, trying once more with it.
+- Finding the first card id (4007 to 6957) with a given code, and passing a value through a hook while the hook
+  state is on (the state is switched off unless the hook answers 1).
+- Finding the 280-byte sound record an id points to (0 when the record is free or belongs to another id).
+
+Checked:
+- The direct-call plugin hooked 19 destinations and made 20,000 random calls, each function at least 3,935 times.
+  The hash was the same with the swaps on and skipped (`fda7b0a6de044bc6`). The first run caught a wrong hook state
+  address (0x08E3B5D4 instead of 0x08E3B4D4); addresses are now computed by a script. A deliberate mistake in the
+  sound record size changed only that function, and verify (the function is pure) flagged only it, 857 times.
+  Active swaps went from 1,858 to 1,863.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (3 of the 5 reached).

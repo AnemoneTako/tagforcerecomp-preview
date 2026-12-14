@@ -765,6 +765,12 @@ constexpr uint32_t ProfileTextsCopy = off(0x08863C60);
 constexpr uint32_t TextCountLines = off(0x08856D0C);
 constexpr uint32_t ValuesSortDown = off(0x0883FFA4);
 constexpr uint32_t GrowthSum7 = off(0x0883D768);
+/* batch 39 (chains22.cpp) */
+constexpr uint32_t GpuCommandC9 = off(0x0883AE84);
+constexpr uint32_t SoundStartRetry = off(0x0885DE04);
+constexpr uint32_t CardIdFromCode = off(0x0884B5E8);
+constexpr uint32_t ValueHookOnce = off(0x0886B1BC);
+constexpr uint32_t SoundRecordById = off(0x0885F204);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
