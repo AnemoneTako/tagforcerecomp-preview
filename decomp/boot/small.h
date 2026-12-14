@@ -717,6 +717,15 @@ constexpr uint32_t PoolBlockMake = off(0x0880C194);
 constexpr uint32_t NameFindDot = off(0x08833A1C);
 constexpr uint32_t FontLineWidth = off(0x0884488C);
 constexpr uint32_t TextNextChar16 = off(0x08818E74);
+/* batch 33 (chains16.cpp) */
+constexpr uint32_t PassHandleOn = off(0x08836B60);
+constexpr uint32_t SoundFreeSlots = off(0x0885E9C0);
+constexpr uint32_t SoundEntryAddress = off(0x0885BE7C);
+constexpr uint32_t SoundPlayerState = off(0x088634C4);
+constexpr uint32_t PanelLastValue = off(0x08851880);
+constexpr uint32_t FrameSlotsCheck = off(0x08866D08);
+constexpr uint32_t SceneEnterSteps = off(0x0883C0A0);
+constexpr uint32_t SoundGroupStart = off(0x088569A8);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
