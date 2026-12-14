@@ -506,6 +506,42 @@ constexpr uint32_t EffectRunIfFiveA = off(0x08823468);
 constexpr uint32_t EffectRunIfFiveB = off(0x08823F08);
 constexpr uint32_t ModuleStackCall = off(0x08852E84);
 constexpr uint32_t SoundCall256 = off(0x088610C0);
+/* batch 22 (chains5.cpp) */
+constexpr uint32_t NetEntryNameCopy = off(0x0886733C);
+constexpr uint32_t TextIsMatchA = off(0x08844E88);
+constexpr uint32_t TextIsMatchB = off(0x08844EB4);
+constexpr uint32_t QueryWordA = off(0x0881F914);
+constexpr uint32_t QueryWordB = off(0x0881F980);
+constexpr uint32_t QueryWordC = off(0x0881F9B8);
+constexpr uint32_t ColourSetupChain = off(0x0882CDE4);
+constexpr uint32_t SaveRecordAt = off(0x08840200);
+constexpr uint32_t SoundNameBuild = off(0x088639D4);
+constexpr uint32_t ModuleAllLoaded = off(0x0885596C);
+constexpr uint32_t Mat3Transpose = off(0x0881BDA8);
+constexpr uint32_t ScriptFindRunA = off(0x0883393C);
+constexpr uint32_t ScriptFindRunB = off(0x08833974);
+constexpr uint32_t FontFlagBit0 = off(0x08846A94);
+constexpr uint32_t FontFlagBit1 = off(0x08846B00);
+constexpr uint32_t FontFlagBit2 = off(0x08846B6C);
+constexpr uint32_t FontFlagBit3 = off(0x08846BD8);
+constexpr uint32_t FontFlagBit14 = off(0x08846C44);
+constexpr uint32_t FontFlagBit15 = off(0x08846CB0);
+constexpr uint32_t FontSizeSet = off(0x0884479C);
+constexpr uint32_t PadRepeatFromRate = off(0x08838BF8);
+constexpr uint32_t LibcStreamInit = off(0x0880C13C);
+constexpr uint32_t ModulePairStep0 = off(0x08855774);
+constexpr uint32_t ModulePairStep1 = off(0x088557C8);
+constexpr uint32_t ModulePairStep2 = off(0x0885581C);
+constexpr uint32_t ModulePairStep3 = off(0x08855870);
+constexpr uint32_t ModulePairStep4 = off(0x088558C4);
+constexpr uint32_t ModulePairStep5 = off(0x08855918);
+constexpr uint32_t GpuCommandSet = off(0x08838DA8);
+constexpr uint32_t Mat3Copy = off(0x0881BC34);
+constexpr uint32_t FontReserveWords = off(0x088486AC);
+constexpr uint32_t LibcStreamDrop = off(0x08813390);
+constexpr uint32_t FontTextureSet = off(0x08844300);
+constexpr uint32_t ScriptSlotInit = off(0x088416B0);
+constexpr uint32_t CardFieldTimes10 = off(0x0884B7EC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -643,4 +679,7 @@ constexpr uint32_t kNetSendState = 0x08E3B2EC;     /* network send state (1 = do
 constexpr uint32_t kEffectCopyTo = 0x088F88A8;     /* where EffectCopyIfFive copies to */
 constexpr uint32_t kEffectSlots = 0x08901B34;      /* effect slots of 60 bytes */
 constexpr uint32_t kScriptRunning = 0x08903124;    /* nonzero while a script is running */
+/* batch 22 (chains5.cpp) */
+constexpr uint32_t kModuleFlags = 0x08BF07BC;  /* module ready words checked by ModuleAllLoaded (+0, +16, +20, +28) */
+constexpr uint32_t kGpuCommand = 0x08903E74;   /* a GPU command word, its value and a clear word */
 }  // namespace boot
