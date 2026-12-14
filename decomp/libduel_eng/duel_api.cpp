@@ -178,4 +178,12 @@ SwapReg reg_GetZoneLink({"libduel_eng.GetZoneLink", MODULE, offsetOf(0x09F62B58)
 void swap_GetChainRecords(SwapCtx &x) { x.ret(kChainRecords); }
 SwapReg reg_GetChainRecords({"libduel_eng.GetChainRecords", MODULE, offsetOf(0x09F62C38), swap_GetChainRecords, true});
 
+/* FUN_09f62dd0(index): invalid indices are clear; valid indices use the engine's request-flag reader. */
+void swap_IsDuelRequestFlagSet(SwapCtx &x) {
+    const int32_t index = (int32_t)x.arg(0);
+    if (index < 0 || index >= 0x60) { x.ret(0); return; }
+    x.ret(x.callLocal(kRequestFlagGetter, (uint32_t)index));
+}
+SwapReg reg_IsDuelRequestFlagSet({"libduel_eng.IsDuelRequestFlagSet", MODULE, fn::IsDuelRequestFlagSet, swap_IsDuelRequestFlagSet, true});
+
 }  // namespace

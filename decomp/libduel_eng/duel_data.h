@@ -91,6 +91,7 @@ constexpr uint32_t kDuelUnknown3830 = 0x09F7D51C;          /* halfword array; me
 constexpr uint32_t kChainRecords = 0x09F781E0;            /* start of the chain data, returned as an address */
 constexpr uint32_t kCardIdList = 0x09F7BC58;              /* 4-byte entries; low 13 bits of the first halfword are a card id */
 constexpr uint32_t kDuelRequestBuffer = 0x09F7E000;       /* command/request data shared with the duel networking path */
+constexpr uint32_t kRequestFlagGetter = offsetOf(0x09F67550); /* internal request-flag reader called by the exported API */
 constexpr int32_t kPhaseMain1 = 2, kPhaseMain2 = 4;
 /* Player-record offsets (from kDuelPlayerRecords). */
 constexpr uint32_t kRecordLifePoints = 0x00;
@@ -131,6 +132,7 @@ constexpr uint32_t HasFieldCardEffectKind1Or2 = offsetOf(0x09F467F0);
 constexpr uint32_t HasFieldCardEffectKind1Or2WithValue = offsetOf(0x09F46844);
 constexpr uint32_t GetFieldCardEffectValue = offsetOf(0x09F46898);
 constexpr uint32_t GetEffectiveFieldCardId = offsetOf(0x09F4ABF0);
+constexpr uint32_t IsDuelRequestFlagSet = offsetOf(0x09F62DD0);
 }
 
 }  // namespace duel_eng
