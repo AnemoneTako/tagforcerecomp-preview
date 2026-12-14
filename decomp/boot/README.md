@@ -18,7 +18,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Small one-line functions from across the engine: fixed answers, empty steps, one field read or stored | [small.cpp](small.cpp), [small.h](small.h) | 25 |
 | Wrappers that pass the call on to another function (sound, music, movies, files, models, packs, network), and a few engine settings | [wrappers.cpp](wrappers.cpp), [small.h](small.h) | 40 |
 | Engine settings: one word read or stored at a fixed address, engine block addresses, short steps that pass the call on | [settings.cpp](settings.cpp), [small.h](small.h) | 45 |
-| Sound commands for fixed sound groups, network settings, small decimal-number helpers, the draw clear values, comparisons | [steps.cpp](steps.cpp), [small.h](small.h) | 40 |
+| Sound commands for fixed sound groups, network settings, small decimal-number helpers, the draw clear values, comparisons | [steps11.cpp](steps11.cpp), [small.h](small.h) | 40 |
 | Short steps on movie, card, module and sound objects, vector setters, hooks swapped and settings cleared | [fields.cpp](fields.cpp), [small.h](small.h) | 38 |
 | Vector and colour setters, file helpers, the font object's settings, sound and network resets | [objects.cpp](objects.cpp), [small.h](small.h) | 27 |
 | Small stack-frame wrappers: save data parts, C library steps, movie, sound and network steps | [frames.cpp](frames.cpp), [small.h](small.h) | 36 |
@@ -311,7 +311,7 @@ Checked:
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   26 of the 45 are reached in it.
 
-## More short steps ([steps.cpp](steps.cpp), [small.h](small.h))
+## More short steps ([steps11.cpp](steps11.cpp), [small.h](small.h))
 
 Sound commands for five fixed sound groups (the group ids FEF7–FEFB, each with a "0" form and a "value" form), starting the
 sound thread, network settings (alive, watch, state, sync mode, player count and number), 2D vector helpers that use the float
