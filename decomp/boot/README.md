@@ -34,6 +34,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Seventh call chain set: one-word GPU commands, the sound random step, a movie queue push, save data helpers, list and slot helpers, drawing chains | [chains7.cpp](chains7.cpp), [small.h](small.h) | 29 |
 | Eighth call chain set: GPU command words, save data slots, card table reads and checks, a 16-slot ring, handler and sound job helpers | [chains8.cpp](chains8.cpp), [small.h](small.h) | 31 |
 | Ninth call chain set: two-word GPU commands, sound object and slot lookups, save entries and flags, panel and text drawing chains | [chains9.cpp](chains9.cpp), [small.h](small.h) | 19 |
+| Tenth call chain set: a random range, save data scans, stream and thread setup, a panel chain, an identity matrix check, a pair table lookup | [chains10.cpp](chains10.cpp), [small.h](small.h) | 9 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -596,3 +597,19 @@ Checked:
   hashes differ: both change a stored value, and verify runs them twice.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (9 of the 19 reached).
+
+## Tenth call chain set ([chains10.cpp](chains10.cpp), [small.h](small.h))
+
+- A random number from lo to hi (two unsigned divides, with the MIPS rules for dividing by 0).
+- Save data: whether any of 75 save checks answers non-zero, and raising one of 24 save bytes to a bigger value.
+- Setup: resetting a stream's state and filling in a thread block that makes its three parts.
+- A third panel drawing chain, an event step that applies a kind 5 event when its id matches, a check that a matrix
+  is the identity, and a lookup in an 83-pair table (3 when the key is missing).
+
+Checked:
+- The direct-call plugin hooked 11 destinations. It made 20,000 random calls, each function at least 2,154 times. The
+  hash was the same with the swaps on and skipped (`747175f019df73b0`), with no verify mismatch, and a deliberate
+  mistake changed exactly that function. Under `TF_DECOMP_VERIFY` only the stream reset's hash differs, because verify
+  runs it (and its inner call) twice.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 9 reached).

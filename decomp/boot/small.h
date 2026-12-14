@@ -654,6 +654,16 @@ constexpr uint32_t EventKind5Run = off(0x08823FD4);
 constexpr uint32_t TextAreaDraw = off(0x088563D0);
 constexpr uint32_t DrawWithC = off(0x08836878);
 constexpr uint32_t MovieStartChain = off(0x088698C8);
+/* batch 27 (chains10.cpp) */
+constexpr uint32_t RandomRange = off(0x08869150);
+constexpr uint32_t SaveAnyOf75 = off(0x08840278);
+constexpr uint32_t StreamStateInit = off(0x0882C760);
+constexpr uint32_t PanelDrawC = off(0x08853264);
+constexpr uint32_t EventKind5Match = off(0x08829DDC);
+constexpr uint32_t SaveByteMax = off(0x088402FC);
+constexpr uint32_t ThreadSetupThree = off(0x0880C330);
+constexpr uint32_t MatIsIdentityA = off(0x0881C0E8);
+constexpr uint32_t PairTableLookup = off(0x0883E4E4);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -822,4 +832,8 @@ constexpr uint32_t kErrorContext = 0x08903F38;     /* error context block (+84: 
 constexpr uint32_t kErrorFormat = 0x088EC948;      /* text copied into the path buffer by ErrorContextSet */
 constexpr uint32_t kPanelTableA = 0x088EDD5C;      /* six-entry panel tables */
 constexpr uint32_t kPanelTableB = 0x088EDD98;
+/* batch 27 (chains10.cpp) */
+constexpr uint32_t kPanelTableC = 0x088EDCF8;    /* a two-entry panel table */
+constexpr uint32_t kPairTable = 0x08873080;      /* 83 pairs of halfwords: a key and its value */
+constexpr uint32_t kThreadCallback = 0x0880C2EC; /* routine address stored by ThreadSetupThree */
 }  // namespace boot
