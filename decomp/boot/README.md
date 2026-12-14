@@ -71,6 +71,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Forty-fourth call chain set: a small request for kinds 1, 2 and 5, two values scaled from 0..58 to 0..10 and passed on | [chains44.cpp](chains44.cpp), [small.h](small.h) | 2 |
 | Forty-fifth call chain set: an entry's data inside a pack file, posting a network entry's message | [chains45.cpp](chains45.cpp), [small.h](small.h) | 2 |
 | Forty-sixth call chain set: a binary search in a fixed table of 111 keyed entries, setting the drawing scissor and region | [chains46.cpp](chains46.cpp), [small.h](small.h) | 2 |
+| Forty-seventh call chain set: whether a character is an upper-case or a lower-case letter | [chains47.cpp](chains47.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1210,3 +1211,18 @@ Checked:
   flags all fit in three bits.) Active swaps went from 1,954 to 1,956.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Both are reached in play (verified).
+
+## Forty-seventh call chain set ([chains47.cpp](chains47.cpp), [small.h](small.h))
+
+- Whether a character is an upper-case letter: A-Z, the Latin-1 capitals 0xC0-0xDE and the even code points of
+  Latin Extended-A (256-383).
+- Whether a character is a lower-case letter: a-z, the Latin-1 small letters 0xE0-0xFF and the odd code points of
+  Latin Extended-A.
+- Both share one letter test that leaves the scratch registers as the game does.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,908 times. The hash was the same with
+  the swaps on and skipped (`b67048492b82bb7b`). A deliberate mistake in the lower-case Latin-1 range changed the
+  results and was flagged by verify for that function only (14 times). Active swaps went from 1,956 to 1,958.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
