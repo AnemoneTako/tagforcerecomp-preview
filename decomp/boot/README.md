@@ -19,6 +19,9 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Wrappers that pass the call on to another function (sound, music, movies, files, models, packs, network), and a few engine settings | [wrappers.cpp](wrappers.cpp), [small.h](small.h) | 40 |
 | Engine settings: one word read or stored at a fixed address, engine block addresses, short steps that pass the call on | [settings.cpp](settings.cpp), [small.h](small.h) | 45 |
 | Sound commands for fixed sound groups, network settings, small decimal-number helpers, the draw clear values, comparisons | [steps.cpp](steps.cpp), [small.h](small.h) | 40 |
+| Short steps on movie, card, module and sound objects, vector setters, hooks swapped and settings cleared | [fields.cpp](fields.cpp), [small.h](small.h) | 38 |
+| Vector and colour setters, file helpers, the font object's settings, sound and network resets | [objects.cpp](objects.cpp), [small.h](small.h) | 27 |
+| Small stack-frame wrappers: save data parts, C library steps, movie, sound and network steps | [frames.cpp](frames.cpp), [small.h](small.h) | 36 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -309,3 +312,58 @@ Checked:
 - Marked "done", not "verified":
   - the three float helpers, because the test can neither set nor read float registers;
   - `NetHoldDelete`, because it deletes a system memory pool and is never reached.
+
+## Object fields ([fields.cpp](fields.cpp), [small.h](small.h))
+
+Short steps on engine objects:
+- the movie reader and the video and sound queues (attach, start, free room);
+- card pictures and lists (loaded mark, table address, drawing, clearing, the top list count, whether card information is shown);
+- modules (compare, add or remove a user);
+- sound (heap reserve and free, music play and fade, data addresses, list start, random seed, mute flag).
+
+Also: 2D, 3D and colour setters, float "absolute" and "not a number", hooks that are installed and give back the previous
+one, video memory reset, and the 96 request flags.
+
+Checked:
+- A test-only plugin filled every setting with random values and caught every BOOT destination with a hook, then made
+  20,000 random calls, each function at least 482 times. The hash was the same with the swaps on, skipped and under
+  `TF_DECOMP_VERIFY` (`155d8110403a5b6f`), and a deliberate mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  23 of the 38 are reached in it.
+- The two float helpers are marked "done", because the test can neither set nor read float registers.
+
+## More objects ([objects.cpp](objects.cpp), [small.h](small.h))
+
+- 2D, 3D and 4D vector and colour setters, a 2D zero test, and a 3x3 trace.
+- File helpers: the short form of the asynchronous read, the directory table, the disc path test, and decompression (which
+  keeps one answer on its own small stack frame).
+- Video memory in use, the GIM picture check, setting a request flag, and the default system state callbacks.
+- The font object's settings (colour, flags, extra line space, cursor), which sit 0x50000 bytes into the object.
+- Music play from a position, the sound channel reset, the network control reset, and a player's record.
+
+Checked:
+- A test-only plugin aimed the font and directory pointers at a scratch block, randomised the settings and caught every
+  BOOT destination, then made 20,000 random calls, each function at least 692 times. The hash was the same with the swaps
+  on, skipped and under `TF_DECOMP_VERIFY` (`48d260480388f0b0`); it also covers r4, r5, sp and ra. A deliberate
+  mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+- The 3x3 trace is marked "done", because the test can't read float registers. The functions that use the vector unit
+  or the system clock are left for a later batch.
+
+## Small stack frames ([frames.cpp](frames.cpp), [small.h](small.h))
+
+Many short functions open a 16-byte stack frame, keep the return address in it, call one or two other functions and
+adjust the answer. `framed()` does exactly that, so the stack and the return address are the same as in the game.
+- Save data parts: 0883D698 answers the save data block; these add the offset of one part (name, duel records, decks,
+  configuration, deck slots, deck names) or read the partner count.
+- C library steps (clean-up, locale, formatted input), movie control and disc steps, sound object checks.
+- Small field steps: audio output settings, sound faders and callbacks, a picture time slot, card picture close, the
+  network transfer setup and this console's record bytes.
+
+Checked:
+- The direct-call plugin hooks all 13 destinations, and the save data hook answers a scratch address. It made 20,000
+  random calls, each function at least 512 times. The hash was the same with the swaps on, skipped and under
+  `TF_DECOMP_VERIFY` (`857a40a12419a61b`), and a deliberate mistake changed the hash (it spread to all of them, because the game itself uses that function before the test starts).
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+- The first try of the picture time slot reused r4 after changing it, and the full replay crashed. The fix keeps the
+  arguments in local values first.
