@@ -65,6 +65,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `GetListedCardId` | `FUN_09f627f8` | Card id of an entry in the 4-byte list at `0x09F7BC58`. |
 | `GetZoneCardId` / `GetZoneFaceUp` / `GetZoneDefense` / `GetZoneStateBit5` / `GetZoneLink` | `FUN_09f62a30` / `FUN_09f62ab8` / `FUN_09f62aec` / `FUN_09f62b20` / `FUN_09f62b58` | A zone's card id, +0x08 face up, +0x06 defence, bit 5 of +0x10, word +0x0C. |
 | `GetChainRecords` | `FUN_09f62c38` | Returns the address `0x09F781E0`. |
+| `GetDuelSpecialState` | `FUN_09f62c10` | Returns the base address `0x09F77DA0` of the partially mapped `DuelSpecial` state block. |
 
 Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,800, with the mods it was recorded with): `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.` reported no mismatch, and the captures at every 1,000 frames were byte-identical with and without this file's swaps. Reached by that duel: 19 of the 32 (turn player, phase, turn number, LP get/set, the hand/deck/Graveyard/Extra Deck counts, listed card id, local player get/set/opponent, `IsLocalPlayer`, `IsHumanControlled`, `SetPlayerControlType`, `SetGlobal77880`, `GetZoneDefense`, `GetChainRecords`). Not reached yet: `IsMainPhase`, `IsGlobal7D478State3`, `GetGlobal7D47C`, `GetGlobal77880`, `IsLocalOpponent`, `IsCpuControlled`, `IsControlType2`, `IsPlayer0ControlType3`, `GetCount1C`, `GetZoneCardId`, `GetZoneFaceUp`, `GetZoneStateBit5`, `GetZoneLink`.
 
@@ -77,6 +78,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`GetDuelSpecialState` (`FUN_09f62c10`) returns the base of the partially mapped special-state block. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so the getter remains unverified at runtime.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
