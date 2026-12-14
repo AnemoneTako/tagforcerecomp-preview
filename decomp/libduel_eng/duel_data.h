@@ -211,6 +211,21 @@ constexpr uint32_t SetDuelSetupValue224 = offsetOf(0x09F62780);
 constexpr uint32_t SetDuelSetupValue228 = offsetOf(0x09F62798);
 constexpr uint32_t SetDuelGlobal7D4B4 = offsetOf(0x09F62B98);
 constexpr uint32_t SetDuelHostCallback = offsetOf(0x09F62E04);
+constexpr uint32_t RunDuelRoutineWithSecondArgumentZero = offsetOf(0x09EAE5FC); /* descriptive guess */
+constexpr uint32_t FindDuelCardUseIndex = offsetOf(0x09F4A8FC); /* descriptive guess */
+constexpr uint32_t CountFieldCardEffectEntries = offsetOf(0x09F46510);
+constexpr uint32_t CountFaceUpFieldCards = offsetOf(0x09F4D13C); /* descriptive guess */
+constexpr uint32_t CountMonsterCardsWithAttribute = offsetOf(0x09F4D760); /* descriptive guess */
+constexpr uint32_t RunDuelRoutineWithSecondArgumentZeroWrapper = offsetOf(0x09EB1094);
+constexpr uint32_t IsRequestFlag49Set = offsetOf(0x09EB13FC);
+constexpr uint32_t IsRequestFlag50Set = offsetOf(0x09EB2B20);
+constexpr uint32_t FindDuelCardUseEntry = offsetOf(0x09EB3EC4); /* descriptive guess */
+constexpr uint32_t CountAvailableMonsterZonesForSecondArgument = offsetOf(0x09ED2F9C);
+constexpr uint32_t CountSlotEffectCode0x1513 = offsetOf(0x09F4ABD8);
+constexpr uint32_t CountSlotEffectCode0x1A90 = offsetOf(0x09F4ABE0);
+constexpr uint32_t CountSlotEffectCode0x1439 = offsetOf(0x09F4ABE8);
+constexpr uint32_t CountFaceUpFieldCardsWithoutExcludedSlot = offsetOf(0x09F4D2B0); /* descriptive guess */
+constexpr uint32_t CountMonsterCardsWithAttributeWithoutExcludedSlot = offsetOf(0x09F4D838); /* descriptive guess */
 }
 
 }  // namespace duel_eng
