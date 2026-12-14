@@ -393,6 +393,43 @@ constexpr uint32_t CardInfoOpen = off(0x088589EC);
 constexpr uint32_t TextBoxReset = off(0x08849AD8);
 constexpr uint32_t ModuleChainCall = off(0x08857760);
 constexpr uint32_t TextureLookupCall = off(0x0882AC98);
+/* batch 19 (chains2.cpp) */
+constexpr uint32_t SaveItemBits12 = off(0x0883E0C0);
+constexpr uint32_t SaveItemBit7 = off(0x0883E12C);
+constexpr uint32_t SaveItemByte1Bit7 = off(0x0883E1C8);
+constexpr uint32_t SaveItemBit3 = off(0x0883E29C);
+constexpr uint32_t SaveItemBits46 = off(0x0883E32C);
+constexpr uint32_t NetLocalSetByte2 = off(0x0886C34C);
+constexpr uint32_t NetLocalSetWord = off(0x0886C380);
+constexpr uint32_t DoubleIsInfinite = off(0x08809B54);
+constexpr uint32_t RandomNextSecond = off(0x0883D658);
+constexpr uint32_t Vec4Abs = off(0x0881B464);
+constexpr uint32_t SaveFlagBitTest = off(0x0883CCD4);
+constexpr uint32_t SaveFlagBitSet = off(0x0883CD0C);
+constexpr uint32_t SaveCurrentDeckMark = off(0x0883F99C);
+constexpr uint32_t SaveDeckSlotHalf0 = off(0x0883FC98);
+constexpr uint32_t SaveDeckSlotHalf16 = off(0x0883FD94);
+constexpr uint32_t EffectTableClear = off(0x088254A4);
+constexpr uint32_t PathBuild = off(0x0883BE7C);
+constexpr uint32_t FileOffsetAdd = off(0x088335CC);
+constexpr uint32_t LibcPassTwoA = off(0x0880CED0);
+constexpr uint32_t LibcPassTwoB = off(0x0880D104);
+constexpr uint32_t LibcPassOneA = off(0x0880D2CC);
+constexpr uint32_t LibcPassOneB = off(0x0880D2FC);
+constexpr uint32_t LibcPassField14 = off(0x08810FA0);
+constexpr uint32_t SoundMaskBit = off(0x0885EB68);
+constexpr uint32_t NetHandleCall = off(0x08867C34);
+constexpr uint32_t NetPadNotIdle = off(0x08867DB8);
+constexpr uint32_t EffectFlagOnCall = off(0x0882AE38);
+constexpr uint32_t EffectFlagOffCall = off(0x0882AE60);
+constexpr uint32_t FontFlushPending = off(0x08846D98);
+constexpr uint32_t ModuleLoadSet = off(0x0884EF64);
+constexpr uint32_t ModuleFreeSet = off(0x0884EFA4);
+constexpr uint32_t ScriptAreaClear = off(0x08833AE4);
+constexpr uint32_t FontDrawPush = off(0x08844358);
+constexpr uint32_t MovieStatusBit4 = off(0x0884E764);
+constexpr uint32_t MovieStatusBit8 = off(0x08850244);
+constexpr uint32_t MovieStatusBit800 = off(0x0884F978);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -503,4 +540,11 @@ constexpr uint32_t kSoundHeapSaved = 0x08C265C0;   /* the sound heap value put b
 constexpr uint32_t kNetStarted = 0x08E26620;       /* set to 1 when the network start call is made */
 constexpr uint32_t kNetStartArg = 0x08E2663C;      /* the value passed to the network start call */
 constexpr uint32_t kNetLocalChanged = 0x08E3C1F4;  /* set to 1 when the console's own record is changed */
+/* batch 19 (chains2.cpp) */
+constexpr uint32_t kEffectTable = 0x088F8888;      /* a 24-byte effect table cleared by EffectTableClear */
+constexpr uint32_t kPathBuffer = 0x08903F3C;       /* a path text buffer built by PathBuild */
+constexpr uint32_t kPathSuffix = 0x088EC940;       /* the text PathBuild adds at the end */
+constexpr uint32_t kEffectFlags = 0x08901B30;      /* effect flags byte (bit 0 set or cleared before two effect calls) */
+constexpr uint32_t kScriptArea = 0x089020E0;       /* a script word followed by a 4160-byte script area */
+constexpr uint32_t kNetHandle = 0x08E26FD4;        /* the network handle passed by NetHandleCall */
 }  // namespace boot

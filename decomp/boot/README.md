@@ -26,6 +26,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Bit fields of card data, settings and sound entries; own network record; graphics slot marks | [fields2.cpp](fields2.cpp), [small.h](small.h) | 23 |
 | Small steps: save data parts and copies, vectors, drawing and script tables, font, movie reset, sound mute | [steps.cpp](steps.cpp), [small.h](small.h) | 35 |
 | Short call chains: card tables, save data entries, sound cues, network record and sound heap setters | [chains.cpp](chains.cpp), [small.h](small.h) | 35 |
+| More call chains: save item bits, deck slot halfwords, C library wrappers, movie status bits, random step, clears | [chains2.cpp](chains2.cpp), [small.h](small.h) | 36 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -432,4 +433,21 @@ Checked:
 - The direct-call plugin hooked 22 destinations. Record finders answered a scratch block, or sometimes nothing (0). It
   made 20,000 random calls, each function at least 525 times. The hash was the same with the swaps on, skipped and under
   `TF_DECOMP_VERIFY` (`217ae8550d38cb2f`), and a deliberate mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+
+## More call chains ([chains2.cpp](chains2.cpp), [small.h](small.h))
+
+- Save data: bits of save items (with the game's answer when there is no item), the flag word's bits (test and set),
+  marking the current deck and halfwords of deck slots.
+- This console's own network record (byte 2 and the first word), the network handle call and the pad idle test.
+- C library wrappers that turn their first argument into a handle and pass the call on.
+- Movie status bits (asked from 08850C00, which writes the status word to the stack).
+- The second random number step (state * 0x343FD + 0x269EC3), "double is infinite", 4D vector absolute value.
+- Effect flag calls, the font's pending word, module load and free sets, and clearing the effect table and script area.
+
+Checked:
+- The direct-call plugin hooked 25 destinations. Record finders answered a scratch block or sometimes nothing, and the
+  movie status hook wrote its word. It made 20,000 random calls, each function at least 521 times. The hash was the
+  same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`19fc3f8b4eee832a`), and a deliberate mistake changed
+  exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
