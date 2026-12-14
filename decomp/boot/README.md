@@ -81,6 +81,11 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-fourth call chain set: two more checks for fixed lists of ten card ids | [chains54.cpp](chains54.cpp), [small.h](small.h) | 2 |
 | Fifty-fifth call chain set: one more fixed card id list, a node's horizontal span clipped to the screen | [chains55.cpp](chains55.cpp), [small.h](small.h) | 2 |
 | Fifty-sixth call chain set: sending a network entry's message with a 16-bit tag | [chains56.cpp](chains56.cpp), [small.h](small.h) | 1 |
+| Fifty-seventh call chain set: freeing open streams' buffers, a deck recipe's name in the game's language | [chains57.cpp](chains57.cpp), [small.h](small.h) | 2 |
+| Fifty-eighth call chain set: writing a number as 16-bit text | [chains58.cpp](chains58.cpp), [small.h](small.h) | 1 |
+| Fifty-ninth call chain set: running a step into a fresh display list and sending it | [chains59.cpp](chains59.cpp), [small.h](small.h) | 2 |
+| Sixtieth call chain set: a third display list run, the growth progress from the system save | [chains60.cpp](chains60.cpp), [small.h](small.h) | 2 |
+| Sixty-first call chain set: a fourth display list run, taking an entry out of a ring list by id | [chains61.cpp](chains61.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1367,3 +1372,72 @@ Checked:
   deliberate mistake in the copy length changed the hash. Active swaps went from 1,974 to 1,975.
 - A full replay gave 15 of 15 identical screenshots with the swap on and skipped, and a long verify replay was clean.
   Not reached in play (done).
+
+## Fifty-seventh call chain set ([chains57.cpp](chains57.cpp), [small.h](small.h))
+
+- Freeing stream buffers: walks the chain of stream blocks at ctx+604 (next, count, first stream; 92 bytes each)
+  and frees, through ctx, the buffer at +16 of each stream whose flags at +12 have bit 0x80, then clears it.
+- A deck recipe's name: when "RCPnnn.ydc" exists in the archive, opens "recipe_name_x.bin" with x replaced by the
+  language letter from "jegfis" and returns its entry for the id; else 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,992 times, with random stream chains and
+  the file opener answering from the file name it is given. The hash was the same with the swaps on, skipped and
+  verified (`43d218ad15d947d6`). A deliberate mistake in each changed the hash. Active swaps went from 1,975 to 1,977.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The recipe name is reached in play (verified); the stream cleanup is not (done).
+
+## Fifty-eighth call chain set ([chains58.cpp](chains58.cpp), [small.h](small.h))
+
+- Writing a number as 16-bit text: digits lowest first, padded with '0' to a width, ended with 0, then reversed;
+  returns the length. The game takes each digit as the remainder by 15 (10 to 14 become a given letter plus the
+  remainder) while stepping the value down by tens; the swap keeps that exactly.
+
+Checked:
+- The direct-call plugin made 20,000 random calls with small, negative and large values and random widths. The hash
+  was the same with the swap on, skipped and verified (`c87080c9e5fa3ada`). A deliberate mistake (remainder by 16)
+  changed the hash. Active swaps went from 1,977 to 1,978.
+- A full replay gave 15 of 15 identical screenshots with the swap on and skipped, and a long verify replay was clean.
+  Not reached in play (done).
+
+## Fifty-ninth call chain set ([chains59.cpp](chains59.cpp), [small.h](small.h))
+
+- Two siblings that close the current display list at base + sync - 8, open one on the current layer, run a step on
+  it (0883599C, or 08835918 with the word at 0x08903984), close that, reopen the layer's list with its size kept on the
+  stack, make it the base and send it to the graphics chip as kind 2. They share one template.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,908 times, with every display list call
+  caught and the opener filling in the size slot. The hash was the same with the swaps on, skipped and verified
+  (`68faee0d05db072c`). A deliberate mistake (base - 4, kind 3) changed the hash for both. Active swaps went from
+  1,978 to 1,980.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
+
+## Sixtieth call chain set ([chains60.cpp](chains60.cpp), [small.h](small.h))
+
+- A third display list run like the fifty-ninth set, with 08834DF0(list, a, b) as the step and a 48-byte frame.
+- Growth progress: reads the system save's level (+80) and points (+84); the next level's total is 0883D768(level+1).
+  Kind 0 gives the points, 1 the next total, 2 the points still needed (0 when the next total is 0), others 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,931 times, with every call they make
+  caught and kinds 0 to 4. The hash was the same with the swaps on, skipped and verified (`c9a95e1a8cc6b090`). A
+  deliberate mistake in each changed the hash for both. Active swaps went from 1,980 to 1,982.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
+
+## Sixty-first call chain set ([chains61.cpp](chains61.cpp), [small.h](small.h))
+
+- A fourth display list run like the fifty-ninth set: the opened list goes through 0883599C and then
+  0883967C(that, a, b, c, d, e), with the last two in r8 and r9.
+- Taking an entry out of a ring list (next at +0, previous at +4) by its 16-bit id at +30: clears its +8 word,
+  releases it through 08832794 when +16 is set, unlinks it and returns the new head (0 when it was alone; the head
+  unchanged when no entry matches).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,930 times, with rings of 1 to 4 entries
+  and every call they make caught. The hash was the same with the swaps on, skipped and verified
+  (`d7be0b6f69f5d54d`). A deliberate mistake in each changed the hash for both. Active swaps went from 1,982 to 1,984.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The ring removal is reached in play (verified); the list run is not (done).
