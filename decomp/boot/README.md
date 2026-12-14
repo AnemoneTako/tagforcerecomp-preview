@@ -84,6 +84,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-seventh call chain set: freeing open streams' buffers, a deck recipe's name in the game's language | [chains57.cpp](chains57.cpp), [small.h](small.h) | 2 |
 | Fifty-eighth call chain set: writing a number as 16-bit text | [chains58.cpp](chains58.cpp), [small.h](small.h) | 1 |
 | Fifty-ninth call chain set: running a step into a fresh display list and sending it | [chains59.cpp](chains59.cpp), [small.h](small.h) | 2 |
+| Sixtieth call chain set: a third display list run, the growth progress from the system save | [chains60.cpp](chains60.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1409,5 +1410,18 @@ Checked:
   caught and the opener filling in the size slot. The hash was the same with the swaps on, skipped and verified
   (`68faee0d05db072c`). A deliberate mistake (base - 4, kind 3) changed the hash for both. Active swaps went from
   1,978 to 1,980.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
+
+## Sixtieth call chain set ([chains60.cpp](chains60.cpp), [small.h](small.h))
+
+- A third display list run like the fifty-ninth set, with 08834DF0(list, a, b) as the step and a 48-byte frame.
+- Growth progress: reads the system save's level (+80) and points (+84); the next level's total is 0883D768(level+1).
+  Kind 0 gives the points, 1 the next total, 2 the points still needed (0 when the next total is 0), others 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,931 times, with every call they make
+  caught and kinds 0 to 4. The hash was the same with the swaps on, skipped and verified (`c9a95e1a8cc6b090`). A
+  deliberate mistake in each changed the hash for both. Active swaps went from 1,980 to 1,982.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).

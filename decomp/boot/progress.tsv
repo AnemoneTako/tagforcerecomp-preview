@@ -1083,3 +1083,5 @@
 08840cc0	done	75 chains58	20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay
 08835d40	done	76 chains59	20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay
 08835c98	done	76 chains59	20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay
+08834d3c	done	77 chains60	20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay
+0883d878	done	77 chains60	20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay

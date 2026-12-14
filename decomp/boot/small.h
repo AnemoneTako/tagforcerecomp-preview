@@ -925,6 +925,9 @@ constexpr uint32_t NumberToWideText = off(0x08840CC0);
 /* batch 76 (chains59.cpp) */
 constexpr uint32_t SubListRunA = off(0x08835D40);
 constexpr uint32_t SubListRunB = off(0x08835C98);
+/* batch 77 (chains60.cpp) */
+constexpr uint32_t SubListRunC = off(0x08834D3C);
+constexpr uint32_t GrowthProgressGet = off(0x0883D878);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 45, todo 1026, verified 1037 (of 2108).
+Totals: done 47, todo 1024, verified 1037 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -930,7 +930,7 @@ Totals: done 45, todo 1026, verified 1037 (of 2108).
 | `08834C80` | GimReset | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08834C8C` |  |  | todo |  |  |
 | `08834D34` | GimSetTexture | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
-| `08834D3C` |  |  | todo |  |  |
+| `08834D3C` |  |  | done | 77 chains60 | 20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay |
 | `08834DF0` |  |  | todo |  |  |
 | `08835028` |  |  | todo |  |  |
 | `088352DC` |  |  | todo |  |  |
@@ -1150,7 +1150,7 @@ Totals: done 45, todo 1026, verified 1037 (of 2108).
 | `0883D768` |  |  | verified | 38 chains21 | 20000 direct calls: same results with swaps on and skipped |
 | `0883D7C0` |  |  | verified | 15 lookups | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883D7E4` |  |  | done | 56 chains39 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
-| `0883D878` |  |  | todo |  |  |
+| `0883D878` |  |  | done | 77 chains60 | 20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay |
 | `0883D908` |  |  | verified | 17 steps | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883D938` |  |  | verified | 52 chains35 | 20000 direct calls: same results with swaps on and skipped |
 | `0883D9C4` |  |  | verified | 14 frames | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
