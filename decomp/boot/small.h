@@ -864,6 +864,10 @@ constexpr uint32_t EntryClose = off(0x0885F7E0);
 constexpr uint32_t TextDrawFmtFine = off(0x08844038);
 constexpr uint32_t TextDrawFmt = off(0x088441A4);
 constexpr uint32_t ExpAddLevelUp = off(0x0883D7E4);
+/* batch 57 (chains40.cpp) */
+constexpr uint32_t CardInSpecialSet = off(0x0884C584);
+constexpr uint32_t GpuVertsCopyMoved = off(0x08856144);
+constexpr uint32_t RecordTableCopy = off(0x088677D8);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

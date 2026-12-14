@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 14, todo 1067, verified 1027 (of 2108).
+Totals: done 17, todo 1064, verified 1027 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -1471,7 +1471,7 @@ Totals: done 14, todo 1067, verified 1027 (of 2108).
 | `0884C2FC` |  |  | todo |  |  |
 | `0884C430` |  |  | todo |  |  |
 | `0884C4BC` |  |  | todo |  |  |
-| `0884C584` |  |  | todo |  |  |
+| `0884C584` |  |  | done | 57 chains40 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0884C604` |  |  | todo |  |  |
 | `0884C690` |  |  | verified | 36 chains19 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0884C6EC` |  |  | todo |  |  |
@@ -1678,7 +1678,7 @@ Totals: done 14, todo 1067, verified 1027 (of 2108).
 | `088559CC` |  |  | todo |  |  |
 | `08855CA0` |  |  | todo |  |  |
 | `08855EF4` |  |  | todo |  |  |
-| `08856144` |  |  | todo |  |  |
+| `08856144` |  |  | done | 57 chains40 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `08856208` |  |  | verified | 24 chains7 | 20000 direct calls: same results with swaps on and skipped; verify clean |
 | `08856278` |  |  | verified | 24 chains7 | 20000 direct calls: same results with swaps on and skipped; verify clean |
 | `088562E8` |  |  | todo |  |  |
@@ -2006,7 +2006,7 @@ Totals: done 14, todo 1067, verified 1027 (of 2108).
 | `088675AC` |  |  | todo |  |  |
 | `0886766C` |  |  | todo |  |  |
 | `0886771C` |  |  | todo |  |  |
-| `088677D8` |  |  | todo |  |  |
+| `088677D8` |  |  | done | 57 chains40 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0886788C` |  |  | todo |  |  |
 | `08867960` |  |  | verified | 42 chains25 | 20000 direct calls: same results with swaps on and skipped |
 | `088679EC` |  |  | todo |  |  |
