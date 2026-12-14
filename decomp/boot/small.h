@@ -542,6 +542,36 @@ constexpr uint32_t LibcStreamDrop = off(0x08813390);
 constexpr uint32_t FontTextureSet = off(0x08844300);
 constexpr uint32_t ScriptSlotInit = off(0x088416B0);
 constexpr uint32_t CardFieldTimes10 = off(0x0884B7EC);
+/* batch 23 (chains6.cpp) */
+constexpr uint32_t CardHalfFieldTimes10 = off(0x0884B830);
+constexpr uint32_t CardFieldTimes10Or = off(0x0884B874);
+constexpr uint32_t CardHalfFieldTimes10Or = off(0x0884B8B8);
+constexpr uint32_t SoundJobStart = off(0x08862F70);
+constexpr uint32_t MovieCheckByte255 = off(0x0884E83C);
+constexpr uint32_t SoundEntryWordAt = off(0x0885BD30);
+constexpr uint32_t SoundEntryHalfAt = off(0x0885BE3C);
+constexpr uint32_t GfxTableLoadA = off(0x08820954);
+constexpr uint32_t GfxTableLoadB = off(0x088209B4);
+constexpr uint32_t GfxTableLoadC = off(0x08820A14);
+constexpr uint32_t GfxTableLoadD = off(0x0881FFD8);
+constexpr uint32_t GfxTableLoadE = off(0x08820038);
+constexpr uint32_t LibcPassFour = off(0x08816634);
+constexpr uint32_t CardHasFlag = off(0x0884B9EC);
+constexpr uint32_t BumpAlloc = off(0x0883560C);
+constexpr uint32_t SoundLevelSet = off(0x0885EF38);
+constexpr uint32_t MovieCheckFlag8 = off(0x088513CC);
+constexpr uint32_t LibcHooksSet = off(0x0882C194);
+constexpr uint32_t SoundVoiceClear = off(0x0885BBE4);
+constexpr uint32_t HeapFreeSlot = off(0x08841E5C);
+constexpr uint32_t MovieQueuePeekA = off(0x0885011C);
+constexpr uint32_t MovieQueuePeekB = off(0x088512C4);
+constexpr uint32_t CardIsTrioA = off(0x0884CAC8);
+constexpr uint32_t CardIsTrioB = off(0x0884CE94);
+constexpr uint32_t CardIsTrioC = off(0x0884E5E4);
+constexpr uint32_t TableEntryAt = off(0x08841664);
+constexpr uint32_t CardCheckNot6084 = off(0x0884DA18);
+constexpr uint32_t TextAddMark = off(0x0884B140);
+constexpr uint32_t GpuCommandOne = off(0x0883A93C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -682,4 +712,11 @@ constexpr uint32_t kScriptRunning = 0x08903124;    /* nonzero while a script is 
 /* batch 22 (chains5.cpp) */
 constexpr uint32_t kModuleFlags = 0x08BF07BC;  /* module ready words checked by ModuleAllLoaded (+0, +16, +20, +28) */
 constexpr uint32_t kGpuCommand = 0x08903E74;   /* a GPU command word, its value and a clear word */
+/* batch 23 (chains6.cpp) */
+constexpr uint32_t kBumpArea = 0x08903918;          /* a simple allocator: start, used, size */
+constexpr uint32_t kLibcHooks = 0x088EC060;         /* two C library routine slots */
+constexpr uint32_t kSoundLevel = 0x08C218DC;        /* a sound level record (signed halfword first) */
+constexpr uint32_t kSoundVoices = 0x08BFCDB0;       /* sound voice records of 64 bytes */
+constexpr uint32_t kSoundVoiceBuffers = 0x08BFD780; /* sound voice buffers, 24 KB apart */
+constexpr uint32_t kMarkTable = 0x088AD010;         /* 8-byte entries whose first byte is a text mark */
 }  // namespace boot
