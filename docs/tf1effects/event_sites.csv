@@ -1,0 +1,623 @@
+site,opcode,target,boundary,numeric_code,group,lua_event,status,evidence,traced_codes,target_function_id,containing_function_id,site_match
+0x117C,JAL,0xA9E94,notification,,,MAIN_PHASE_END_EARLY,complete,5G10.360–364,3,libduel_eng:09f15694,libduel_eng:09e6c8a8,interior
+0x1C61C,JAL,0x31D18,off-field-effect-dispatch,,,OFF_FIELD_EFFECT_REQUEST_ADMITTED,partial,5G10.730; zone 12 and matched pending record,,libduel_eng:09e9d518,libduel_eng:09e87a94,interior
+0x1CB1C,JAL,0x31D18,off-field-effect-dispatch,,,OFF_FIELD_EFFECT_REQUEST_ADMITTED,partial,5G10.730; zone 13 and matched pending record,,libduel_eng:09e9d518,libduel_eng:09e88234,interior
+0x1CBC8,JAL,0x31D18,off-field-effect-dispatch,,,OFF_FIELD_EFFECT_REQUEST_ADMITTED,partial,5G10.730; zone 14 and matched pending record,,libduel_eng:09e9d518,libduel_eng:09e88234,interior
+0x1D8D0,JAL,0xA9E94,notification,,,NORMAL_SUMMON_ATTEMPT|FLIP_SUMMON_ATTEMPT|SPECIAL_SUMMON_ATTEMPT,complete,5G10.448; scoped Lua,31|32|33,libduel_eng:09f15694,libduel_eng:09e88d90,interior
+0x1DBCC,JAL,0xCA7FC,tribute-origin,,,TRIBUTE_REQUEST_ADMITTED|TRIBUTE_COMMITTED,partial,5G10.765; Normal Summon materials,,libduel_eng:09f35ffc,libduel_eng:09e89110,interior
+0x1E2C4,JAL,0x49E40,g1-request,0.0,2.0,NORMAL_SUMMON,partial,"5G10.733; tribute record, group 2 and relative-side bit",,libduel_eng:09eb5640,libduel_eng:09e89110,interior
+0x1E3CC,JAL,0x49E40,g1-request,0.0,1.0,NORMAL_SUMMON,partial,"5G10.708; tribute observer, observer serial",,libduel_eng:09eb5640,libduel_eng:09e89110,interior
+0x1E418,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09e89110,interior
+0x1E890,JAL,0x49E40,g1-request,6.0,1.0,NORMAL_SUMMON,partial,5G10.709–710; native self and tribute payload,,libduel_eng:09eb5640,libduel_eng:09e89110,interior
+0x1E978,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09e89110,interior
+0x1E9A4,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09e89110,interior
+0x1EE20,JAL,0x49E40,g1-request,7.0,1.0,FLIP_SUMMON,partial,"5G10.727; recipient ID 6326, native-only scan",,libduel_eng:09eb5640,libduel_eng:09e8a1ec,interior
+0x1EF1C,JAL,0x49E40,g1-request,,,FLIP_SUMMON,partial,5G10.746; field observer 6640 with physical slot exclusion,7,libduel_eng:09eb5640,libduel_eng:09e8a1ec,interior
+0x1F20C,JAL,0x49E40,g1-request,7.0,1.0,FLIP_SUMMON,partial,self producer; exact group and code in native inventory,,libduel_eng:09eb5640,libduel_eng:09e8a1ec,interior
+0x1F2D8,JAL,0x49E40,g1-request,,,FLIP_SUMMON,partial,5G10.746; feasibility and CMD 0x61 precede request,7,libduel_eng:09eb5640,libduel_eng:09e8a1ec,interior
+0x1F914,JAL,0xCD700,post-placement-bookkeeping-request,,,SPECIAL_SUMMON,partial,5G10.802; CMD 0x45 post-placement bookkeeping precedes Special result; generic branches separate,,libduel_eng:09f38f00,libduel_eng:09e8ab24,interior
+0x200A0,JAL,0x49E40,g1-request,8.0,1.0,SPECIAL_SUMMON,partial,5G10.450–451; mode-3 result overlap,,libduel_eng:09eb5640,libduel_eng:09e8ab24,interior
+0x209E0,JAL,0x49E40,g1-request,,,NORMAL_SUMMON|FLIP_SUMMON|SPECIAL_SUMMON|MONSTER_SET,partial,"5G10.734; result scan, ID 5123 and batch gate",,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x20B2C,JAL,0x49E40,g1-request,,,SPECIAL_SUMMON,partial,"5G10.734; result code 8, ID 5956 and field bit 4",8,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x20CB8,JAL,0x49E40,g1-request,,,NORMAL_SUMMON|FLIP_SUMMON|SPECIAL_SUMMON|MONSTER_SET,partial,"5G10.734; result scan, ID 5840 and subject gates",,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x20DE0,JAL,0x49E40,g1-request,,,NORMAL_SUMMON|SPECIAL_SUMMON,partial,"5G10.734; result 6 or 8, slot 10 and subject classifier",6|8,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x20EF4,JAL,0x49E40,g1-request,,1.0,NORMAL_SUMMON|FLIP_SUMMON|SPECIAL_SUMMON|MONSTER_SET,partial,5G10.734; self request with admitted subject ID,,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x20FF4,JAL,0x49E40,g1-request,,,NORMAL_SUMMON|SPECIAL_SUMMON|MONSTER_SET,partial,"5G10.734; result scan, ID 5016, excludes code 7",6|8|9,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x210E8,JAL,0x49E40,g1-request,,,NORMAL_SUMMON|FLIP_SUMMON|MONSTER_SET,partial,"5G10.734; opposite side ID 4999, excludes code 8",6|7|9,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x211CC,JAL,0x49E40,g1-request,,,NORMAL_SUMMON,partial,"5G10.734; opposite side ID 6565, requires code 6",6,libduel_eng:09eb5640,libduel_eng:09e8bd30,interior
+0x211E8,JAL,0xA9E94,notification,,,MONSTER_SET|FLIP_SUMMON|SPECIAL_SUMMON,partial,5G10.448; mode-gated hook,6|7|8|9,libduel_eng:09f15694,libduel_eng:09e8bd30,interior
+0x2129C,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09e8bd30,interior
+0x28504,JAL,0xC38D8,tribute-origin,,,TRIBUTE_REQUEST_ADMITTED|TRIBUTE_COMMITTED,partial,5G10.765; Valkyrion Hand material,,libduel_eng:09f2f0d8,libduel_eng:09e93afc,interior
+0x28530,JAL,0xCA7FC,tribute-origin,,,TRIBUTE_REQUEST_ADMITTED|TRIBUTE_COMMITTED,partial,5G10.765; Valkyrion field materials,,libduel_eng:09f35ffc,libduel_eng:09e93afc,interior
+0x2898C,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09e94160,interior
+0x2D4B4,JAL,0xCD700,coin-result-enqueue,,,COINS_TOSSED,partial,5G10.785; CMD 0x5C exposes up to 16 complete tosses,,libduel_eng:09f38f00,libduel_eng:09e98bbc,interior
+0x2D6E0,JAL,0xCD700,die-result-enqueue,,,DIE_ROLLED,partial,5G10.785; one CMD 0x5D per die,,libduel_eng:09f38f00,libduel_eng:09e98e3c,interior
+0x2DA94,JAL,0x2D3BC,coin-result-frame,,,COINS_TOSSED,partial,5G10.785; CMD 0x5C exposes up to 16 complete tosses,,libduel_eng:09e98bbc,libduel_eng:09e99008,interior
+0x2DAA4,JAL,0x2D63C,die-result-frame,,,DIE_ROLLED,partial,5G10.785; one CMD 0x5D per die,,libduel_eng:09e98e3c,libduel_eng:09e99008,interior
+0x2E778,JAL,0xCD700,hand-ui-cycle-request,,,,excluded,5G10.796; CMD 0x53 cycles Hand UI; no descriptor or count change,,libduel_eng:09f38f00,libduel_eng:09e99e6c,interior
+0x2E980,JAL,0xCD700,hand-ui-cycle-request,,,,excluded,5G10.796; CMD 0x53 cycles Hand UI; no descriptor or count change,,libduel_eng:09f38f00,libduel_eng:09e9a064,interior
+0x2ED2C,JAL,0xCD700,hand-ui-cycle-request,,,,excluded,5G10.796; CMD 0x53 cycles Hand UI; no descriptor or count change,,libduel_eng:09f38f00,libduel_eng:09e9a3bc,interior
+0x2F84C,JAL,0x49744,chain-resolution,,,CHAIN_LINK_NEGATED|CHAIN_LINK_RESOLUTION_ENDED,complete,5G10.760; sender replay resolver hook,,libduel_eng:09eb4f44,libduel_eng:09e9afb8,interior
+0x2FAF8,JAL,0x4A16C,g1-event-aware-paired,,,SPELL_TRAP_REQUEST_ADMITTED,partial,paired matcher; scoped Lua,,libduel_eng:09eb596c,libduel_eng:09e9b220,interior
+0x2FB60,JAL,0x49ECC,g1-event-aware,,,SPELL_TRAP_REQUEST_ADMITTED,partial,unpaired matcher; scoped Lua,,libduel_eng:09eb56cc,libduel_eng:09e9b220,interior
+0x2FC24,JAL,0x4A16C,g1-event-aware-paired,,,HAND_EFFECT_REQUEST_ADMITTED,partial,paired matcher and scoped Lua,,libduel_eng:09eb596c,libduel_eng:09e9b398,interior
+0x2FC5C,JAL,0x49ECC,g1-event-aware,,,HAND_EFFECT_REQUEST_ADMITTED,partial,unpaired matcher and scoped Lua,,libduel_eng:09eb56cc,libduel_eng:09e9b398,interior
+0x2FD70,JAL,0x4A16C,g1-event-aware-paired,,,SPELL_TRAP_REQUEST_ADMITTED,partial,alternate paired matcher; scoped Lua,,libduel_eng:09eb596c,libduel_eng:09e9b4b8,interior
+0x2FDB8,JAL,0x49ECC,g1-event-aware,,,SPELL_TRAP_REQUEST_ADMITTED,partial,alternate unpaired matcher; scoped Lua,,libduel_eng:09eb56cc,libduel_eng:09e9b4b8,interior
+0x2FF14,JAL,0x31D18,off-field-effect-dispatch,,,OFF_FIELD_EFFECT_REQUEST_ADMITTED,partial,5G10.730; dynamic zone from selector,,libduel_eng:09e9d518,libduel_eng:09e9b640,interior
+0x317E0,J,0x49E40,g1-request,,,OFF_FIELD_EFFECT_REQUEST_ADMITTED,partial,5G10.730; location 16 only with matching normalized serial,0,libduel_eng:09eb5640,libduel_eng:09e9cfc0,interior
+0x31808,J,0x49E40,g1-request,,,OFF_FIELD_EFFECT_REQUEST_ADMITTED,partial,5G10.730; Graveyard activation request with explicit serial,0,libduel_eng:09eb5640,libduel_eng:09e9cfc0,interior
+0x318B8,JAL,0x49E40,g1-request,35.0,2.0,DIAMOND_DUDE_PROXY_REQUESTED,complete,5G10.312–315; request and pending record,,libduel_eng:09eb5640,libduel_eng:09e9d080,interior
+0x329C8,JAL,0xCD700,battle-entry-cleanup-request,,,BATTLE_PHASE_STARTED,partial,5G10.808; CMD 0x18 cleanup enqueued before CMD 0x0F phase commit,,libduel_eng:09f38f00,libduel_eng:09e9e120,interior
+0x32A54,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE,partial,"5G10.747; Hand recipient 6778, result in payload",,libduel_eng:09eb5640,libduel_eng:09e9e120,interior
+0x33CFC,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09e9f338,interior
+0x33D10,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09e9f338,interior
+0x33ED4,JAL,0xBD338,lp-deduction-request,,,LP_DEDUCTED,partial,5G10.518; shared mode-3 request before commit,,libduel_eng:09f28b38,libduel_eng:09e9f338,interior
+0x33FB8,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09e9f6f0,interior
+0x343C8,JAL,0xC0A94,battle-state-flag-request,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.794; routed through local commit and only on a bit delta,,libduel_eng:09f2c294,libduel_eng:09e9f7f0,interior
+0x34658,JAL,0x49E40,g1-request,,,ATTACK_DECLARED,partial,5G10.218; attacker-native registration,,libduel_eng:09eb5640,libduel_eng:09e9f7f0,interior
+0x34758,JAL,0x49E40,g1-request,,,ATTACK_TARGETED,partial,5G10.744; defender 6776 before common publisher,18,libduel_eng:09eb5640,libduel_eng:09e9f7f0,interior
+0x34848,JAL,0x49E40,g1-request,,,ATTACK_DECLARED,partial,5G10.219; observer identity differs from attacker,,libduel_eng:09eb5640,libduel_eng:09e9f7f0,interior
+0x34870,JAL,0xA9E94,notification,18.0,,ATTACK_DECLARED,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09e9f7f0,interior
+0x348C4,JAL,0xA9E94,notification,19.0,,BATTLE_STEP,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09e9f7f0,interior
+0x349D8,JAL,0xC0A94,battle-state-flag-request,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.794; routed through local commit and only on a bit delta,,libduel_eng:09f2c294,libduel_eng:09ea00fc,interior
+0x34E30,JAL,0x49E40,g1-request,20.0,1.0,DAMAGE_STEP_STARTED,partial,5G10.744; raw 0x14 with packed payload,,libduel_eng:09eb5640,libduel_eng:09ea00fc,interior
+0x34F14,JAL,0x49E40,g1-request,0.0,1.0,DAMAGE_STEP_STARTED,partial,5G10.733; defender 6185 and preserved payload,,libduel_eng:09eb5640,libduel_eng:09ea00fc,interior
+0x3570C,JAL,0x49E40,g1-request,20.0,1.0,DAMAGE_STEP_STARTED,partial,5G10.744; alternate raw 0x14 with packed payload,,libduel_eng:09eb5640,libduel_eng:09ea00fc,interior
+0x357F4,JAL,0x49E40,g1-request,20.0,1.0,DAMAGE_STEP_STARTED,partial,native separate responder path; NATIVE_ATTACK_PRODUCERS,,libduel_eng:09eb5640,libduel_eng:09ea00fc,interior
+0x35800,JAL,0xA9E94,notification,20.0,,DAMAGE_STEP_STARTED,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09ea00fc,interior
+0x35DE8,JAL,0x49E40,g1-request,0.0,1.0,DAMAGE_CALCULATION,partial,5G10.733; defender 4762 and opponent gate,,libduel_eng:09eb5640,libduel_eng:09ea1058,interior
+0x35F40,JAL,0x49E40,g1-request,13.0,1.0,DAMAGE_CALCULATION,partial,native attacker modifiers; publisher hook 0x35FB0,,libduel_eng:09eb5640,libduel_eng:09ea1058,interior
+0x35FA4,JAL,0x49E40,g1-request,13.0,1.0,DAMAGE_CALCULATION,partial,native second combatant modifiers; publisher hook 0x35FB0,,libduel_eng:09eb5640,libduel_eng:09ea1058,interior
+0x35FB0,JAL,0xA9E94,notification,13.0,,DAMAGE_CALCULATION,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09ea1058,interior
+0x36464,JAL,0x49E40,g1-request,,,BATTLE_REVEAL_REQUESTED,partial,"5G10.744; raw 0x15 with packed payload, outside Lua hook sites",21,libduel_eng:09eb5640,libduel_eng:09ea1058,interior
+0x36610,JAL,0xA9E94,notification,14.0,,BATTLE_DAMAGE_PENDING,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09ea1cb0,interior
+0x3672C,JAL,0x49E40,g1-request,15.0,1.0,ROCKET_WARRIOR_PENALTY_APPLIED,partial,5G10.542–544; separate record commit,,libduel_eng:09eb5640,libduel_eng:09ea1cb0,interior
+0x36800,JAL,0x49E40,g1-request,15.0,1.0,BATTLE_DAMAGE,partial,"5G10.744; raw 0x0F, first combatant request",,libduel_eng:09eb5640,libduel_eng:09ea1cb0,interior
+0x3687C,JAL,0x49E40,g1-request,15.0,1.0,BATTLE_DAMAGE,partial,"5G10.744; raw 0x0F, second combatant request",,libduel_eng:09eb5640,libduel_eng:09ea1cb0,interior
+0x368EC,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09ea1cb0,interior
+0x36BAC,JAL,0x49E40,g1-request,,,BATTLE_REVEAL_REQUESTED,complete,5G10.744; 5G10.311; first original hooked request,21,libduel_eng:09eb5640,libduel_eng:09ea2280,interior
+0x36CCC,JAL,0xCD700,type3-record-4400-request,,,,unknown,5G10.804; capped record 4400; native minimum reader and End Phase decrement verified statically,,libduel_eng:09f38f00,libduel_eng:09ea2280,interior
+0x36D30,JAL,0x49E40,g1-request,,,BATTLE_REVEAL_REQUESTED,complete,5G10.744; 5G10.311; second original hooked request,21,libduel_eng:09eb5640,libduel_eng:09ea2280,interior
+0x36E78,JAL,0xCD700,type3-record-4400-request,,,,unknown,5G10.804; capped record 4400; native minimum reader and End Phase decrement verified statically,,libduel_eng:09f38f00,libduel_eng:09ea2280,interior
+0x36F6C,JAL,0x49E40,g1-request,,,BATTLE_REVEAL_REQUESTED,complete,5G10.744; 5G10.311; third original hooked request,21,libduel_eng:09eb5640,libduel_eng:09ea2280,interior
+0x370A8,JAL,0x49E40,g1-request,,,BATTLE_REVEAL_REQUESTED,partial,"5G10.744; raw 0x15 after feasibility and CMD 0x61, outside Lua hook sites",21,libduel_eng:09eb5640,libduel_eng:09ea2280,interior
+0x37FEC,JAL,0x49E40,g1-request,,,BATTLE_DESTROYED,partial,5G10.745; raw 0x16; owner snapshot and separate destroyed serial,22,libduel_eng:09eb5640,libduel_eng:09ea28d8,interior
+0x38220,JAL,0x49E40,g1-request,22.0,1.0,BATTLE_DESTROYED,partial,"5G10.736; field serial, battle payload from sp+148",,libduel_eng:09eb5640,libduel_eng:09ea28d8,interior
+0x38794,JAL,0x49E40,g1-request,,,BATTLE_DESTROYED,partial,"5G10.736; saved battle record, payload from sp+120",22,libduel_eng:09eb5640,libduel_eng:09ea28d8,interior
+0x38A14,JAL,0x49E40,g1-request,22.0,1.0,BATTLE_DESTROYED,partial,5G10.736; field serial via saved slot pointer,,libduel_eng:09eb5640,libduel_eng:09ea28d8,interior
+0x39280,JAL,0x49E40,g1-request,,,,partial,5G10.745; raw zero; attacker record with opposing coordinates,0,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x39364,JAL,0x49E40,g1-request,,,,partial,5G10.745; raw zero; field scan with zero payload,0,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x393F0,JAL,0x49E40,g1-request,,,,partial,5G10.745; raw zero; alternate side/slot derived after zone lookup,0,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x394B4,JAL,0x49E40,g1-request,,,,partial,5G10.745; raw zero; Hand gate for 6721 and attacker record,0,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x39504,JAL,0x49E40,g1-request,0.0,1.0,,partial,"5G10.705; attacker-slot request, upstream predicate open",,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x39644,JAL,0x49E40,g1-request,0.0,1.0,,partial,"5G10.705; relation record type 10, card 6814",,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x397BC,JAL,0x49E40,g1-request,0.0,1.0,,partial,5G10.705–706; Amazoness Arena payment resolver,,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x398EC,JAL,0x49E40,g1-request,,,,partial,5G10.745; raw zero; defender record with opposing coordinates,0,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x399D0,JAL,0x49E40,g1-request,,,,partial,5G10.745; raw zero; mirrored field scan with zero payload,0,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x39A60,JAL,0x49E40,g1-request,,,,partial,5G10.745; raw zero; mirrored alternate side/slot after zone lookup,0,libduel_eng:09eb5640,libduel_eng:09ea456c,interior
+0x39C4C,JAL,0xA9E94,notification,23.0,,BATTLE_PHASE_END,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09ea53f4,interior
+0x39E88,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09ea53f4,interior
+0x3A180,JAL,0x49E40,g1-request,0.0,2.0,HAND_EFFECT_REQUEST_ADMITTED,partial,5G10.732; native auto-request for hand card 5141,,libduel_eng:09eb5640,libduel_eng:09ea53f4,interior
+0x3A28C,JAL,0x49E40,g1-request,0.0,1.0,,partial,5G10.732; field card 6805 and subsequent command,,libduel_eng:09eb5640,libduel_eng:09ea53f4,interior
+0x3A5F8,JAL,0x49E40,g1-request,,,,partial,5G10.747; opposite-side Graveyard recipient 5489,0,libduel_eng:09eb5640,libduel_eng:09ea53f4,interior
+0x3A71C,JAL,0xC1B94,battle-relation-scan,,,RELATION_REMOVED,partial,5G10.755; 5113 battle cleanup entry,,libduel_eng:09f2d394,libduel_eng:09ea5ebc,interior
+0x3A810,JAL,0xC0A94,battle-state-flag-request,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.794; routed through local commit and only on a bit delta,,libduel_eng:09f2c294,libduel_eng:09ea5fc8,interior
+0x3AC78,JAL,0x49E40,g1-request,1.0,2.0,DRAW_PHASE,partial,"5G10.742; raw 1, Hand lookup 5373",,libduel_eng:09eb5640,libduel_eng:09ea618c,interior
+0x3AD84,JAL,0x49E40,g1-request,,,DRAW_PHASE,partial,"5G10.747; field recipient 5316, native raw-zero request",0,libduel_eng:09eb5640,libduel_eng:09ea618c,interior
+0x3AE00,JAL,0x49E40,g1-request,,,DRAW_PHASE,partial,"5G10.747; field recipient 6807, native raw-zero request",0,libduel_eng:09eb5640,libduel_eng:09ea618c,interior
+0x3AE7C,JAL,0x49E40,g1-request,,,DRAW_PHASE,partial,"5G10.747; Graveyard recipient 6532, native raw-zero request",0,libduel_eng:09eb5640,libduel_eng:09ea618c,interior
+0x3AFA0,JAL,0xBE2B8,draw-request-builder,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; Draw Phase request builder,,libduel_eng:09f29ab8,libduel_eng:09ea618c,interior
+0x3AFC8,JAL,0xA9E94,notification,1.0,,DRAW_PHASE,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09ea618c,interior
+0x3B10C,JAL,0x49E40,g1-request,,,END_PHASE,partial,5G10.747; field scan and descriptor serial,5,libduel_eng:09eb5640,libduel_eng:09ea6850,interior
+0x3B258,JAL,0x49E40,g1-request,,,END_PHASE,partial,5G10.747; alternate field scan via divided index,5,libduel_eng:09eb5640,libduel_eng:09ea6988,interior
+0x3B390,JAL,0x49E40,g1-request,,,END_PHASE,partial,5G10.747; mirrored field scan and descriptor serial,5,libduel_eng:09eb5640,libduel_eng:09ea6ad0,interior
+0x3B4E0,JAL,0x49E40,g1-request,,,END_PHASE,partial,5G10.747; mirrored alternate field scan,5,libduel_eng:09eb5640,libduel_eng:09ea6c0c,interior
+0x3B5B4,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE|HAND_EFFECT_REQUEST_ADMITTED,partial,5G10.731; automatic Hand request before native command,,libduel_eng:09eb5640,libduel_eng:09ea6d54,interior
+0x3B76C,JAL,0x49E40,g1-request,5.0,1.0,END_PHASE,complete,5G10.366; native phase registry bridge,,libduel_eng:09eb5640,libduel_eng:09ea6e64,interior
+0x3B840,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE|HAND_EFFECT_REQUEST_ADMITTED,partial,"5G10.731; ID 5560, automatic Hand request",,libduel_eng:09eb5640,libduel_eng:09ea6fd0,interior
+0x3B8EC,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE|HAND_EFFECT_REQUEST_ADMITTED,partial,"5G10.731; ID 5817, automatic Hand request",,libduel_eng:09eb5640,libduel_eng:09ea707c,interior
+0x3BA1C,JAL,0x49E40,g1-request,,,END_PHASE,partial,"5G10.742; raw 5, visible banished descriptor",5,libduel_eng:09eb5640,libduel_eng:09ea7128,interior
+0x3BAF4,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE,partial,"5G10.742; raw 5, fixed recipient 6332",,libduel_eng:09eb5640,libduel_eng:09ea727c,interior
+0x3BD80,JAL,0x49E40,g1-request,5.0,1.0,END_PHASE,partial,"5G10.742; raw 5, field slot and descriptor serial",,libduel_eng:09eb5640,libduel_eng:09ea7450,interior
+0x3C048,JAL,0x49E40,g1-request,5.0,1.0,END_PHASE,partial,"5G10.742; raw 5, field slot and separate payload",,libduel_eng:09eb5640,libduel_eng:09ea772c,interior
+0x3C8C8,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE,partial,"5G10.742; raw 5, fixed recipient 5109, zero serial",,libduel_eng:09eb5640,libduel_eng:09ea8088,interior
+0x3CB84,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE,partial,5G10.657; Super Rejuvenation record and resolver,,libduel_eng:09eb5640,libduel_eng:09ea82d4,interior
+0x3CC64,JAL,0x49E40,g1-request,5.0,2.0,END_PHASE,partial,"5G10.742; raw 5, recipient 5030 keyed to Graveyard",,libduel_eng:09eb5640,libduel_eng:09ea83f4,interior
+0x3CDE8,JAL,0x49E40,g1-request,,,END_PHASE,partial,"5G10.742; raw 5, field slot and ID resolver",5,libduel_eng:09eb5640,libduel_eng:09ea84f8,interior
+0x3CFA8,JAL,0x49E40,g1-request,,,END_PHASE,partial,"5G10.742; raw 5, table ID and zero serial",5,libduel_eng:09eb5640,libduel_eng:09ea864c,interior
+0x3D150,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09ea88fc,interior
+0x3D4BC,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09ea8c5c,interior
+0x3D70C,JAL,0xA9E94,notification,,,END_PHASE,complete,5G10.366; G1 at 0x3B76C,5,libduel_eng:09f15694,libduel_eng:09ea8d94,interior
+0x3DA1C,JAL,0xC5280,counter-record-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, explicit channel",,libduel_eng:09f30a80,libduel_eng:09ea8d94,interior
+0x3DB54,JAL,0xCA12C,card-local-counter-expiry-request,,,DESTRUCTION_REQUESTED|SENT_TO_GRAVEYARD,complete,5G10.813; End Phase threshold reaches CMD 0x31 and preserves key at Graveyard commit,,libduel_eng:09f3592c,libduel_eng:09ea8d94,interior
+0x3DBB4,JAL,0xCA12C,card-local-counter-expiry-request,,,DESTRUCTION_REQUESTED|SENT_TO_GRAVEYARD,complete,5G10.813; End Phase threshold reaches CMD 0x31 and preserves key at Graveyard commit,,libduel_eng:09f3592c,libduel_eng:09ea8d94,interior
+0x3DE24,JAL,0xCD700,type3-record-4400-request,,,,unknown,5G10.804; capped record 4400; native minimum reader and End Phase decrement verified statically,,libduel_eng:09f38f00,libduel_eng:09ea8d94,interior
+0x3DE48,JAL,0xCA12C,end-phase-record-expiry-request,,,FIELD_DEPARTURE|DESTRUCTION_REQUESTED|SENT_TO_GRAVEYARD,complete,5G10.805/806; expiry enters CMD 0x31 and preserves physical key through Graveyard commit,,libduel_eng:09f3592c,libduel_eng:09ea8d94,interior
+0x3E634,JAL,0xA9E94,notification,,,MAIN_PHASE_END_EARLY,complete,5G10.249,3,libduel_eng:09f15694,libduel_eng:09ea9a08,interior
+0x3E770,JAL,0x49E40,g1-request,,,MAIN_PHASE_END_FINAL,partial,5G10.747; field candidate may defer the raw 4 publisher,0,libduel_eng:09eb5640,libduel_eng:09ea9a08,interior
+0x3E79C,JAL,0xA9E94,notification,4.0,,MAIN_PHASE_END_FINAL,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09ea9a08,interior
+0x3EDC4,JAL,0x49E40,g1-request,,,STANDBY_PHASE,partial,"5G10.743; field matcher, first slot scan",2,libduel_eng:09eb5640,libduel_eng:09eaa508,interior
+0x3EF00,JAL,0x49E40,g1-request,,,STANDBY_PHASE,partial,"5G10.743; field matcher, alternate slot scan",2,libduel_eng:09eb5640,libduel_eng:09eaa640,interior
+0x3F0A0,JAL,0x49E40,g1-request,2.0,1.0,STANDBY_PHASE,partial,5G10.727; recipient ID 6782 and flag gate,,libduel_eng:09eb5640,libduel_eng:09eaa784,interior
+0x3F18C,JAL,0x49E40,g1-request,2.0,2.0,STANDBY_PHASE,partial,"5G10.743; Hand recipient 5132, lookup in payload",,libduel_eng:09eb5640,libduel_eng:09eaa930,interior
+0x3F208,JAL,0x49E40,g1-request,2.0,2.0,STANDBY_PHASE,partial,"5G10.743; Hand recipient 6658, lookup in payload",,libduel_eng:09eb5640,libduel_eng:09eaa9ac,interior
+0x3F45C,JAL,0x49E40,g1-request,,,STANDBY_PHASE,partial,5G10.743; Graveyard descriptor 5209,2,libduel_eng:09eb5640,libduel_eng:09eaaba0,interior
+0x3F5D0,JAL,0x49E40,g1-request,,,STANDBY_PHASE,partial,5G10.743; field descriptor and ID resolver,2,libduel_eng:09eb5640,libduel_eng:09eaad00,interior
+0x3F710,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eaae34,interior
+0x3F830,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eaaf7c,interior
+0x3FA18,JAL,0x49E40,g1-request,,,STANDBY_PHASE,partial,5G10.743; Graveyard descriptor scan,2,libduel_eng:09eb5640,libduel_eng:09eab154,interior
+0x3FBFC,JAL,0x49E40,g1-request,,,STANDBY_PHASE,partial,5G10.743; Graveyard descriptor 6005 with feasibility check,2,libduel_eng:09eb5640,libduel_eng:09eab274,interior
+0x3FEB0,JAL,0x49E40,g1-request,2.0,1.0,STANDBY_PHASE,complete,5G10.365; native phase registry bridge,,libduel_eng:09eb5640,libduel_eng:09eab59c,interior
+0x3FF94,JAL,0x49E40,g1-request,2.0,2.0,STANDBY_PHASE,partial,5G10.743; Hand lookup serial and dynamic recipient,,libduel_eng:09eb5640,libduel_eng:09eab718,interior
+0x40324,JAL,0x49E40,g1-request,,,STANDBY_PHASE,partial,5G10.743; alternate field descriptor and ID resolver,2,libduel_eng:09eb5640,libduel_eng:09eaba50,interior
+0x40840,JAL,0xA9E94,notification,,,STANDBY_PHASE,complete,5G10.365; G1 at 0x3FEB0,2,libduel_eng:09f15694,libduel_eng:09eabdc4,interior
+0x40CEC,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09eabdc4,interior
+0x40D28,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09eabdc4,interior
+0x40D68,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09eabdc4,interior
+0x40F7C,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09eabdc4,interior
+0x4123C,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09eabdc4,interior
+0x41548,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eabdc4,interior
+0x4155C,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eabdc4,interior
+0x44D94,JAL,0xC5280,counter-record-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, explicit channel",,libduel_eng:09f30a80,libduel_eng:09eae5fc,interior
+0x45E8C,JAL,0xCD700,draw-fifo-request,,,DRAW_REQUEST_ADMITTED,complete,5G10.759; CMD 0x55 guarded FIFO admission hook,,libduel_eng:09f38f00,libduel_eng:09eb14f4,interior
+0x45EC0,JAL,0xCD700,draw-fifo-request,,,DRAW_REQUEST_ADMITTED,complete,5G10.759; CMD 0x55 guarded FIFO admission hook,,libduel_eng:09f38f00,libduel_eng:09eb14f4,interior
+0x46DEC,JAL,0xCD700,scenario-field-reconstruction,,,,excluded,"5G10.783; scenario setup clears slot ID before queuing reconstruction, no ID transition",,libduel_eng:09f38f00,libduel_eng:09eb24a8,interior
+0x46F2C,JAL,0xCD700,draw-fifo-request,,,DRAW_REQUEST_ADMITTED,complete,5G10.759; CMD 0x55 guarded FIFO admission hook,,libduel_eng:09f38f00,libduel_eng:09eb24a8,interior
+0x46F7C,JAL,0xCD700,draw-fifo-request,,,DRAW_REQUEST_ADMITTED,complete,5G10.759; CMD 0x55 guarded FIFO admission hook,,libduel_eng:09f38f00,libduel_eng:09eb24a8,interior
+0x46FF8,JAL,0xCD700,duel-message-request,,,,excluded,5G10.797; CMD 0x66 message and UI wait; no turn commit,,libduel_eng:09f38f00,libduel_eng:09eb24a8,interior
+0x48400,JAL,0xEFB1C,chain-receive,,,CHAIN_LINK_NEGATED|CHAIN_LINK_RESOLUTION_ENDED,partial,5G10.760; dependent remote receive hook,,libduel_eng:09f5b31c,libduel_eng:09eb3bc4,interior
+0x48CB8,JAL,0x2FA20,spell-trap-confirmation,,,SPELL_TRAP_REQUEST_ADMITTED,partial,5G10.762; confirmation from menu branch,,libduel_eng:09e9b220,libduel_eng:09eb4368,interior
+0x49EA8,JAL,0x49BB0,g1-insert,,,,excluded,forwarding from enumerated 0x49E40 ingress,,libduel_eng:09eb53b0,libduel_eng:09eb5640,interior
+0x4A0A0,JAL,0x49BB0,g1-insert,,,SPELL_TRAP_REQUEST_ADMITTED|HAND_EFFECT_REQUEST_ADMITTED,partial,unpaired matcher; buffered event,,libduel_eng:09eb53b0,libduel_eng:09eb56cc,interior
+0x4A14C,JAL,0x49BB0,g1-insert,,,SPELL_TRAP_REQUEST_ADMITTED|HAND_EFFECT_REQUEST_ADMITTED,partial,unpaired matcher; empty buffer,,libduel_eng:09eb53b0,libduel_eng:09eb56cc,interior
+0x4A348,JAL,0x49BB0,g1-insert,,,SPELL_TRAP_REQUEST_ADMITTED|HAND_EFFECT_REQUEST_ADMITTED,partial,paired matcher; buffered event,,libduel_eng:09eb53b0,libduel_eng:09eb596c,interior
+0x4A3F4,JAL,0x49BB0,g1-insert,,,SPELL_TRAP_REQUEST_ADMITTED|HAND_EFFECT_REQUEST_ADMITTED,partial,paired matcher; empty buffer,,libduel_eng:09eb53b0,libduel_eng:09eb596c,interior
+0x4A424,J,0x49BB0,g1-insert,,,FORCED_ACTIVATION_REQUESTED,partial,5G10.312/447; one of three callers covered,,libduel_eng:09eb53b0,libduel_eng:09eb5c18,interior
+0x4AC1C,JAL,0x2FA20,spell-trap-confirmation,,,SPELL_TRAP_REQUEST_ADMITTED,partial,5G10.762; confirmation from selector predecessor,,libduel_eng:09e9b220,libduel_eng:09eb6000,interior
+0x4ADE4,JAL,0xCD700,source-reorder-request,,,SOURCE_ZONE_REORDERED,partial,5G10.778/779; keyed source reorder request,,libduel_eng:09f38f00,libduel_eng:09eb6460,interior
+0x4B604,JAL,0xCD700,chain-depth-presentation-request,,,,excluded,5G10.809; CMD 0x12 presents numbered chain entries and maintains historical maximum,,libduel_eng:09f38f00,libduel_eng:09eb6460,interior
+0x4B768,JAL,0x49BB0,g1-insert,,,CHAIN_LINK_NEGATED,partial,5G10.338/355–356; stage 11 field response,,libduel_eng:09eb53b0,libduel_eng:09eb6460,interior
+0x4B814,JAL,0x49BB0,g1-insert,,,CHAIN_LINK_NEGATED,partial,5G10.338/355–356; stage 11 saved attacker,,libduel_eng:09eb53b0,libduel_eng:09eb6460,interior
+0x4B8B0,JAL,0x49BB0,g1-insert,,,CHAIN_LINK_NEGATED,partial,5G10.338/355–356; stage 11 saved defender,,libduel_eng:09eb53b0,libduel_eng:09eb6460,interior
+0x4D200,JAL,0x49744,chain-resolution,,,CHAIN_LINK_NEGATED|CHAIN_LINK_RESOLUTION_ENDED,complete,5G10.760; ordinary resolver hook,,libduel_eng:09eb4f44,libduel_eng:09eb7248,interior
+0x4D4B4,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09eb7248,interior
+0x4D54C,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eb7248,interior
+0x4D5A0,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eb7248,interior
+0x4D5E4,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eb7248,interior
+0x4D654,JAL,0x49E40,g1-request,,,,partial,5G10.748; raw zero; field recipient 5819 and side-difference bit,0,libduel_eng:09eb5640,libduel_eng:09eb7248,interior
+0x4D6A4,JAL,0x49E40,g1-request,,,,partial,"5G10.748; raw zero; field recipients 6711, 6694, 6690",0,libduel_eng:09eb5640,libduel_eng:09eb7248,interior
+0x4D6DC,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09eb7248,interior
+0x4D8EC,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09eb7248,interior
+0x4DA10,JAL,0x49E40,g1-request,0.0,2.0,,partial,5G10.732; chain follow-up 6410 and payload from prior record,,libduel_eng:09eb5640,libduel_eng:09eb7248,interior
+0x4DB1C,JAL,0x49E40,g1-request,0.0,2.0,,partial,5G10.732; chain follow-up 6696 uses lookup key 6410,,libduel_eng:09eb5640,libduel_eng:09eb7248,interior
+0x4E0B8,JAL,0x4AC60,chain-selection,,,CHAIN_LINK_ACCEPTED|SPELL_TRAP_ACTIVATED|SPELL_TRAP_EFFECT_ACTIVATED,complete,5G10.760; ordinary selector hook,,libduel_eng:09eb6460,libduel_eng:09eb98a0,interior
+0x4E230,JAL,0x4AC60,chain-selection,,,CHAIN_LINK_ACCEPTED|SPELL_TRAP_ACTIVATED|SPELL_TRAP_EFFECT_ACTIVATED,complete,5G10.760; response-window selector hook,,libduel_eng:09eb6460,libduel_eng:09eb9940,interior
+0x5C424,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ec7bf8,interior
+0x5C8B0,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ec8020,interior
+0x5CC2C,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ec8374,interior
+0x5F838,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ecaab4,interior
+0x5F89C,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ecaab4,interior
+0x5FC7C,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09ecb458,interior
+0x5FCD8,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09ecb498,interior
+0x5FEC4,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09ecb5bc,interior
+0x60E20,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ecc59c,interior
+0x61C48,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09ecd350,interior
+0x62850,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ecdf84,interior
+0x62DA0,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09ece57c,interior
+0x63B7C,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09ecf1bc,interior
+0x79D78,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ee54e4,interior
+0x79DA4,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ee54e4,interior
+0x7A240,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ee56a0,interior
+0x7AF1C,JAL,0xCD700,battle-damage-cancellation-enqueue,,,BATTLE_DAMAGE_CANCELLED,partial,5G10.773/774; ID 4064 resolver enqueues CMD 0x27,,libduel_eng:09f38f00,libduel_eng:09ee66f0,interior
+0x7C4B4,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ee7c6c,interior
+0x7C4DC,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ee7c6c,interior
+0x7C4EC,JAL,0xBD338,lp-deduction-request,,,LP_DEDUCTED,partial,5G10.518; shared mode-3 request before commit,,libduel_eng:09f28b38,libduel_eng:09ee7c6c,interior
+0x7C770,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ee7f58,interior
+0x7CC18,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ee8308,interior
+0x7CC38,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ee8308,interior
+0x7CD78,JAL,0xBE2B8,draw-request-builder,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card requests three draws via builder,,libduel_eng:09f29ab8,libduel_eng:09ee8524,interior
+0x7F430,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09eeab74,interior
+0x7FC1C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09eeb31c,interior
+0x7FC40,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09eeb31c,interior
+0x80D5C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09eec42c,interior
+0x81960,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09eed130,interior
+0x81980,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09eed130,interior
+0x82844,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09eedfac,interior
+0x82B8C,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09eee338,interior
+0x82BA0,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09eee338,interior
+0x82E1C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09eee518,interior
+0x83400,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09eeeab0,interior
+0x8391C,JAL,0xA9E94,notification,,,POSITION_CHANGED|MONSTER_TURNED_DOWN,partial,5G10.249; alternate route,9|11,libduel_eng:09f15694,libduel_eng:09eeec30,interior
+0x8392C,JAL,0xA9E94,notification,8.0,,SPECIAL_SUMMON,partial,"5G10.725; ID 4962 post-summon scan, no producer hook",,libduel_eng:09f15694,libduel_eng:09eeec30,interior
+0x83FB0,JAL,0xCD700,hand-ui-cycle-request,,,,excluded,5G10.796; CMD 0x53 cycles Hand UI; no descriptor or count change,,libduel_eng:09f38f00,libduel_eng:09eef67c,interior
+0x85148,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef0864,interior
+0x85200,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef0864,interior
+0x8595C,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef1130,interior
+0x885D8,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ef3c20,interior
+0x89044,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef4814,interior
+0x8905C,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef4814,interior
+0x8A2E8,JAL,0xC0A94,battle-state-flag-request,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.794; routed through local commit and only on a bit delta,,libduel_eng:09f2c294,libduel_eng:09ef5930,interior
+0x8A778,JAL,0x79DC8,chain-negation-resolver,,,CHAIN_LINK_NEGATED,partial,5G10.760; native flag writer and potential cleanup,,libduel_eng:09ee55c8,libduel_eng:09ef5f24,interior
+0x8AAB8,JAL,0xA9E94,notification,36.0,,DECK_SHUFFLED,complete,5G10.388/724; CMD 0x54 commit,,libduel_eng:09f15694,libduel_eng:09ef61b0,interior
+0x8C0C8,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef7774,interior
+0x8C0F4,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef7774,interior
+0x8C9F4,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09ef81bc,interior
+0x8D304,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ef8ab4,interior
+0x8D51C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ef8c08,interior
+0x8D530,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ef8c08,interior
+0x8DB14,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09ef917c,interior
+0x8E250,JAL,0xC5280,counter-record-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, explicit channel",,libduel_eng:09f30a80,libduel_eng:09ef99e8,interior
+0x8F5D0,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09efacfc,interior
+0x8FE90,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09efb660,interior
+0x913C8,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09efc9b0,interior
+0x913FC,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09efc9b0,interior
+0x915A4,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09efcc2c,interior
+0x93134,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09efe890,interior
+0x9319C,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09efe94c,interior
+0x932A0,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09efea40,interior
+0x93550,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09efecd4,interior
+0x93560,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09efecd4,interior
+0x937E4,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09efef64,interior
+0x94860,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09efffdc,interior
+0x94C68,JAL,0xCD700,ui-flag-64-request,,,,unknown,5G10.799; CMD 0x5E UI completion and conditional key 64; gameplay contract open,,libduel_eng:09f38f00,libduel_eng:09f003b8,interior
+0x94D88,JAL,0xCD700,ui-flag-64-request,,,,unknown,5G10.799; CMD 0x5E UI completion and conditional key 64; gameplay contract open,,libduel_eng:09f38f00,libduel_eng:09f003b8,interior
+0x94DBC,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09f003b8,interior
+0x94DCC,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09f003b8,interior
+0x958D4,JAL,0x79DC8,chain-negation-resolver,,,CHAIN_LINK_NEGATED,partial,5G10.760; native flag writer and potential cleanup,,libduel_eng:09ee55c8,libduel_eng:09f01098,interior
+0x95CF4,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f014b8,interior
+0x96A2C,JAL,0x79DC8,chain-negation-resolver,,,CHAIN_LINK_NEGATED,partial,5G10.760; native flag writer and potential cleanup,,libduel_eng:09ee55c8,libduel_eng:09f021d8,interior
+0x9711C,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09f02878,interior
+0x977C0,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09f02fa8,interior
+0x977D8,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09f02fa8,interior
+0x97AB8,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f031dc,interior
+0x97AD4,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f031dc,interior
+0x97C98,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f033a0,interior
+0x989A0,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f040b4,interior
+0x9914C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f048d4,interior
+0x999E8,JAL,0x49E40,g1-request,,,,partial,5G10.748; raw zero; record recipient ID and field serial,0,libduel_eng:09eb5640,libduel_eng:09f04e60,interior
+0x9AA18,JAL,0x79DC8,chain-negation-resolver,,,CHAIN_LINK_NEGATED,partial,5G10.760; native flag writer and potential cleanup,,libduel_eng:09ee55c8,libduel_eng:09f06180,interior
+0x9B12C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f06830,interior
+0x9BDCC,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09f07528,interior
+0x9BE1C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f075e4,interior
+0x9BE5C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f075e4,interior
+0x9BFEC,JAL,0x49744,chain-resolution,,,COPIED_SPELL_RESOLUTION_ENDED,complete,5G10.760; copied Spell resolver hook,,libduel_eng:09eb4f44,libduel_eng:09f077d8,interior
+0x9C0E0,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f078b4,interior
+0x9C36C,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f07994,interior
+0x9C930,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f07eac,interior
+0x9E690,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09f09dc8,interior
+0x9FBF0,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f0b3b8,interior
+0xA7B90,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09f13208,interior
+0xAB1B8,JAL,0x2FA20,spell-trap-confirmation,,,SPELL_TRAP_REQUEST_ADMITTED,partial,5G10.762; alternate confirmation dispatcher,,libduel_eng:09e9b220,libduel_eng:09f16584,interior
+0xACBAC,JAL,0xC38D8,tribute-origin,,,TRIBUTE_REQUEST_ADMITTED|TRIBUTE_COMMITTED,partial,5G10.765; Ritual Hand material,,libduel_eng:09f2f0d8,libduel_eng:09f17ca8,interior
+0xACBCC,JAL,0xCA898,tribute-origin,,,TRIBUTE_REQUEST_ADMITTED|TRIBUTE_COMMITTED,partial,5G10.765; Ritual field materials,,libduel_eng:09f36098,libduel_eng:09f17ca8,interior
+0xB90E8,JAL,0x49E40,g1-request,0.0,1.0,,partial,5G10.711; field word snapshot then CMD 0x3A clear,,libduel_eng:09eb5640,libduel_eng:09f247c4,interior
+0xB93A8,JAL,0x49E40,g1-request,0.0,1.0,,partial,5G10.711; field bit-4 gate then clear,,libduel_eng:09eb5640,libduel_eng:09f24aa4,interior
+0xB98D4,JAL,0x49E40,g1-request,,,NORMAL_SUMMON|FLIP_SUMMON,partial,"5G10.746; shared collector, native raw-zero observer 4172",0,libduel_eng:09eb5640,libduel_eng:09f24ff4,interior
+0xBA228,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f25910,interior
+0xBA2C4,JAL,0xBD2E8,lp-payment-request,,,LP_PAID,partial,5G10.751; shared mode-2 request before commit,,libduel_eng:09f28ae8,libduel_eng:09f25a84,interior
+0xBA624,JAL,0x49E40,g1-request,,,HAND_DISCARD,partial,5G10.446/739; raw 0x1D writer upstream,29,libduel_eng:09eb5640,libduel_eng:09f25cf8,interior
+0xBA7A0,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f25e78,interior
+0xBA7D8,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f25e78,interior
+0xBACCC,JAL,0x49E40,g1-request,,,SPECIAL_SUMMON,partial,"5G10.746; native result request, source method unresolved",8,libduel_eng:09eb5640,libduel_eng:09f26384,interior
+0xBAE2C,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09f2652c,interior
+0xBAF8C,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f26684,interior
+0xBB634,JAL,0xC15C4,relation-removal-request,,,RELATION_REMOVED,partial,5G10.755; source-key lookup before CMD 0x37,,libduel_eng:09f2cdc4,libduel_eng:09f26da4,interior
+0xBB830,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f26f08,interior
+0xBB868,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f26f08,interior
+0xBBCD8,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f27490,interior
+0xBBFFC,JAL,0x49E40,g1-request,,,,partial,5G10.748; raw zero; field scan for 5531 and bit-4 gate,0,libduel_eng:09eb5640,libduel_eng:09f27738,interior
+0xBC708,JAL,0x49E40,g1-request,,2.0,,partial,"5G10.748; indexed native notification code and payload, recipient 6089",,libduel_eng:09eb5640,libduel_eng:09f27d50,interior
+0xBC840,JAL,0x49E40,g1-request,0.0,1.0,ADDED_TO_HAND,partial,5G10.711–712; delayed Criosphinx record consumption,,libduel_eng:09eb5640,libduel_eng:09f27f48,interior
+0xBCA04,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09f28134,interior
+0xBCC9C,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09f283a0,interior
+0xBD228,JAL,0xCD700,card-presentation-request,,,,excluded,5G10.807; CMD 0x30 UI presentation and matching slots; no state commit,,libduel_eng:09f38f00,libduel_eng:09f28a10,interior
+0xBD254,JAL,0xCD700,card-presentation-request,,,,excluded,5G10.807; CMD 0x30 UI presentation and matching slots; no state commit,,libduel_eng:09f38f00,libduel_eng:09f28a10,interior
+0xBD2E0,J,0xCD700,lp-absolute-assignment-enqueue,,,LP_ASSIGNED,partial,5G10.773/775; absolute LP builder tail-dispatches CMD 0x26,,libduel_eng:09f38f00,libduel_eng:09f28ab0,interior
+0xBD4A0,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f28b88,interior
+0xBD5C4,JAL,0xA9E94,notification,16.0,,EFFECT_DAMAGE,complete,5G10.270; LP commit,,libduel_eng:09f15694,libduel_eng:09f28cb4,interior
+0xBDA1C,JAL,0x49E40,g1-request,15.0,1.0,BATTLE_DAMAGE,partial,5G10.731; battle descriptor and original responder,,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDB0C,JAL,0x49E40,g1-request,,,BATTLE_DAMAGE,partial,5G10.446/731; original responder with shared LP payload,15,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDBC8,JAL,0x49E40,g1-request,,,BATTLE_DAMAGE,partial,5G10.446/731; original responder with shared LP payload,15,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDC4C,JAL,0x49E40,g1-request,,,BATTLE_DAMAGE,partial,5G10.446/731; original responder with shared LP payload,15,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDCAC,JAL,0x49E40,g1-request,15.0,2.0,BATTLE_DAMAGE,partial,"5G10.731; attached record 5393, group 2 and zero serial argument",,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDD74,JAL,0x49E40,g1-request,,,BATTLE_DAMAGE,partial,5G10.446/731; original responder with shared LP payload,15,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDE08,JAL,0x49E40,g1-request,,,BATTLE_DAMAGE,partial,5G10.446/731; original responder with shared LP payload,15,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDF00,JAL,0x49E40,g1-request,15.0,1.0,BATTLE_DAMAGE,partial,5G10.731; original responder with shared LP payload,,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBDFE8,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f28de8,interior
+0xBE0A4,JAL,0x49E40,g1-request,,,BATTLE_DAMAGE,partial,5G10.446/731; original responder with shared LP payload,15,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBE170,JAL,0x49E40,g1-request,,,BATTLE_DAMAGE,partial,5G10.446/731; original responder with shared LP payload,15,libduel_eng:09eb5640,libduel_eng:09f28de8,interior
+0xBE19C,JAL,0xA9E94,notification,15.0,,BATTLE_DAMAGE,complete,5G10.269–270; LP commit,,libduel_eng:09f15694,libduel_eng:09f28de8,interior
+0xBE224,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f299cc,interior
+0xBE288,JAL,0xA9E94,notification,17.0,,LP_GAINED,complete,5G10.271; LP commit,,libduel_eng:09f15694,libduel_eng:09f299cc,interior
+0xBE454,JAL,0xCD700,draw-fifo-request,,,DRAW_REQUEST_ADMITTED,complete,5G10.759; CMD 0x55 guarded FIFO admission hook,,libduel_eng:09f38f00,libduel_eng:09f29ab8,interior
+0xBE4DC,JAL,0xA9E94,notification,25.0,,DRAW_REQUEST_ADMITTED,partial,5G10.620; queue hook at 0xBE454,,libduel_eng:09f15694,libduel_eng:09f29ab8,interior
+0xBE708,JAL,0x49E40,g1-request,,,DRAW_REQUEST_ADMITTED,partial,"5G10.735; selected draw descriptor, raw 0x19 response",25,libduel_eng:09eb5640,libduel_eng:09f29ab8,interior
+0xBE788,JAL,0x49E40,g1-request,,,DRAW_REQUEST_ADMITTED,partial,"5G10.735; alternate card branch, same raw 0x19 header",25,libduel_eng:09eb5640,libduel_eng:09f29ab8,interior
+0xBE8B8,JAL,0x49E40,g1-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.735; opponent responder scan after draw batch,25,libduel_eng:09eb5640,libduel_eng:09f29ab8,interior
+0xBEA04,JAL,0x49E40,g1-request,,,DRAW_REQUEST_ADMITTED,partial,"5G10.735; field responder 6417, raw 0x19",25,libduel_eng:09eb5640,libduel_eng:09f29ab8,interior
+0xBEAB8,JAL,0x49E40,g1-request,,,DRAW_REQUEST_ADMITTED,partial,"5G10.735; field responder 5837, raw zero",0,libduel_eng:09eb5640,libduel_eng:09f29ab8,interior
+0xBEB68,JAL,0x49E40,g1-request,,,OFF_FIELD_EFFECT_REQUEST_ADMITTED,partial,5G10.735; draw producer scans Graveyard 6753 outside dispatcher,0,libduel_eng:09eb5640,libduel_eng:09f29ab8,interior
+0xBEBFC,J,0xBE2B8,draw-request-builder,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card wrapper tail jump to shared builder,,libduel_eng:09f29ab8,libduel_eng:09f2a3fc,exact_start
+0xBEF28,JAL,0x49E40,g1-request,,,DECK_MILLED|SENT_TO_GRAVEYARD,partial,5G10.724; mill responder before commit,28,libduel_eng:09eb5640,libduel_eng:09f2a404,interior
+0xBEF9C,JAL,0xA9E94,notification,28.0,,DECK_MILLED|SENT_TO_GRAVEYARD,partial,5G10.319/724; CMD 0x56 commit,,libduel_eng:09f15694,libduel_eng:09f2a404,interior
+0xBF20C,JAL,0x49E40,g1-request,28.0,2.0,SENT_TO_GRAVEYARD,partial,"5G10.746; native precursor, commit handled separately",,libduel_eng:09eb5640,libduel_eng:09f2a7fc,interior
+0xBF270,JAL,0xA9E94,notification,28.0,,SENT_TO_GRAVEYARD,partial,5G10.259; pre-commit publication,,libduel_eng:09f15694,libduel_eng:09f2a7fc,interior
+0xBF520,JAL,0xA9E94,notification,36.0,,DECK_DEPARTURE|FUSION_DECK_DEPARTURE|CARD_BANISHED,partial,"5G10.741; selected CMD 0x33, Deck family source",,libduel_eng:09f15694,libduel_eng:09f2ac90,interior
+0xBF6F8,JAL,0xA9E94,notification,36.0,,DECK_DEPARTURE|FUSION_DECK_DEPARTURE|CARD_BANISHED,partial,"5G10.741; CMD 0x33 batch, Deck family sources",,libduel_eng:09f15694,libduel_eng:09f2ad58,interior
+0xBFCD0,JAL,0x49E40,g1-request,30.0,2.0,SENT_TO_GRAVEYARD|CARD_BANISHED,partial,"5G10.739; destination-dependent movement, zero request serial",,libduel_eng:09eb5640,libduel_eng:09f2b0e0,interior
+0xBFD94,JAL,0x49E40,g1-request,30.0,1.0,SENT_TO_GRAVEYARD|CARD_BANISHED,partial,"5G10.739; movement observer 5791, field key",,libduel_eng:09eb5640,libduel_eng:09f2b0e0,interior
+0xBFE58,JAL,0x49E40,g1-request,30.0,1.0,SENT_TO_GRAVEYARD|CARD_BANISHED,partial,"5G10.739; movement observer 6271, field key",,libduel_eng:09eb5640,libduel_eng:09f2b0e0,interior
+0xC014C,JAL,0x49E40,g1-request,30.0,2.0,SENT_TO_GRAVEYARD,partial,5G10.740; card-specific G1 gated on destination 14,,libduel_eng:09eb5640,libduel_eng:09f2b0e0,interior
+0xC0158,JAL,0xA9E94,notification,30.0,,SENT_TO_GRAVEYARD|CARD_BANISHED,partial,5G10.371; destination-dependent commit,,libduel_eng:09f15694,libduel_eng:09f2b0e0,interior
+0xC04B4,JAL,0xA9E94,notification,10.0,,SPELL_TRAP_SET,complete,5G10.273/720; commit at 0xD748C,,libduel_eng:09f15694,libduel_eng:09f2ba60,interior
+0xC0520,J,0xCD700,hand-card-reveal-request,,,HAND_CARD_REVEAL_REQUESTED,partial,5G10.787; request reaches Lua only after successful native lookup,,libduel_eng:09f38f00,libduel_eng:09f2bd04,interior
+0xC0664,J,0xCD700,deck-reversal-request,,,DECKS_REVERSED,partial,5G10.780/781; request or per-Deck inversion in CMD 0x59,,libduel_eng:09f38f00,libduel_eng:09f2be58,interior
+0xC0AD8,JAL,0xCD700,battle-state-flag-enqueue,,,BATTLE_STATE_FLAG_CHANGED,complete,5G10.794; local bits 0/1 already committed before enqueue,,libduel_eng:09f38f00,libduel_eng:09f2c294,interior
+0xC1468,JAL,0xC15C4,relation-removal-request,,,RELATION_REMOVED,partial,5G10.755; source-key lookup before CMD 0x37,,libduel_eng:09f2cdc4,libduel_eng:09f2c5b4,interior
+0xC1688,JAL,0xC15C4,relation-removal-request,,,RELATION_REMOVED,partial,5G10.755; source-side scan,,libduel_eng:09f2cdc4,libduel_eng:09f2ce4c,interior
+0xC182C,JAL,0xCD700,relation-record-rewrite-request,,,,unknown,5G10.800; CMD 0x38 indexed relation rewrite; class and subject semantics open,,libduel_eng:09f38f00,libduel_eng:09f2cfdc,interior
+0xC1874,J,0xCD700,relation-record-rewrite-request,,,,unknown,5G10.800; CMD 0x38 indexed relation rewrite; class and subject semantics open,,libduel_eng:09f38f00,libduel_eng:09f2d048,interior
+0xC1A6C,JAL,0x49E40,g1-request,,,RELATION_ESTABLISHED,partial,"5G10.738; relation-specific request, separate from commit",24,libduel_eng:09eb5640,libduel_eng:09f2d084,interior
+0xC1A98,JAL,0xA9E94,notification,24.0,,RELATION_ESTABLISHED,partial,relation consumer at 0xCDD1C,,libduel_eng:09f15694,libduel_eng:09f2d084,interior
+0xC1B50,JAL,0xC15C4,relation-removal-request,,,RELATION_REMOVED,partial,5G10.755; old relation before retarget,,libduel_eng:09f2cdc4,libduel_eng:09f2d2d0,interior
+0xC1BD0,JAL,0xC15C4,relation-removal-request,,,RELATION_REMOVED,partial,5G10.755; battle cleanup scan over both monster rows,,libduel_eng:09f2cdc4,libduel_eng:09f2d394,interior
+0xC1F54,JAL,0xC15C4,relation-removal-request,,,RELATION_REMOVED,partial,5G10.755; source-key lookup before CMD 0x37,,libduel_eng:09f2cdc4,libduel_eng:09f2d650,interior
+0xC2388,JAL,0x49E40,g1-request,12.0,1.0,MONSTER_REVEALED,partial,5G10.238/267; subject is the target of CMD 0x35,,libduel_eng:09eb5640,libduel_eng:09f2d860,interior
+0xC2398,JAL,0xA9E94,notification,12.0,,MONSTER_REVEALED,complete,reveal commit at 0xD14C8,,libduel_eng:09f15694,libduel_eng:09f2d860,interior
+0xC23A8,JAL,0xA9E94,notification,9.0,,MONSTER_TURNED_DOWN,complete,5G10.238; CMD 0x35 commit at 0xD14C8,,libduel_eng:09f15694,libduel_eng:09f2d860,interior
+0xC27DC,JAL,0x49E40,g1-request,11.0,1.0,POSITION_CHANGED,partial,5G10.237/268; Crass Clown branch,,libduel_eng:09eb5640,libduel_eng:09f2dd6c,interior
+0xC2854,JAL,0x49E40,g1-request,11.0,1.0,POSITION_CHANGED,partial,5G10.237/268; Dream Clown and Blade Rabbit branch,,libduel_eng:09eb5640,libduel_eng:09f2dd6c,interior
+0xC291C,JAL,0x49E40,g1-request,11.0,1.0,POSITION_CHANGED,partial,5G10.746; card-specific request before common commit,,libduel_eng:09eb5640,libduel_eng:09f2dd6c,interior
+0xC29C0,JAL,0xA9E94,notification,9.0,,MONSTER_TURNED_DOWN,partial,5G10.237; position/face XOR,,libduel_eng:09f15694,libduel_eng:09f2dd6c,interior
+0xC29D4,JAL,0xA9E94,notification,11.0,,POSITION_CHANGED,complete,position commit at 0xCDC3C,,libduel_eng:09f15694,libduel_eng:09f2dd6c,interior
+0xC2C28,JAL,0xC15C4,relation-removal-request,,,RELATION_REMOVED,partial,5G10.755; source-key lookup before CMD 0x37,,libduel_eng:09f2cdc4,libduel_eng:09f2e374,interior
+0xC2E20,JAL,0x49E40,g1-request,,,CONTROL_CHANGED,partial,5G10.246; relation helper alongside control transfer,0,libduel_eng:09eb5640,libduel_eng:09f2e444,interior
+0xC30F0,JAL,0xA9E94,notification,36.0,,HAND_DEPARTURE|ADDED_TO_DECK,partial,"5G10.741; CMD 0x3F, zone 11 to 13",,libduel_eng:09f15694,libduel_eng:09f2e868,interior
+0xC31A8,JAL,0xA9E94,notification,36.0,,GRAVEYARD_DEPARTURE|ADDED_TO_DECK|ADDED_TO_FUSION_DECK,partial,"5G10.741; CMD 0x3F, zone 14 to 12 or 13",,libduel_eng:09f15694,libduel_eng:09f2e90c,interior
+0xC3350,JAL,0xCD700,tribute-fifo-request,,,TRIBUTE_REQUEST_ADMITTED,complete,5G10.765; Hand release request,,libduel_eng:09f38f00,libduel_eng:09f2e9cc,interior
+0xC3628,JAL,0x49E40,g1-request,,2.0,HAND_DISCARD|HAND_DEPARTURE,partial,"5G10.739; selected Hand descriptor, caller distinguishes discard",29|30,libduel_eng:09eb5640,libduel_eng:09f2e9cc,interior
+0xC36D4,JAL,0xA9E94,notification,,,HAND_DISCARD,partial,5G10.276; raw 0x1D only,29|30,libduel_eng:09f15694,libduel_eng:09f2e9cc,interior
+0xC37B4,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f2e9cc,interior
+0xC3AF4,JAL,0xA9E94,notification,30.0,,CARD_BANISHED,complete,selected Hand banish replay; append at 0xE088C,,libduel_eng:09f15694,libduel_eng:09f2f1d4,interior
+0xC3BEC,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f2f364,interior
+0xC3DF0,JAL,0x49E40,g1-request,,,ADDED_TO_HAND,partial,5G10.738; Graveyard recovery observer 6736,26,libduel_eng:09eb5640,libduel_eng:09f2f408,interior
+0xC3E0C,JAL,0xA9E94,notification,26.0,,ADDED_TO_HAND,partial,Graveyard recovery; verified common append,,libduel_eng:09f15694,libduel_eng:09f2f408,interior
+0xC43C4,JAL,0x49E40,g1-request,,,ADDED_TO_HAND,partial,5G10.738; Deck search selected descriptor 6092,26,libduel_eng:09eb5640,libduel_eng:09f2fa50,interior
+0xC43D0,JAL,0xA9E94,notification,26.0,,ADDED_TO_HAND,partial,Deck search; verified common append,,libduel_eng:09f15694,libduel_eng:09f2fa50,interior
+0xC45E8,J,0xCD700,source-reorder-request,,,SOURCE_ZONE_REORDERED,partial,5G10.778/779; keyed source reorder request,,libduel_eng:09f38f00,libduel_eng:09f2fdc8,interior
+0xC477C,JAL,0xCD700,field-shuffle-request,,,FIELD_MONSTERS_SHUFFLED,partial,5G10.776; CMD 0x49 sends selected face-down slots and RNG seed,,libduel_eng:09f38f00,libduel_eng:09f2febc,interior
+0xC4DF4,JAL,0xC4F70,counter-channel-zero-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 0",,libduel_eng:09f30770,libduel_eng:09f30050,interior
+0xC4E38,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09f30050,interior
+0xC4F14,JAL,0xCD700,card-local-counter-request,,,,unknown,5G10.811; CMD 0x3B increments or clears slot word +12; effect-specific meaning open,,libduel_eng:09f38f00,libduel_eng:09f306bc,interior
+0xC4F50,JAL,0xCD700,card-local-counter-request,,,,unknown,5G10.811; CMD 0x3B increments or clears slot word +12; effect-specific meaning open,,libduel_eng:09f38f00,libduel_eng:09f306bc,interior
+0xC513C,JAL,0x49E40,g1-request,0.0,1.0,COUNTERS_CHANGED,partial,5G10.733; threshold 4 before counter command commit,,libduel_eng:09eb5640,libduel_eng:09f30770,interior
+0xC5424,JAL,0xCD700,field-environment-request,,,FIELD_ENVIRONMENT_CHANGED,partial,5G10.810; enqueue after effective environment selection,,libduel_eng:09f38f00,libduel_eng:09f30bfc,interior
+0xC55C4,JAL,0x49E40,g1-request,22.0,2.0,,partial,"5G10.736; opposing-side relation tag 10, card 6353, group 2",,libduel_eng:09eb5640,libduel_eng:09f30d10,interior
+0xC643C,JAL,0x49E40,g1-request,,2.0,FIELD_DEPARTURE,partial,"5G10.737; linked record supplies payload, group 2",22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6514,JAL,0x49E40,g1-request,,2.0,FIELD_DEPARTURE,partial,5G10.737; alternate group-2 branch,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6580,JAL,0x49E40,g1-request,,2.0,FIELD_DEPARTURE,partial,5G10.737; active source and Deck destination,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC669C,JAL,0x49E40,g1-request,,,FIELD_DEPARTURE,partial,5G10.444; shared dispatcher raw 0x16/0x1B,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC67A4,JAL,0x49E40,g1-request,,,FIELD_DEPARTURE,partial,5G10.444; shared dispatcher raw 0x16/0x1B,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC68AC,JAL,0x49E40,g1-request,,,FIELD_DEPARTURE,partial,5G10.444; shared dispatcher raw 0x16/0x1B,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6A04,JAL,0x49E40,g1-request,,,FIELD_DEPARTURE,partial,5G10.444; shared dispatcher raw 0x16/0x1B,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6AF0,JAL,0x49E40,g1-request,,,FIELD_DEPARTURE,partial,5G10.444; shared dispatcher raw 0x16/0x1B,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6B64,JAL,0x49E40,g1-request,,2.0,FIELD_DEPARTURE,partial,5G10.746; recipient 5189 lookup; serial zero,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6C70,JAL,0x49E40,g1-request,,,FIELD_DEPARTURE,partial,5G10.444; shared dispatcher raw 0x16/0x1B,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6D10,JAL,0x49E40,g1-request,,,FIELD_DEPARTURE,partial,5G10.444; shared header via sp+64,22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC6F5C,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f30ddc,interior
+0xC6F80,JAL,0xBD4B4,effect-damage-request,,,EFFECT_DAMAGE,partial,5G10.752; shared effect damage request,,libduel_eng:09f28cb4,libduel_eng:09f30ddc,interior
+0xC7768,JAL,0x49E40,g1-request,,2.0,FIELD_DEPARTURE,partial,"5G10.437/737; terminal state 1, group 2",22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC77BC,JAL,0x49E40,g1-request,,1.0,FIELD_DEPARTURE,partial,"5G10.437/737; terminal state 3, group 1",22|27,libduel_eng:09eb5640,libduel_eng:09f30ddc,interior
+0xC7C78,JAL,0xC5280,counter-record-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, explicit channel",,libduel_eng:09f30a80,libduel_eng:09f3332c,interior
+0xC9AC0,JAL,0xCD700,tribute-fifo-request,,,TRIBUTE_REQUEST_ADMITTED,complete,5G10.765; field release request,,libduel_eng:09f38f00,libduel_eng:09f34d64,interior
+0xC9D1C,JAL,0xA9E94,notification,27.0,,FIELD_DEPARTURE|DESTRUCTION_REQUESTED,complete,5G10.367; publisher hook,,libduel_eng:09f15694,libduel_eng:09f34d64,interior
+0xCABA0,JAL,0xA9E94,notification,22.0,,BATTLE_DESTROYED,complete,publisher hook; scoped Lua,,libduel_eng:09f15694,libduel_eng:09f362d0,interior
+0xCAF04,JAL,0xA9E94,notification,27.0,,FIELD_DEPARTURE,partial,"5G10.723; CMD 0x31 request, shared commit",,libduel_eng:09f15694,libduel_eng:09f363f8,interior
+0xCB3D8,JAL,0xA9E94,notification,27.0,,FIELD_DEPARTURE,partial,"5G10.723; CMD 0x46 request, shared commit",,libduel_eng:09f15694,libduel_eng:09f36944,interior
+0xCC0C0,JAL,0xF7650,field-shuffle-descriptor-copy,,,FIELD_MONSTERS_SHUFFLED,partial,5G10.776; copies shuffled 20-byte physical records back to the field,,libduel_eng:09f62e50,libduel_eng:09f376cc,interior
+0xCC164,JAL,0xF7588,field-shuffle-commit,,,FIELD_MONSTERS_SHUFFLED,complete,5G10.777; guarded notification after all field copies and coordinate remaps,,libduel_eng:09f62d88,libduel_eng:09f376cc,interior
+0xCC730,JAL,0xE0650,zone-removal,,,DECK_DEPARTURE|GRAVEYARD_DEPARTURE|FUSION_DECK_DEPARTURE,partial,5G10.592–594; Special source removal,,libduel_eng:09f4be50,libduel_eng:09f37c28,interior
+0xCC760,JAL,0xE07F8,zone-placement,,,SPECIAL_SUMMON,partial,5G10.258; Special placement family,,libduel_eng:09f4bff8,libduel_eng:09f37c28,interior
+0xCCB7C,JAL,0xF7588,token-placement-notification,,,TOKEN_PLACED,complete,5G10.568/761; CMD 0x48 post-placement notification,,libduel_eng:09f62d88,libduel_eng:09f38158,interior
+0xCD500,J,0xCCEF4,lp-commit,,,LP_GAINED,complete,"5G10.751; tail adapter, a0=1",,libduel_eng:09f386f4,libduel_eng:09f38d00,exact_start
+0xCD508,J,0xCCEF4,lp-commit,,,EFFECT_DAMAGE|BATTLE_DAMAGE|LP_PAID|LP_DEDUCTED,complete,"5G10.751; tail adapter, a0=0",,libduel_eng:09f386f4,libduel_eng:09f38d08,exact_start
+0xCD90C,JAL,0xD583C,local-command-consumer,,,,excluded,CMD 0x01 consumer only submits UI operation 1 and waits; 5G10.767: CMD 0x01,,libduel_eng:09f4103c,libduel_eng:09f390c4,interior
+0xCD91C,JAL,0xD5B1C,local-command-consumer,,,,excluded,clears damage accumulator index 10 after UI wait; no LP commit; 5G10.767: CMD 0x02,,libduel_eng:09f4131c,libduel_eng:09f390c4,interior
+0xCD92C,JAL,0xD5B54,turn-skip-clear,,,TURN_SKIP_CLEARED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x03,,libduel_eng:09f41354,libduel_eng:09f390c4,interior
+0xCD93C,JAL,0xD5974,turn-change,,,TURN_CHANGED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x04,,libduel_eng:09f41174,libduel_eng:09f390c4,interior
+0xCD94C,JAL,0xD58A4,local-command-consumer,,,,partial,5G10.702; terminal latch consumed by Lua on_duel_result; 5G10.767: CMD 0x05,,libduel_eng:09f410a4,libduel_eng:09f390c4,interior
+0xCD95C,JAL,0xD61FC,local-command-consumer,,,,excluded,UI operation 0x3A and command bookkeeping; 5G10.767: CMD 0x06,,libduel_eng:09f419fc,libduel_eng:09f390c4,interior
+0xCD96C,JAL,0xD6380,local-command-consumer,,,,excluded,5G10.780; forwards UI 0x3B and waits with command bookkeeping only; 5G10.767: CMD 0x07,,libduel_eng:09f41b80,libduel_eng:09f390c4,interior
+0xCD97C,JAL,0xD648C,local-command-consumer,,,,excluded,UI operation 0x3C and command bookkeeping; 5G10.767: CMD 0x08,,libduel_eng:09f41c8c,libduel_eng:09f390c4,interior
+0xCD98C,JAL,0xD5CCC,local-command-consumer,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.794; bits 0/1 delta; other flag indices unresolved; 5G10.767: CMD 0x09,,libduel_eng:09f414cc,libduel_eng:09f390c4,interior
+0xCD99C,JAL,0xD5C98,local-command-consumer,,,,excluded,increments dispatcher wait counter until packet threshold; 5G10.767: CMD 0x0A,,libduel_eng:09f41498,libduel_eng:09f390c4,interior
+0xCD9AC,JAL,0xD64FC,local-command-consumer,,,,unknown,5G10.767: CMD 0x0B,,libduel_eng:09f41cfc,libduel_eng:09f390c4,interior
+0xCD9BC,JAL,0xD5AEC,draw-phase-start,,,DRAW_PHASE_STARTED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x0C,,libduel_eng:09f412ec,libduel_eng:09f390c4,interior
+0xCD9CC,JAL,0xD5AF4,standby-phase-start,,,STANDBY_PHASE_STARTED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x0D,,libduel_eng:09f412f4,libduel_eng:09f390c4,interior
+0xCD9DC,JAL,0xD5AFC,main-phase-1-start,,,MAIN_PHASE_1_STARTED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x0E,,libduel_eng:09f412fc,libduel_eng:09f390c4,interior
+0xCD9EC,JAL,0xD5B04,battle-phase-start,,,BATTLE_PHASE_STARTED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x0F,,libduel_eng:09f41304,libduel_eng:09f390c4,interior
+0xCD9FC,JAL,0xD5B0C,main-phase-2-start,,,MAIN_PHASE_2_STARTED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x10,,libduel_eng:09f4130c,libduel_eng:09f390c4,interior
+0xCDA0C,JAL,0xD5B14,end-phase-start,,,END_PHASE_STARTED,complete,5G10.764; guarded dispatcher commit; 5G10.767: CMD 0x11,,libduel_eng:09f41314,libduel_eng:09f390c4,interior
+0xCDA1C,JAL,0xD5F60,local-command-consumer,,,,excluded,5G10.809; CMD 0x12 presents numbered chain entries and maintains historical maximum; 5G10.767: CMD 0x12,,libduel_eng:09f41760,libduel_eng:09f390c4,interior
+0xCDA2C,JAL,0xD5FF4,local-command-consumer,,,,excluded,UI operation 0x2F and command bookkeeping; 5G10.767: CMD 0x13,,libduel_eng:09f417f4,libduel_eng:09f390c4,interior
+0xCDA3C,JAL,0xD5E68,local-command-consumer,,,FIELD_ENVIRONMENT_CHANGED,complete,5G10.810; effective environment ID commits at first CMD 0x14 stage; 5G10.767: CMD 0x14,,libduel_eng:09f41668,libduel_eng:09f390c4,interior
+0xCDA4C,JAL,0xCE2D4,local-command-consumer,,,,excluded,CMD 0x15 submits UI operations 9 and 0x24 only; 5G10.767: CMD 0x15,,libduel_eng:09f39ad4,libduel_eng:09f390c4,interior
+0xCDA5C,JAL,0xCEC70,local-command-consumer,,,,excluded,"5G10.539; preliminary calculator (0,0), outside definitive damage stage; 5G10.767: CMD 0x16",,libduel_eng:09f3a470,libduel_eng:09f390c4,interior
+0xCDA6C,JAL,0xCE840,local-command-consumer,,,,excluded,"5G10.539; preliminary calculator (0,0) followed by UI wait; 5G10.767: CMD 0x17",,libduel_eng:09f3a040,libduel_eng:09f390c4,interior
+0xCDA7C,JAL,0xCE900,local-command-consumer,,,BATTLE_PHASE_STARTED,partial,5G10.808; CMD 0x18 cleanup enqueued before CMD 0x0F phase commit; 5G10.767: CMD 0x18,,libduel_eng:09f3a100,libduel_eng:09f390c4,interior
+0xCDA8C,JAL,0xCE324,local-command-consumer,,,ATTACK_TARGETED|BATTLE_STATE_FLAG_CHANGED,partial,CMD 0x19 supplies paired battle coordinates and directly sets bit 1; 5G10.767: CMD 0x19,,libduel_eng:09f39b24,libduel_eng:09f390c4,interior
+0xCDA9C,JAL,0xCE6A4,local-command-consumer,,,DIRECT_ATTACK_DECLARED|BATTLE_STATE_FLAG_CHANGED,partial,CMD 0x1A supplies the direct-attack sentinel and directly sets bit 1; 5G10.767: CMD 0x1A,,libduel_eng:09f39ea4,libduel_eng:09f390c4,interior
+0xCDAAC,JAL,0xCEAFC,local-command-consumer,,,,unknown,5G10.767: CMD 0x1B,,libduel_eng:09f3a2fc,libduel_eng:09f390c4,interior
+0xCDABC,JAL,0xCEC9C,local-command-consumer,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.798; battle flag delta covered; companion state mutations separate; 5G10.767: CMD 0x1C,,libduel_eng:09f3a49c,libduel_eng:09f390c4,interior
+0xCDACC,JAL,0xCED80,local-command-consumer,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.798; battle flag delta covered; companion state mutations separate; 5G10.767: CMD 0x1D,,libduel_eng:09f3a580,libduel_eng:09f390c4,interior
+0xCDADC,JAL,0xCEDC8,local-command-consumer,,,BATTLE_STATE_FLAG_CHANGED,partial,5G10.798; battle flag delta covered; companion state mutations separate; 5G10.767: CMD 0x1E,,libduel_eng:09f3a5c8,libduel_eng:09f390c4,interior
+0xCDAEC,JAL,0xCEE44,local-command-consumer,,,,unknown,"5G10.799; 0x41910(0,0) before stage 9; helper commit semantics open; 5G10.767: CMD 0x1F",,libduel_eng:09f3a644,libduel_eng:09f390c4,interior
+0xCDAFC,JAL,0xCEE7C,attack-negation-consumer,,,ATTACK_NEGATED,complete,5G10.766; attack-negation-consumer; 5G10.767: CMD 0x20,,libduel_eng:09f3a67c,libduel_eng:09f390c4,interior
+0xCDB0C,JAL,0xCEF30,battle-buffer-consumer,,,BATTLE_PARTICIPANT_BUFFERED,partial,5G10.766; battle-buffer-consumer; 5G10.767: CMD 0x21,,libduel_eng:09f3a730,libduel_eng:09f390c4,interior
+0xCDB1C,JAL,0xD5D50,player-flag-consumer,,,TURN_SKIP_APPLIED|BATTLE_PROTECTION_APPLIED,partial,5G10.766; player-flag-consumer; 5G10.767: CMD 0x22,,libduel_eng:09f41550,libduel_eng:09f390c4,interior
+0xCDB2C,JAL,0xCCDC4,local-command-consumer,,,,partial,5G10.702; LP zero and terminal latch consumed by Lua on_duel_result; 5G10.767: CMD 0x23,,libduel_eng:09f385c4,libduel_eng:09f390c4,interior
+0xCDB3C,JAL,0xCD500,lp-gain-dispatch,,,LP_GAINED,complete,5G10.271; hook around CMD 0x24; 5G10.767: CMD 0x24,,libduel_eng:09f38d00,libduel_eng:09f390c4,interior
+0xCDB4C,JAL,0xCD508,lp-loss-dispatch,,,EFFECT_DAMAGE|BATTLE_DAMAGE|LP_PAID|LP_DEDUCTED,complete,5G10.517–518; hook around CMD 0x25 modes 0–3; 5G10.767: CMD 0x25,,libduel_eng:09f38d08,libduel_eng:09f390c4,interior
+0xCDB5C,JAL,0xCD510,local-command-consumer,,,LP_ASSIGNED,partial,5G10.775; absolute commit carries its own immutable LP transition; 5G10.767: CMD 0x26,,libduel_eng:09f38d10,libduel_eng:09f390c4,interior
+0xCDB6C,JAL,0xCD678,local-command-consumer,,,BATTLE_DAMAGE_CANCELLED,partial,5G10.774; first positive matching record clears at 0xCD6C8; bounded G1 amount; 5G10.767: CMD 0x27,,libduel_eng:09f38e78,libduel_eng:09f390c4,interior
+0xCDB7C,JAL,0xD1BB8,local-command-consumer,,,SOURCE_ZONE_REORDERED,complete,5G10.779; CMD 0x28 post-commit source index; 5G10.767: CMD 0x28,,libduel_eng:09f3d3b8,libduel_eng:09f390c4,interior
+0xCDB8C,JAL,0xD1D80,local-command-consumer,,,SOURCE_ZONE_REORDERED,complete,5G10.779; CMD 0x29 post-commit source index; 5G10.767: CMD 0x29,,libduel_eng:09f3d580,libduel_eng:09f390c4,interior
+0xCDB9C,JAL,0xD5E0C,local-command-consumer,,,,unknown,5G10.93/786; raw field flag synchronization; local producer can already have committed; 5G10.767: CMD 0x2A,,libduel_eng:09f4160c,libduel_eng:09f390c4,interior
+0xCDBAC,JAL,0xD6580,reveal-command-consumer,,,CARD_REVEAL_REQUESTED,complete,5G10.763; reveal command; request semantics; 5G10.767: CMD 0x2B,,libduel_eng:09f41d80,libduel_eng:09f390c4,interior
+0xCDBBC,JAL,0xCC240,local-command-consumer,,,,excluded,5G10.455; forwards UI 0x33/34 and waits; no descriptor commit; 5G10.767: CMD 0x2C,,libduel_eng:09f37a40,libduel_eng:09f390c4,interior
+0xCDBCC,JAL,0xCC428,battle-return-consumer,,,BATTLE_PARTICIPANT_RETURNED,partial,5G10.766; battle-return-consumer; 5G10.767: CMD 0x2D,,libduel_eng:09f37c28,libduel_eng:09f390c4,interior
+0xCDBDC,JAL,0xD3D78,local-command-consumer,,,,unknown,"5G10.770/771; phase-2 turn-player latch gates ID 5127; generic clear verified, normal reset unresolved; 5G10.767: CMD 0x2E",,libduel_eng:09f3f578,libduel_eng:09f390c4,interior
+0xCDBEC,JAL,0xD4058,local-command-consumer,,,,excluded,UI operations 0x43/0x20 and command bookkeeping; 5G10.767: CMD 0x2F,,libduel_eng:09f3f858,libduel_eng:09f390c4,interior
+0xCDBFC,JAL,0xD4148,local-command-consumer,,,,excluded,5G10.807; CMD 0x30 UI presentation and matching slots; no state commit; 5G10.767: CMD 0x30,,libduel_eng:09f3f948,libduel_eng:09f390c4,interior
+0xCDC0C,JAL,0xD203C,field-transfer-consumer,,,TOKEN_REMOVED,partial,5G10.577/761; CMD 0x31 token guard and empty source slot; 5G10.767: CMD 0x31,,libduel_eng:09f3d83c,libduel_eng:09f390c4,interior
+0xCDC1C,JAL,0xD28F4,local-command-consumer,,,ADDED_TO_HAND,partial,CMD 0x32; virtual battle record and Hand commit at 0xD2FB8; 5G10.767: CMD 0x32,,libduel_eng:09f3e0f4,libduel_eng:09f390c4,interior
+0xCDC2C,JAL,0xD3710,local-command-consumer,,,CARD_BANISHED|GRAVEYARD_DEPARTURE,partial,CMD 0x33 has a phase-2 transfer branch; 5G10.767: CMD 0x33,,libduel_eng:09f3ef10,libduel_eng:09f390c4,interior
+0xCDC3C,JAL,0xD0E88,local-command-consumer,,,POSITION_CHANGED,partial,guarded CMD 0x34 commit captures both positions; 5G10.767: CMD 0x34,,libduel_eng:09f3c688,libduel_eng:09f390c4,interior
+0xCDC4C,JAL,0xD11FC,spell-trap-face-consumer,,,SPELL_TRAP_FACE_CHANGED,complete,5G10.756; stable descriptor and face commit; 5G10.767: CMD 0x35,,libduel_eng:09f3c9fc,libduel_eng:09f390c4,interior
+0xCDC5C,JAL,0xD1568,field-record-consumer,,,ROCKET_WARRIOR_PENALTY_APPLIED|AMAZONESS_BLOWPIPER_PENALTY_APPLIED|EXARION_UNIVERSE_PENALTY_APPLIED|BATTLE_ATK_PENALTY_APPLIED|ATK_PENALTY_APPLIED,partial,5G10.766; field-record-consumer; 5G10.767: CMD 0x36,,libduel_eng:09f3cd68,libduel_eng:09f390c4,interior
+0xCDC6C,JAL,0xD1660,relation-command-consumer,,,RELATION_REMOVED,complete,5G10.755; hook around CMD 0x37; 5G10.767: CMD 0x37,,libduel_eng:09f3ce60,libduel_eng:09f390c4,interior
+0xCDC7C,JAL,0xD15FC,local-command-consumer,,,,unknown,5G10.800; CMD 0x38 indexed relation rewrite; class and subject semantics open; 5G10.767: CMD 0x38,,libduel_eng:09f3cdfc,libduel_eng:09f390c4,interior
+0xCDC8C,JAL,0xD1794,local-command-consumer,,,,excluded,5G10.96; clears the native source wait bit for final frame release; 5G10.767: CMD 0x39,,libduel_eng:09f3cf94,libduel_eng:09f390c4,interior
+0xCDC9C,JAL,0xD183C,local-command-consumer,,,,unknown,5G10.711/712/778; shared card-local word overwrite/add; Criosphinx packs counts by side; 5G10.767: CMD 0x3A,,libduel_eng:09f3d03c,libduel_eng:09f390c4,interior
+0xCDCAC,JAL,0xD466C,local-command-consumer,,,,unknown,5G10.811; CMD 0x3B increments or clears slot word +12; effect-specific meaning open; 5G10.767: CMD 0x3B,,libduel_eng:09f3fe6c,libduel_eng:09f390c4,interior
+0xCDCBC,JAL,0xD1914,counter-command-consumer,,,COUNTERS_CHANGED,partial,5G10.756; phase-zero commit; exact magnitude is conditional; 5G10.767: CMD 0x3C,,libduel_eng:09f3d114,libduel_eng:09f390c4,interior
+0xCDCCC,JAL,0xD05EC,local-command-consumer,,,CONTROL_CHANGED,partial,single transfer; swap has a separate CMD 0x3E consumer; 5G10.767: CMD 0x3D,,libduel_eng:09f3bdec,libduel_eng:09f390c4,interior
+0xCDCDC,JAL,0xD09D8,control-exchange-consumer,,,CONTROL_CHANGED|CONTROL_EXCHANGED,complete,5G10.763; CMD 0x3E verifies both physical instances; 5G10.767: CMD 0x3E,,libduel_eng:09f3c1d8,libduel_eng:09f390c4,interior
+0xCDCEC,JAL,0xCF23C,local-command-consumer,,,HAND_DEPARTURE|GRAVEYARD_DEPARTURE|DECK_DEPARTURE|ADDED_TO_HAND|CARD_BANISHED|ADDED_TO_DECK|ADDED_TO_FUSION_DECK|SENT_TO_GRAVEYARD,partial,CMD 0x3F shared source/destination paths at 0xCF7B8 and 0xCF800; 5G10.767: CMD 0x3F,,libduel_eng:09f3aa3c,libduel_eng:09f390c4,interior
+0xCDCFC,JAL,0xCF91C,local-command-consumer,,,ADDED_TO_HAND,partial,CMD 0x40 Hand append at 0xD0030; 5G10.767: CMD 0x40,,libduel_eng:09f3b11c,libduel_eng:09f390c4,interior
+0xCDD0C,JAL,0xD0138,local-command-consumer,,,ADDED_TO_HAND|SPELL_TRAP_SET,partial,5G10.718/721; CMD 0x41 destination branches at 0xD051C; 5G10.767: CMD 0x41,,libduel_eng:09f3b938,libduel_eng:09f390c4,interior
+0xCDD1C,JAL,0xD4534,local-command-consumer,,,RELATION_ESTABLISHED,partial,5G10.284; class 10/11 and visible physical operands; 5G10.767: CMD 0x42,,libduel_eng:09f3fd34,libduel_eng:09f390c4,interior
+0xCDD2C,JAL,0xD4388,local-command-consumer,,,BATTLE_PARTICIPANT_BUFFERED,partial,5G10.801; upstream UI 0x21 request; no copy at this boundary; Graveyard flag branch separate; 5G10.767: CMD 0x43,,libduel_eng:09f3fb88,libduel_eng:09f390c4,interior
+0xCDD3C,JAL,0xD487C,local-command-consumer,,,CARD_BANISHED|ADDED_TO_DECK|ADDED_TO_FUSION_DECK|FIELD_CARD_ID_CHANGED|OFF_FIELD_CARD_ID_CHANGED|BATTLE_BUFFER_CARD_ID_CHANGED|CARD_DESCRIPTOR_ID_CLEARED,partial,5G10.793; ID rewrite and clear supported; construction branches still partial; 5G10.767: CMD 0x44,,libduel_eng:09f4007c,libduel_eng:09f390c4,interior
+0xCDD4C,JAL,0xCB5D4,local-command-consumer,,,SPECIAL_SUMMON,partial,5G10.802; CMD 0x45 post-placement bookkeeping precedes Special result; generic branches separate; 5G10.767: CMD 0x45,,libduel_eng:09f36dd4,libduel_eng:09f390c4,interior
+0xCDD5C,JAL,0xD3124,local-command-consumer,,,FIELD_DEPARTURE_COMMITTED|HAND_DEPARTURE|TRIBUTE_COMMITTED|SENT_TO_GRAVEYARD,partial,CMD 0x46; source at 0xD35D4 and destination at 0xD360C; 5G10.767: CMD 0x46,,libduel_eng:09f3e924,libduel_eng:09f390c4,interior
+0xCDD6C,JAL,0xCCC68,local-command-consumer,,,,unknown,5G10.804; capped record 4400; native minimum reader and End Phase decrement verified statically; 5G10.767: CMD 0x47,,libduel_eng:09f38468,libduel_eng:09f390c4,interior
+0xCDD7C,JAL,0xCC958,local-command-consumer,,,TOKEN_PLACED,partial,5G10.567/568; token branch commits before 0xCCB7C; 5G10.767: CMD 0x48,,libduel_eng:09f38158,libduel_eng:09f390c4,interior
+0xCDD8C,JAL,0xCBECC,local-command-consumer,,,FIELD_MONSTERS_SHUFFLED,partial,5G10.776; CMD 0x49 commits a masked field permutation; 5G10.767: CMD 0x49,,libduel_eng:09f376cc,libduel_eng:09f390c4,interior
+0xCDD9C,JAL,0xCB8F0,local-command-consumer,,,,excluded,reads field physical key for UI 0x28 and retires the command; 5G10.767: CMD 0x4A,,libduel_eng:09f370f0,libduel_eng:09f390c4,interior
+0xCDDAC,JAL,0xCB978,local-command-consumer,,,,excluded,stages one selection descriptor for UI 0x2B without field mutation; 5G10.767: CMD 0x4B,,libduel_eng:09f37178,libduel_eng:09f390c4,interior
+0xCDDBC,JAL,0xCBA1C,local-command-consumer,,,BATTLE_PARTICIPANT_RETURNED,partial,5G10.345; stage-1 handoff to CMD 0x2D carries slot and serial; 5G10.767: CMD 0x4C,,libduel_eng:09f3721c,libduel_eng:09f390c4,interior
+0xCDDCC,JAL,0xCBCB4,fusion-material-consumer,,,FUSION_MATERIALS_RECORDED,complete,5G10.696/761; CMD 0x4D phase 1 to 2; 5G10.767: CMD 0x4D,,libduel_eng:09f374b4,libduel_eng:09f390c4,interior
+0xCDDDC,JAL,0xD6AE8,local-command-consumer,,,HAND_SHUFFLED,partial,"permutation at 0xD6B5C, guarded by UI and initial stage; 5G10.767: CMD 0x4E",,libduel_eng:09f422e8,libduel_eng:09f390c4,interior
+0xCDDEC,JAL,0xD6E50,local-command-consumer,,,HAND_DEPARTURE,partial,CMD 0x4F resolves Hand serial before removal at 0xD7084; 5G10.767: CMD 0x4F,,libduel_eng:09f42650,libduel_eng:09f390c4,interior
+0xCDDFC,JAL,0xD7260,local-command-consumer,,,HAND_DEPARTURE|SPELL_TRAP_SET,partial,5G10.720; CMD 0x50 removal at 0xD7474 and covered placement at 0xD748C; 5G10.767: CMD 0x50,,libduel_eng:09f42a60,libduel_eng:09f390c4,interior
+0xCDE0C,JAL,0xD6C8C,local-command-consumer,,,HAND_CARD_REVEAL_REQUESTED,partial,5G10.787; request reaches Lua only after successful native lookup; 5G10.767: CMD 0x51,,libduel_eng:09f4248c,libduel_eng:09f390c4,interior
+0xCDE1C,JAL,0xD6D74,hand-visibility-consumer,,,HAND_VISIBILITY_CHANGED,complete,5G10.763; commit rechecks native visibility state; 5G10.767: CMD 0x52,,libduel_eng:09f42574,libduel_eng:09f390c4,interior
+0xCDE2C,JAL,0xD6BF0,local-command-consumer,,,,excluded,5G10.796; CMD 0x53 cycles Hand UI; no descriptor or count change; 5G10.767: CMD 0x53,,libduel_eng:09f423f0,libduel_eng:09f390c4,interior
+0xCDE3C,JAL,0xD5568,local-command-consumer,,,DECK_SHUFFLED,partial,CMD 0x54 reaches seeded permutation at 0xDF794; 5G10.767: CMD 0x54,,libduel_eng:09f40d68,libduel_eng:09f390c4,interior
+0xCDE4C,JAL,0xD4CBC,draw-command-consumer,,,DRAW_SHORTFALL|DRAW_BATCH_COMPLETED,complete,5G10.759; shared CMD 0x55 consumer and disjoint terminal states; 5G10.767: CMD 0x55,,libduel_eng:09f404bc,libduel_eng:09f390c4,interior
+0xCDE5C,JAL,0xD4FFC,local-command-consumer,,,DECK_MILLED|SENT_TO_GRAVEYARD,partial,CMD 0x56 requires matching physical record in GY; 5G10.767: CMD 0x56,,libduel_eng:09f407fc,libduel_eng:09f390c4,interior
+0xCDE6C,JAL,0xD56EC,local-command-consumer,,,DECK_REORDERED,partial,CMD 0x57 reinserts at either end after source validation; 5G10.767: CMD 0x57,,libduel_eng:09f40eec,libduel_eng:09f390c4,interior
+0xCDE7C,JAL,0xD57B4,local-command-consumer,,,,excluded,"UI 0x15 from packet side and first argument, followed by command wait; 5G10.767: CMD 0x58",,libduel_eng:09f40fb4,libduel_eng:09f390c4,interior
+0xCDE8C,JAL,0xD5670,local-command-consumer,,,DECKS_REVERSED,complete,5G10.781; post-consumer event covers both arrays and global reverse flag; 5G10.767: CMD 0x59,,libduel_eng:09f40e70,libduel_eng:09f390c4,interior
+0xCDE9C,JAL,0xD680C,local-command-consumer,,,GRAVEYARD_DEPARTURE|ADDED_TO_DECK|ADDED_TO_FUSION_DECK,partial,CMD 0x5A; source at 0xD69B4 and destination at 0xD69DC; 5G10.767: CMD 0x5A,,libduel_eng:09f4200c,libduel_eng:09f390c4,interior
+0xCDEAC,JAL,0xD6A40,deck-graveyard-exchange-consumer,,,DECK_GRAVEYARD_EXCHANGED,complete,5G10.763; commit rechecks zone counts; 5G10.767: CMD 0x5B,,libduel_eng:09f42240,libduel_eng:09f390c4,interior
+0xCDEBC,JAL,0xD6070,local-command-consumer,,,COINS_TOSSED,partial,5G10.785; CMD 0x5C exposes up to 16 complete tosses; 5G10.767: CMD 0x5C,,libduel_eng:09f41870,libduel_eng:09f390c4,interior
+0xCDECC,JAL,0xD6154,local-command-consumer,,,DIE_ROLLED,complete,5G10.785; committed die outcome 1-6 per CMD 0x5D; 5G10.767: CMD 0x5D,,libduel_eng:09f41954,libduel_eng:09f390c4,interior
+0xCDEDC,JAL,0xD626C,local-command-consumer,,,,unknown,5G10.799; CMD 0x5E UI completion and conditional key 64; gameplay contract open; 5G10.767: CMD 0x5E,,libduel_eng:09f41a6c,libduel_eng:09f390c4,interior
+0xCDEEC,JAL,0xD6304,local-command-consumer,,,,excluded,UI operation 0x3B and command bookkeeping; 5G10.767: CMD 0x5F,,libduel_eng:09f41b04,libduel_eng:09f390c4,interior
+0xCDEFC,JAL,0xCBE20,local-command-consumer,,,,excluded,UI 0x40 with packed arguments followed by UI 8 and retirement; 5G10.767: CMD 0x60,,libduel_eng:09f37620,libduel_eng:09f390c4,interior
+0xCDF0C,JAL,0xCC1C4,local-command-consumer,,,,excluded,UI 0x45 and command bookkeeping; 5G10.767: CMD 0x61,,libduel_eng:09f379c4,libduel_eng:09f390c4,interior
+0xCDF1C,JAL,0xD5EE8,local-command-consumer,,,,excluded,UI operation 0x42 and command bookkeeping; 5G10.767: CMD 0x62,,libduel_eng:09f416e8,libduel_eng:09f390c4,interior
+0xCDF2C,JAL,0xD65B4,local-command-consumer,,,,excluded,only clears the active command in the return delay slot; 5G10.767: CMD 0x63,,libduel_eng:09f41db4,libduel_eng:09f390c4,interior
+0xCDF3C,JAL,0xD65C0,local-command-consumer,,,,excluded,scans the auxiliary 8-byte record list for tag 99 and matching parameter; 5G10.767: CMD 0x64,,libduel_eng:09f41dc0,libduel_eng:09f390c4,interior
+0xCDF4C,JAL,0xD6658,local-command-consumer,,,,excluded,conditionally runs the tag-99 auxiliary search before retiring; 5G10.767: CMD 0x65,,libduel_eng:09f41e58,libduel_eng:09f390c4,interior
+0xCDF5C,JAL,0xD6694,local-command-consumer,,,,excluded,5G10.797; CMD 0x66 message and UI wait; no turn commit; 5G10.767: CMD 0x66,,libduel_eng:09f41e94,libduel_eng:09f390c4,interior
+0xCDF6C,JAL,0xD6788,local-command-consumer,,,,excluded,UI operation 0x3E with packed parameters and command bookkeeping; 5G10.767: CMD 0x67,,libduel_eng:09f41f88,libduel_eng:09f390c4,interior
+0xCE124,JAL,0xF7650,tribute-fifo-promotion,,,TRIBUTE_COMMITTED,partial,5G10.765; promotion preserves provenance through later clear,,libduel_eng:09f62e50,libduel_eng:09f3987c,interior
+0xCE628,JAL,0xD7F84,battle-state-flag-direct-commit,,,BATTLE_STATE_FLAG_CHANGED,complete,5G10.795; direct bit 1 transition before original attack UI,,libduel_eng:09f43784,libduel_eng:09f39b24,interior
+0xCE7D4,JAL,0xD7F84,battle-state-flag-direct-commit,,,BATTLE_STATE_FLAG_CHANGED,complete,5G10.795; direct bit 1 transition before original attack UI,,libduel_eng:09f43784,libduel_eng:09f39ea4,interior
+0xCF7B8,JAL,0xE0650,zone-removal,,,HAND_DEPARTURE|GRAVEYARD_DEPARTURE|DECK_DEPARTURE,partial,5G10.595/606; CMD 0x3F source,,libduel_eng:09f4be50,libduel_eng:09f3aa3c,interior
+0xCF800,JAL,0xE07F8,zone-placement,,,ADDED_TO_HAND|CARD_BANISHED|ADDED_TO_DECK|ADDED_TO_FUSION_DECK,partial,5G10.275/280/741; CMD 0x3F destination,,libduel_eng:09f4bff8,libduel_eng:09f3aa3c,interior
+0xCFF9C,JAL,0xE0650,zone-removal,,,DECK_DEPARTURE|FUSION_DECK_DEPARTURE|GRAVEYARD_DEPARTURE|BANISHED_DEPARTURE,partial,5G10.714; CMD 0x40 off-field sources,,libduel_eng:09f4be50,libduel_eng:09f3b11c,interior
+0xD0030,JAL,0xE07F8,zone-placement,,,ADDED_TO_HAND,partial,5G10.281; CMD 0x40 Hand append,,libduel_eng:09f4bff8,libduel_eng:09f3b11c,interior
+0xD04EC,JAL,0xE0650,zone-removal,,,FIELD_DEPARTURE_COMMITTED|GRAVEYARD_DEPARTURE,partial,5G10.718/721; CMD 0x41 source,,libduel_eng:09f4be50,libduel_eng:09f3b938,interior
+0xD051C,JAL,0xE07F8,zone-placement,,,ADDED_TO_HAND|SPELL_TRAP_SET,partial,5G10.718/721; CMD 0x41 destination branches,,libduel_eng:09f4bff8,libduel_eng:09f3b938,interior
+0xD107C,JAL,0xD9730,face-down-cleanup,,,COUNTERS_CLEARED_ON_SET|RELATION_REMOVED,partial,5G10.756; position-change cleanup; direct count and relations,,libduel_eng:09f44f30,libduel_eng:09f3c688,interior
+0xD111C,JAL,0xD8ED4,relation-removal-walker,,,RELATION_REMOVED,partial,5G10.755; position commit cleanup walker,,libduel_eng:09f446d4,libduel_eng:09f3c688,interior
+0xD1480,JAL,0xD9730,face-down-cleanup,,,COUNTERS_CLEARED_ON_SET|RELATION_REMOVED,partial,5G10.756; alternate face-down cleanup,,libduel_eng:09f44f30,libduel_eng:09f3c9fc,interior
+0xD1724,JAL,0xD8ED4,relation-removal-walker,,,RELATION_REMOVED,partial,5G10.755; CMD 0x37 source-key walker,,libduel_eng:09f446d4,libduel_eng:09f3ce60,interior
+0xD1C78,JAL,0xE91C0,source-reorder-commit,,,SOURCE_ZONE_REORDERED,partial,5G10.778/779; moves a counted source descriptor to the end of its zone,,libduel_eng:09f549c0,libduel_eng:09f3d3b8,interior
+0xD1CDC,JAL,0xE92B4,source-reorder-commit,,,SOURCE_ZONE_REORDERED,partial,5G10.778/779; moves a counted source descriptor to the end of its zone,,libduel_eng:09f54ab4,libduel_eng:09f3d3b8,interior
+0xD1E34,JAL,0xE91C0,source-reorder-commit,,,SOURCE_ZONE_REORDERED,partial,5G10.778/779; moves a counted source descriptor to the end of its zone,,libduel_eng:09f549c0,libduel_eng:09f3d580,interior
+0xD1E98,JAL,0xE92B4,source-reorder-commit,,,SOURCE_ZONE_REORDERED,partial,5G10.778/779; moves a counted source descriptor to the end of its zone,,libduel_eng:09f54ab4,libduel_eng:09f3d580,interior
+0xD2750,JAL,0xE0650,zone-removal,,,FIELD_DEPARTURE_COMMITTED,partial,5G10.609; CMD 0x31 source slot,,libduel_eng:09f4be50,libduel_eng:09f3d83c,interior
+0xD2784,JAL,0xE07F8,zone-placement,,,SENT_TO_GRAVEYARD,partial,5G10.260; CMD 0x31 destination,,libduel_eng:09f4bff8,libduel_eng:09f3d83c,interior
+0xD2F90,JAL,0xE0650,zone-removal,,,,partial,5G10.719; CMD 0x32 clears virtual battle record,,libduel_eng:09f4be50,libduel_eng:09f3e0f4,interior
+0xD2FB8,JAL,0xE07F8,zone-placement,,,ADDED_TO_HAND,partial,native CMD 0x32 Hand placement,,libduel_eng:09f4bff8,libduel_eng:09f3e0f4,interior
+0xD35D4,JAL,0xE0650,zone-removal,,,FIELD_DEPARTURE_COMMITTED|HAND_DEPARTURE|TRIBUTE_COMMITTED,partial,5G10.665/765; CMD 0x46 source and annotated tribute commit,,libduel_eng:09f4be50,libduel_eng:09f3e924,interior
+0xD360C,JAL,0xE07F8,zone-placement,,,SENT_TO_GRAVEYARD,partial,5G10.605; CMD 0x46 destination,,libduel_eng:09f4bff8,libduel_eng:09f3e924,interior
+0xD3B74,JAL,0xE0650,zone-removal,,,DECK_DEPARTURE|FUSION_DECK_DEPARTURE|GRAVEYARD_DEPARTURE|HAND_DEPARTURE,partial,5G10.595/604; CMD 0x33 source,,libduel_eng:09f4be50,libduel_eng:09f3ef10,interior
+0xD3BFC,JAL,0xE07F8,zone-placement,,,CARD_BANISHED,partial,5G10.278; CMD 0x33 destination,,libduel_eng:09f4bff8,libduel_eng:09f3ef10,interior
+0xD44E0,JAL,0xF7588,battle-descriptor-publication,,,BATTLE_PARTICIPANT_BUFFERED,partial,5G10.801; upstream UI 0x21 request; no copy at this boundary; Graveyard flag branch separate,,libduel_eng:09f62d88,libduel_eng:09f3fb88,interior
+0xD49B8,JAL,0xD761C,descriptor-id-rewrite,,,FIELD_CARD_ID_CHANGED|OFF_FIELD_CARD_ID_CHANGED|BATTLE_BUFFER_CARD_ID_CHANGED|CARD_DESCRIPTOR_ID_CLEARED,complete,"5G10.793; replacements and clears in live field, counted zones and battle records",,libduel_eng:09f42e1c,libduel_eng:09f4007c,interior
+0xD4BB0,JAL,0xDE84C,spell-trap-placement,,,,excluded,5G10.721: construction only,,libduel_eng:09f4a04c,libduel_eng:09f4007c,interior
+0xD4C48,JAL,0xDF730,fusion-deck-append,,,ADDED_TO_FUSION_DECK,complete,CMD 0x44 creation append hook,,libduel_eng:09f4af30,libduel_eng:09f4007c,interior
+0xD4C58,JAL,0xDF624,deck-prepend,,,ADDED_TO_DECK,complete,CMD 0x44 creation prepend hook,,libduel_eng:09f4ae24,libduel_eng:09f4007c,interior
+0xD4C68,JAL,0xE8EFC,graveyard-append,,,,excluded,"5G10.265; CMD 0x44 construction, no source zone",,libduel_eng:09f546fc,libduel_eng:09f4007c,interior
+0xD4C78,JAL,0xE8FA0,banished-append,,,CARD_BANISHED,complete,5G10.378; direct append with visibility,,libduel_eng:09f547a0,libduel_eng:09f4007c,interior
+0xD4E1C,JAL,0xDFAD0,draw-transfer,,,DRAW|DECK_DEPARTURE,partial,5G10.599; CMD 0x55 source and append,,libduel_eng:09f4b2d0,libduel_eng:09f404bc,interior
+0xD5470,JAL,0xE0650,zone-removal,,,DECK_DEPARTURE,partial,5G10.595; CMD 0x56 source,,libduel_eng:09f4be50,libduel_eng:09f407fc,interior
+0xD54A4,JAL,0xE07F8,zone-placement,,,DECK_MILLED|SENT_TO_GRAVEYARD,partial,CMD 0x56 destination check,,libduel_eng:09f4bff8,libduel_eng:09f407fc,interior
+0xD56A0,JAL,0xDFE38,deck-reversal-commit,,,DECKS_REVERSED,partial,5G10.780/781; request or per-Deck inversion in CMD 0x59,,libduel_eng:09f4b638,libduel_eng:09f40e70,interior
+0xD56A8,JAL,0xDFE38,deck-reversal-commit,,,DECKS_REVERSED,partial,5G10.780/781; request or per-Deck inversion in CMD 0x59,,libduel_eng:09f4b638,libduel_eng:09f40e70,interior
+0xD5754,JAL,0xDF9F4,deck-removal,,,DECK_REORDERED,partial,reorder removes before reinsertion; no departure hook here,,libduel_eng:09f4b1f4,libduel_eng:09f40eec,interior
+0xD5768,JAL,0xDF6CC,deck-append,,,DECK_REORDERED,complete,reorder reinsertion at back,,libduel_eng:09f4aecc,libduel_eng:09f40eec,interior
+0xD5778,JAL,0xDF624,deck-prepend,,,DECK_REORDERED,complete,reorder reinsertion at front,,libduel_eng:09f4ae24,libduel_eng:09f40eec,interior
+0xD69B4,JAL,0xE0650,zone-removal,,,GRAVEYARD_DEPARTURE,partial,5G10.590; CMD 0x5A source,,libduel_eng:09f4be50,libduel_eng:09f4200c,interior
+0xD69DC,JAL,0xE07F8,zone-placement,,,ADDED_TO_DECK|ADDED_TO_FUSION_DECK,partial,5G10.589–590; CMD 0x5A destination,,libduel_eng:09f4bff8,libduel_eng:09f4200c,interior
+0xD6B5C,JAL,0xEA5B0,hand-shuffle-commit,,,HAND_SHUFFLED,complete,5G10.763; native Hand permutation commit,,libduel_eng:09f55db0,libduel_eng:09f422e8,interior
+0xD6D04,JAL,0xF7588,hand-card-reveal-publication,,,HAND_CARD_REVEAL_REQUESTED,complete,5G10.787; UI publication after native Hand lookup,,libduel_eng:09f62d88,libduel_eng:09f4248c,interior
+0xD7084,JAL,0xE0650,zone-removal,,,HAND_DEPARTURE,partial,5G10.596; CMD 0x4F source,,libduel_eng:09f4be50,libduel_eng:09f42650,interior
+0xD7474,JAL,0xE0650,zone-removal,,,HAND_DEPARTURE,partial,5G10.596; CMD 0x50 source,,libduel_eng:09f4be50,libduel_eng:09f42a60,interior
+0xD748C,JAL,0xDE84C,spell-trap-placement,,,SPELL_TRAP_SET,complete,5G10.720,,libduel_eng:09f4a04c,libduel_eng:09f42a60,interior
+0xD9864,JAL,0xD8ED4,relation-removal-walker,,,RELATION_REMOVED,partial,5G10.755; face-down cleanup walker,,libduel_eng:09f446d4,libduel_eng:09f44f30,interior
+0xDFAE4,JAL,0xDF934,draw-deck-extraction,,,DECK_DEPARTURE,complete,5G10.759; native deck extraction before append,,libduel_eng:09f4b134,libduel_eng:09f4b2d0,interior
+0xDFAF8,JAL,0xE9E0C,hand-append,,,DRAW|DRAW_REDIRECTED_TO_FUSION_DECK,partial,5G10.599; draw placement may redirect,,libduel_eng:09f5560c,libduel_eng:09f4b2d0,interior
+0xE06C0,JAL,0xDFB10,fusion-deck-removal,,,FUSION_DECK_DEPARTURE,complete,shared Fusion Deck removal hook,,libduel_eng:09f4b310,libduel_eng:09f4be50,interior
+0xE06D0,JAL,0xDF9F4,deck-removal,,,DECK_DEPARTURE,complete,5G10.598; shared Deck removal gate,,libduel_eng:09f4b1f4,libduel_eng:09f4be50,interior
+0xE06E0,JAL,0xE9118,graveyard-removal,,,GRAVEYARD_DEPARTURE,complete,shared Graveyard removal hook,,libduel_eng:09f54918,libduel_eng:09f4be50,interior
+0xE0710,JAL,0xE9ED8,hand-removal,,,HAND_DEPARTURE,complete,5G10.597; shared removal gate,,libduel_eng:09f556d8,libduel_eng:09f4be50,interior
+0xE0840,JAL,0xDF730,fusion-deck-append,,,ADDED_TO_FUSION_DECK,complete,5G10.384; common placement,,libduel_eng:09f4af30,libduel_eng:09f4bff8,interior
+0xE0858,JAL,0xDF6CC,deck-append,,,ADDED_TO_DECK,complete,5G10.384; common append,,libduel_eng:09f4aecc,libduel_eng:09f4bff8,interior
+0xE0868,JAL,0xDF624,deck-prepend,,,ADDED_TO_DECK,complete,5G10.384; common prepend,,libduel_eng:09f4ae24,libduel_eng:09f4bff8,interior
+0xE0878,JAL,0xE8EFC,graveyard-append,,,SENT_TO_GRAVEYARD,complete,5G10.261; shared append hook,,libduel_eng:09f546fc,libduel_eng:09f4bff8,interior
+0xE088C,JAL,0xE8FA0,banished-append,,,CARD_BANISHED,complete,5G10.280; shared append with visibility,,libduel_eng:09f547a0,libduel_eng:09f4bff8,interior
+0xE089C,JAL,0xE9E0C,hand-append,,,ADDED_TO_HAND,complete,5G10.281; shared Hand append hook,,libduel_eng:09f5560c,libduel_eng:09f4bff8,interior
+0xE08E4,JAL,0xDE84C,spell-trap-placement,,,SPELL_TRAP_SET,partial,5G10.721–722,,libduel_eng:09f4a04c,libduel_eng:09f4bff8,interior
+0xE97D0,JAL,0xE96C0,banished-removal,,,BANISHED_DEPARTURE,complete,banished index removal and visibility,,libduel_eng:09f54ec0,libduel_eng:09f54f70,interior
+0xE9E9C,JAL,0xDF730,fusion-deck-append,,,ADDED_TO_FUSION_DECK|DRAW_REDIRECTED_TO_FUSION_DECK,partial,Hand append redirect; draw provenance conditional,,libduel_eng:09f4af30,libduel_eng:09f5560c,interior
+0xEFB4C,JAL,0xF69F8,chain-frame-read,,,CHAIN_LINK_NEGATED|CHAIN_LINK_RESOLUTION_ENDED,partial,5G10.760; frame read paired with remote receive,,libduel_eng:09f621f8,libduel_eng:09f5b31c,interior
+0xEFCF0,JAL,0xA9E94,notification,,,,excluded,5G10.448; CMD 9 receiver relays raw code,relayed,libduel_eng:09f15694,libduel_eng:09f5b31c,interior
+0xEFF1C,JAL,0x49BB0,g1-insert,,,,excluded,5G10.338; receiver relays a constructed record,,libduel_eng:09eb53b0,libduel_eng:09f5b31c,interior
+0xF09C4,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f5c06c,interior
+0xF10C8,JAL,0xBEBFC,draw-card-request,,,DRAW_REQUEST_ADMITTED,partial,5G10.759; card request wrapper before native draw checks,,libduel_eng:09f2a3fc,libduel_eng:09f5c6c0,interior
+0xF1D98,JAL,0xC51A0,counter-channel-one-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, channel 1",,libduel_eng:09f309a0,libduel_eng:09f5d464,interior
+0xF4A1C,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09f60204,interior
+0xF4A34,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09f60204,interior
+0xF5000,JAL,0xBD2B0,lp-absolute-assignment-request,,,LP_ASSIGNED,partial,5G10.773/775; native absolute LP assignment builder,,libduel_eng:09f28ab0,libduel_eng:09f607c4,interior
+0xF5EFC,JAL,0xC5280,counter-record-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, explicit channel",,libduel_eng:09f30a80,libduel_eng:09f61698,interior
+0xF5FC0,JAL,0xC5280,counter-record-request,,,COUNTERS_CHANGED,partial,"5G10.756; CMD 0x3C request, explicit channel",,libduel_eng:09f30a80,libduel_eng:09f6171c,interior
+0xF601C,JAL,0xC5280,counter-record-request,,,COUNTERS_CHANGED,partial,5G10.758; CMD 0x3C adds two records on channel 6800,,libduel_eng:09f30a80,libduel_eng:09f617d8,interior
+0xF6378,JAL,0xBE1CC,lp-gain-request,,,LP_GAINED|EFFECT_DAMAGE,partial,5G10.752; gain request can convert before commit,,libduel_eng:09f299cc,libduel_eng:09f61ad4,interior
+0x10AC80,R_MIPS_32,0x3E094,phase-scheduler,,,TURN_SKIP_APPLIED,partial,5G10.754; turn entry may request CMD 0x22 for 4950,,libduel_eng:09ea9894,,data_reference
+0x10AC84,R_MIPS_32,0x3A98C,phase-scheduler,,,DRAW_PHASE|DRAW_PHASE_ENDED|DRAW_PHASE_SKIPPED,partial,5G10.753; phase callback,,libduel_eng:09ea618c,,data_reference
+0x10AC88,R_MIPS_32,0x405C4,phase-scheduler,,,STANDBY_PHASE|STANDBY_PHASE_ENDED|STANDBY_PHASE_SKIPPED,partial,5G10.753; phase callback,,libduel_eng:09eabdc4,,data_reference
+0x10AC8C,R_MIPS_32,0x3E208,phase-scheduler,,,MAIN_PHASE_1_SKIPPED|MAIN_SEQUENCE_ENDED,partial,5G10.753; phase callback,,libduel_eng:09ea9a08,,data_reference
+0x10AC90,R_MIPS_32,0x3D594,phase-scheduler,,,END_PHASE|END_PHASE_ENDED|END_PHASE_SKIPPED,partial,5G10.753; phase callback,,libduel_eng:09ea8d94,,data_reference
+0x10AC94,R_MIPS_32,0x2F334,phase-scheduler,,,CONTROL_CHANGED,partial,5G10.754; countdown CMD 0x03; LP result path feeds on_duel_result,,libduel_eng:09e9ab34,,data_reference
+0x10AB3C,R_MIPS_32,0x32920,battle-scheduler,,,BATTLE_PHASE_STARTED|BATTLE_PHASE_SKIPPED,partial,5G10.753; phase callback,,libduel_eng:09e9e120,,data_reference
+0x10AB40,R_MIPS_32,0x32A7C,battle-scheduler,,,,partial,5G10.754; attacker selection CMD 0x15 and slot writes,,libduel_eng:09e9e27c,,data_reference
+0x10AB44,R_MIPS_32,0x33114,battle-scheduler,,,ATTACK_TARGETED|DIRECT_ATTACK_DECLARED,partial,5G10.754; defender selection and CMD 0x19 coordinates,,libduel_eng:09e9e914,,data_reference
+0x10AB48,R_MIPS_32,0x33B38,battle-scheduler,,,,partial,5G10.754; pre-declaration CMD 0x1B and staged follow-ups,,libduel_eng:09e9f338,,data_reference
+0x10AB4C,R_MIPS_32,0x33EF0,battle-scheduler,,,LP_PAID|DECK_MILLED,partial,5G10.754; battle prerequisites and mode-2 payment 500,,libduel_eng:09e9f6f0,,data_reference
+0x10AB50,R_MIPS_32,0x33FF0,battle-scheduler,,,ATTACK_DECLARED|ATTACK_TARGETED|DIRECT_ATTACK_DECLARED|ATTACK_REDECLARED,partial,5G10.754; declaration and reselection,,libduel_eng:09e9f7f0,,data_reference
+0x10AB54,R_MIPS_32,0x348FC,battle-scheduler,,,DAMAGE_STEP_STARTED,partial,5G10.753; phase callback,,libduel_eng:09ea00fc,,data_reference
+0x10AB58,R_MIPS_32,0x35858,battle-scheduler,,,DAMAGE_CALCULATION,partial,5G10.753; phase callback,,libduel_eng:09ea1058,,data_reference
+0x10AB5C,R_MIPS_32,0x364B0,battle-scheduler,,,BATTLE_DAMAGE_PENDING|BATTLE_DAMAGE,partial,5G10.540/753; phase callback,,libduel_eng:09ea1cb0,,data_reference
+0x10AB60,R_MIPS_32,0x36A80,battle-scheduler,,,BATTLE_REVEAL_REQUESTED,partial,5G10.753; phase callback,,libduel_eng:09ea2280,,data_reference
+0x10AB64,R_MIPS_32,0x370D8,battle-scheduler,,,BATTLE_DESTROYED,partial,5G10.753; phase callback,,libduel_eng:09ea28d8,,data_reference
+0x10AB68,R_MIPS_32,0x38D6C,battle-scheduler,,,BATTLE_CLEANUP_COMPLETED,complete,5G10.753; phase callback,,libduel_eng:09ea456c,,data_reference
+0x10AB6C,R_MIPS_32,0x39BF4,battle-scheduler,,,BATTLE_PHASE_END,complete,5G10.753; phase callback,,libduel_eng:09ea53f4,,data_reference
+0x10AB70,R_MIPS_32,0x3A6BC,battle-scheduler,,,RELATION_REMOVED,partial,5G10.754; final sweep of 5113 requests native relation removal,,libduel_eng:09ea5ebc,,data_reference
