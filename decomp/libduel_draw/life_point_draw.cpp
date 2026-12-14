@@ -14,7 +14,7 @@ static_assert(sizeof(LifePointUv) == 8, "Life-point UV pair layout");
 /* FUN_09a66310(list): ends the life-point 2D projection and restores the camera stacks. */
 static void swap_EndLifePoint2D(SwapCtx &x) {
     const uint32_t list = x.callNid(ehsys::nid::SetDrawOffset, x.arg(0), 1808, 1912);
-    const LifePointPerspective &perspective = x.at<LifePointPerspective>(kLifePointPerspective);
+    const ProjectionParameters &perspective = x.at<ProjectionParameters>(kLifePointPerspective);
     x.c->r[4] = 0;
     x.callNidKeepRegs(ehsys::nid::MatrixMode);
     x.callNidKeepRegs(ehsys::nid::PopMatrixStack);

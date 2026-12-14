@@ -31,6 +31,7 @@
 | `GetHelpSceneAction`, `ConfigureHelpSceneHeadingFont` | `FUN_09a73d68`, `FUN_09a74088` | Map pad input to help-scene actions and set the heading font. |
 | `ClearHelpGuide`, `ConfigureHelpGuideFont` | `FUN_09a745e0`, `FUN_09a74614` | Release and reset the help-guide window state, then configure its font. |
 | `EndLifePoint2D`, `DrawLifePointCounterBack`, `GetLifePointDigit`, `DrawLifePointDigit2D`, `DrawLifePointShowBack`, `DrawLifePointGlyph`, `DrawLifePointPanel2D` | `FUN_09a66310`, `FUN_09a67084`, `FUN_09a67acc`, `FUN_09a67734`, `FUN_09a67fd4`, `FUN_09a682d4`, `FUN_09a683b0` | Restore the life-point projection, select visible decimal digits, and draw the compact or wide LP counter panels, backgrounds, and glyphs. |
+| `RestoreSavedProjection`, `StripMatrixTranslation`, `PushIdentityMatrices`, `PopAllMatrixStacks`, `SaveDuelMatrices`, `PushSavedDuelMatrices` | `FUN_09a3844c`, `FUN_09a3849c`, `FUN_09a384f8`, `FUN_09a3856c`, `FUN_09a385c0`, `FUN_09a3863c` | Restore projection settings, strip translation from a matrix, and save or push the duel's projection, view, texture, and model matrix stacks. |
 
 ## Verification
 
@@ -47,3 +48,5 @@ The eight camera/matrix helpers above are a grouped batch. They call stateful GE
 The ten help UI functions above are a grouped batch. The font, window, and drawing helpers change engine or display-list state and are not eligible for result-only verification; the action and heading queries are eligible. Runtime coverage depends on opening the help screens, and this batch has not yet been exercised in a replay.
 
 The seven life-point display functions above are a grouped batch. The digit selector is pure; the other six update projection or graphics display-list state. This batch has passed static registration checking and the isolated build, but has not been exercised in a runtime replay.
+
+The six matrix-stack functions above are a grouped batch. They change GE matrix state or write the module's matrix snapshots, so they are not eligible for result-only verification. Static registration and the isolated MSYS2 build passed; runtime replay has not yet exercised them.

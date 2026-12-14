@@ -49,10 +49,12 @@ constexpr uint32_t kLifePointPanelTexture = 0x09E6AFE8;
 constexpr uint32_t kLifePointDigitUv = 0x09A80AAC;
 constexpr uint32_t kLifePointGlyphUvCompact = 0x09A80AFC;
 constexpr uint32_t kLifePointGlyphUvWide = 0x09A80B4C;
+constexpr uint32_t kSavedProjectionParameters = 0x09E6A48C;
+constexpr uint32_t kSavedDuelMatrices = 0x09E6A4A0;
 
 struct HelpIndexData { uint32_t headingTextTable; };
 struct HelpSceneState { uint8_t unknown00[0x1C]; uint32_t inputMode; };
-struct LifePointPerspective { float fieldOfView, aspect, nearPlane, farPlane; };
+struct ProjectionParameters { float fieldOfView, aspect, nearPlane, farPlane; };
 struct LifePointDigit { int32_t nextValue; uint8_t unknown04[12]; };
 struct LifePointCounterState {
     uint8_t unknown00[24];
@@ -63,10 +65,20 @@ struct LifePointCounterState {
     int32_t wide;
 };
 struct LifePointShowState { uint8_t unknown00[16]; int32_t screenX, screenY; };
+struct Matrix4x4 { float row0[4], row1[4], row2[4], row3[4]; };
+static_assert(sizeof(Matrix4x4) == 64, "GE matrix snapshot stride");
+struct DuelMatrixSnapshot {
+    Matrix4x4 projection;
+    Matrix4x4 view;
+    Matrix4x4 texture;
+    Matrix4x4 model;
+    float projectionParameters[4];
+};
 static_assert(offsetof(HelpSceneState, inputMode) == 0x1C, "Help scene input-mode offset");
 static_assert(offsetof(LifePointCounterState, digits) == 48, "Life-point digit array offset");
 static_assert(offsetof(LifePointCounterState, wide) == 140, "Life-point width-mode offset");
 static_assert(offsetof(LifePointShowState, screenX) == 16, "Life-point show position offset");
+static_assert(offsetof(DuelMatrixSnapshot, projectionParameters) == 256, "Duel matrix projection-parameter offset");
 
 /* 32-byte state shared by duel-view input and interaction helpers. */
 struct DuelViewState {
