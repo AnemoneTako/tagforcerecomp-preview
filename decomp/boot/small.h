@@ -787,6 +787,12 @@ constexpr uint32_t AddressListFind = off(0x08866C8C);
 constexpr uint32_t DrawRectScaled = off(0x08856444);
 constexpr uint32_t CountTier = off(0x0883FAE8);
 constexpr uint32_t SortedFind16 = off(0x08844EE0);
+/* batch 42 (chains25.cpp) */
+constexpr uint32_t SoundChannelsAssign = off(0x0885EA10);
+constexpr uint32_t SoundStateFlags = off(0x0885EBB0);
+constexpr uint32_t Matrix4Compose = off(0x0881DC60);
+constexpr uint32_t PeerListRefresh = off(0x08867960);
+constexpr uint32_t DirEntryNameCopy = off(0x088339AC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
