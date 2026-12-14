@@ -70,6 +70,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `GetDuelList2` | `FUN_09f62bd0` | Returns the address of the unmapped list2 state at `0x09F790DC`. |
 
 `GetDuelHostArguments` (`FUN_09f62e10`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it, and `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.GetDuelHostArguments` reported no mismatch or crash while comparing its 16-byte output region.
+| `GetDuelSpecialState` | `FUN_09f62c10` | Returns the base address `0x09F77DA0` of the partially mapped `DuelSpecial` state block. |
 
 Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,800, with the mods it was recorded with): `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.` reported no mismatch, and the captures at every 1,000 frames were byte-identical with and without this file's swaps. Reached by that duel: 19 of the 32 (turn player, phase, turn number, LP get/set, the hand/deck/Graveyard/Extra Deck counts, listed card id, local player get/set/opponent, `IsLocalPlayer`, `IsHumanControlled`, `SetPlayerControlType`, `SetGlobal77880`, `GetZoneDefense`, `GetChainRecords`). Not reached yet: `IsMainPhase`, `IsGlobal7D478State3`, `GetGlobal7D47C`, `GetGlobal77880`, `IsLocalOpponent`, `IsCpuControlled`, `IsControlType2`, `IsPlayer0ControlType3`, `GetCount1C`, `GetZoneCardId`, `GetZoneFaceUp`, `GetZoneStateBit5`, `GetZoneLink`.
 
@@ -85,6 +86,7 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 
 `GetDuelList2` (`FUN_09f62bd0`) returns the list2 state address. Its contents and runtime use are not yet mapped, so this getter remains unverified until a replay reaches it.
 `GetPlayerStateFlag` (`FUN_09f62be4`) reads an indexed bit from the player state-flags word. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this accessor remains unverified at runtime.
+`GetDuelSpecialState` (`FUN_09f62c10`) returns the base of the partially mapped special-state block. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so the getter remains unverified at runtime.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 

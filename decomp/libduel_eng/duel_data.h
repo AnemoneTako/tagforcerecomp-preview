@@ -17,7 +17,8 @@ constexpr uint32_t kFieldCardSlotStride = 0x14;
 constexpr uint32_t kCardEffectEntries = 0x09F7C458;
 constexpr uint32_t kFieldCardSuppressionMask = 0x09F7BC48;
 constexpr uint32_t kTargetOverrideEnabled = 0x09F7BC44;
-constexpr uint32_t kTargetOverridePlayerA = 0x09F77DA0, kTargetOverrideZoneA = 0x09F77DBC, kTargetOverrideCardA = 0x09F77E64;
+constexpr uint32_t kDuelSpecialState = 0x09F77DA0; /* exported as DuelSpecial; only some fields are mapped */
+constexpr uint32_t kTargetOverridePlayerA = kDuelSpecialState, kTargetOverrideZoneA = 0x09F77DBC, kTargetOverrideCardA = 0x09F77E64;
 constexpr uint32_t kTargetOverridePlayerB = 0x09F77DA4, kTargetOverrideZoneB = 0x09F77DC0, kTargetOverrideCardB = 0x09F77E78;
 constexpr uint32_t kMonsterZonePriorityOrder = 0x09F75C30;
 constexpr uint32_t kPersistentEffectHeadOffset = 0x116;

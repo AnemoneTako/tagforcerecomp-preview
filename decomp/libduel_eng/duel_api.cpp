@@ -201,5 +201,8 @@ SwapReg reg_GetChainRecords({"libduel_eng.GetChainRecords", MODULE, offsetOf(0x0
 /* FUN_09f62bd0(): address of the duel's list2 state global; contents are not mapped. */
 void swap_GetDuelList2(SwapCtx &x) { x.ret(kDuelList2Global); }
 SwapReg reg_GetDuelList2({"libduel_eng.GetDuelList2", MODULE, offsetOf(0x09F62BD0), swap_GetDuelList2, true});
+/* FUN_09f62c10(): address of the partially mapped DuelSpecial state block. */
+void swap_GetDuelSpecialState(SwapCtx &x) { x.ret(kDuelSpecialState); }
+SwapReg reg_GetDuelSpecialState({"libduel_eng.GetDuelSpecialState", MODULE, offsetOf(0x09F62C10), swap_GetDuelSpecialState, true});
 
 }  // namespace
