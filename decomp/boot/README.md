@@ -40,6 +40,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirteenth call chain set: a font layout call, save entries, an address graphics command, two kind 5 event steps, system call wrappers that keep the error code, a module record check | [chains13.cpp](chains13.cpp), [small.h](small.h) | 12 |
 | Fourteenth call chain set: a full-screen colour fill, a file header size, a sound level, an object check, a sound object attach, a four-word graphics command, two stream calls | [chains14.cpp](chains14.cpp), [small.h](small.h) | 8 |
 | Fifteenth call chain set: a frame match counter, a panel request, a capped save value, a scaled sound step, a pool block, a file name's dot, a font line width, a 16-bit text reader | [chains15.cpp](chains15.cpp), [small.h](small.h) | 8 |
+| Sixteenth call chain set: a handle pass-on, free sound slots, a sound entry's address, a sound player state, a panel's last value, a frame slot check, the steps on entering a scene, a sound group start | [chains16.cpp](chains16.cpp), [small.h](small.h) | 8 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -699,3 +700,20 @@ Checked:
   mismatch. A deliberate mistake in the font width changed only that function, and verify flagged only it.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (4 of the 8 reached).
+
+## Sixteenth call chain set ([chains16.cpp](chains16.cpp), [small.h](small.h))
+
+- Getting a handle and passing it on with seven more arguments.
+- The bits of the first n free sound slots, a sound's 32-byte record inside its group, the sound player's state
+  (2, 1 or 0) and starting a sound group with a note entry.
+- The last entry of a panel when it has the wanted kind (else 15), and freeing every frame slot that is no longer
+  busy.
+- The steps on entering a scene: its timing (30 or 60 a second), its setup, two values, its area and two resets.
+
+Checked:
+- The direct-call plugin hooked 23 destinations and made 20,000 random calls, each function at least 2,450 times.
+  The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`38ff6fb6c2f176c1`), with no
+  mismatch, and a deliberate mistake in the panel's last value changed exactly that function. Active swaps went from
+  1,816 to 1,824.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (3 of the 8 reached).

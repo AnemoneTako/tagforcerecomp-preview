@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 11, todo 1190, verified 907 (of 2108).
+Totals: done 11, todo 1182, verified 915 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -982,7 +982,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `088368F8` |  |  | todo |  |  |
 | `088369E4` |  |  | verified | 24 chains7 | 20000 direct calls: same results with swaps on and skipped; verify clean |
 | `08836A54` |  |  | todo |  |  |
-| `08836B60` |  |  | todo |  |  |
+| `08836B60` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `08836BF0` |  |  | todo |  |  |
 | `08837060` |  |  | verified | 16 fields2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08837084` |  |  | verified | 16 fields2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1098,7 +1098,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `0883BF24` | ScriptWakeMain | settings.cpp | verified | 10 settings | passes on to a system function; reached in a full replay, same screenshots with the swap on and skipped |
 | `0883BF30` |  |  | todo |  |  |
 | `0883C084` |  |  | verified | 17 steps | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
-| `0883C0A0` |  |  | todo |  |  |
+| `0883C0A0` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883C114` |  |  | todo |  |  |
 | `0883C144` |  |  | todo |  |  |
 | `0883C1C8` |  |  | todo |  |  |
@@ -1611,7 +1611,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `088516A8` |  |  | todo |  |  |
 | `08851788` |  |  | verified | 29 chains12 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0885180C` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
-| `08851880` |  |  | todo |  |  |
+| `08851880` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `088518DC` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08851910` |  |  | verified | 32 chains15 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `08851998` |  |  | todo |  |  |
@@ -1688,7 +1688,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `08856550` |  |  | todo |  |  |
 | `0885671C` |  |  | verified | 16 fields2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08856740` |  |  | todo |  |  |
-| `088569A8` |  |  | todo |  |  |
+| `088569A8` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `08856A24` |  |  | todo |  |  |
 | `08856B08` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08856B10` |  |  | todo |  |  |
@@ -1770,7 +1770,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `0885BDD4` |  |  | verified | 26 chains9 | 20000 direct calls: same results with swaps on and skipped; verify clean |
 | `0885BE1C` |  |  | verified | 16 fields2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0885BE3C` |  |  | verified | 23 chains6 | 20000 direct calls: same results with swaps on, skipped and under verify |
-| `0885BE7C` |  |  | todo |  |  |
+| `0885BE7C` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0885BEE4` |  |  | verified | 14 frames | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0885BF00` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0885BF14` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1817,7 +1817,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `0885E668` |  |  | todo |  |  |
 | `0885E810` |  |  | todo |  |  |
 | `0885E8A4` |  |  | todo |  |  |
-| `0885E9C0` |  |  | todo |  |  |
+| `0885E9C0` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0885EA10` |  |  | todo |  |  |
 | `0885EA90` |  |  | todo |  |  |
 | `0885EB68` |  |  | verified | 19 chains2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1947,7 +1947,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `088633A0` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `088633A8` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `088633B0` |  |  | todo |  |  |
-| `088634C4` |  |  | todo |  |  |
+| `088634C4` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0886351C` |  |  | verified | 21 chains4 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0886355C` |  |  | todo |  |  |
 | `088635D8` |  |  | verified | 26 chains9 | 20000 direct calls: same results with swaps on and skipped; verify clean |
@@ -1988,7 +1988,7 @@ Totals: done 11, todo 1190, verified 907 (of 2108).
 | `08866B3C` |  |  | todo |  |  |
 | `08866BCC` |  |  | todo |  |  |
 | `08866C8C` |  |  | todo |  |  |
-| `08866D08` |  |  | todo |  |  |
+| `08866D08` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `08866D70` |  |  | todo |  |  |
 | `08866DF4` |  |  | todo |  |  |
 | `08866F38` |  |  | todo |  |  |
