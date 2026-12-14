@@ -28,6 +28,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Short call chains: card tables, save data entries, sound cues, network record and sound heap setters | [chains.cpp](chains.cpp), [small.h](small.h) | 35 |
 | More call chains: save item bits, deck slot halfwords, C library wrappers, movie status bits, random step, clears | [chains2.cpp](chains2.cpp), [small.h](small.h) | 36 |
 | Third call chain set: save item marks, settings bits, card texts and table entries, sound slots and cues, small checks | [chains3.cpp](chains3.cpp), [small.h](small.h) | 36 |
+| Fourth call chain set: settings bits, card number checks, effect set-up, movie queue, matrices, sound helpers | [chains4.cpp](chains4.cpp), [small.h](small.h) | 38 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -473,3 +474,24 @@ Checked:
   - The search's compare routine is handed over as a value, so it must stay the game address (not `off()`).
   - 088486EC lowers its word rather than raising it. Verify could not see this, because the word sits outside the
     declared regions, but the skip comparison did.
+
+## Fourth call chain set ([chains4.cpp](chains4.cpp), [small.h](small.h))
+
+- Save data: three more settings bit setters, a save entry's low bits, a save state halfword, "open or make" for a save
+  item, and the system flag word.
+- Cards: the card index lookup (for card numbers from 4000 on) and two card number checks.
+- Effects: setting up the effect area, loading an effect slot, and three "kind 5" effect steps.
+- Movie queue: storing a value and taking the next one (a ring of words with a read and write index).
+- Network: setting up the local block, sending unless blocked, and two request steps.
+- Sound: the current entry, applying an entry, scale clamping, the average loudness of 256 samples and a few calls.
+- Matrices: the 2x2 identity check and the 4x4 copy. Also two C library wrappers and a module step with a stack buffer.
+
+Checked:
+- The direct-call plugin hooked 33 destinations. It made 20,000 random calls, each function at least 473 times. The
+  hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`2d3f625af3f937e1`), and a deliberate
+  mistake changed exactly that function.
+  - After the test, the game later stops in every mode alike, the swaps skipped included. The random calls leave game
+    memory changed, so this is not about the swaps.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+- Slips caught on the way: the card index check was the wrong way round, and the queue's divide must copy the
+  processor's rules for a size of 0.
