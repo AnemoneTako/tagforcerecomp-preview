@@ -32,10 +32,31 @@ constexpr uint32_t kHelpTextWindowSet = 0x09E6B3C4;
 constexpr uint32_t kHelpSceneState = 0x09E6B4A0;
 constexpr uint32_t kHelpGuideState = 0x09E6B5C8;
 constexpr uint32_t kHelpGuideWindowSet = 0x09E6B5D4;
+constexpr uint32_t kLifePointPerspective = 0x09E6AFC8;
+constexpr uint32_t kLifePointCounterTexture = 0x09E6AFE0;
+constexpr uint32_t kLifePointShowTexture = 0x09E6AFE4;
+constexpr uint32_t kLifePointPanelTexture = 0x09E6AFE8;
+constexpr uint32_t kLifePointDigitUv = 0x09A80AAC;
+constexpr uint32_t kLifePointGlyphUvCompact = 0x09A80AFC;
+constexpr uint32_t kLifePointGlyphUvWide = 0x09A80B4C;
 
 struct HelpIndexData { uint32_t headingTextTable; };
 struct HelpSceneState { uint8_t unknown00[0x1C]; uint32_t inputMode; };
+struct LifePointPerspective { float fieldOfView, aspect, nearPlane, farPlane; };
+struct LifePointDigit { int32_t nextValue; uint8_t unknown04[12]; };
+struct LifePointCounterState {
+    uint8_t unknown00[24];
+    int32_t screenX, screenY;
+    uint8_t unknown20[16];
+    LifePointDigit digits[5];
+    uint8_t unknown90[12];
+    int32_t wide;
+};
+struct LifePointShowState { uint8_t unknown00[16]; int32_t screenX, screenY; };
 static_assert(offsetof(HelpSceneState, inputMode) == 0x1C, "Help scene input-mode offset");
+static_assert(offsetof(LifePointCounterState, digits) == 48, "Life-point digit array offset");
+static_assert(offsetof(LifePointCounterState, wide) == 140, "Life-point width-mode offset");
+static_assert(offsetof(LifePointShowState, screenX) == 16, "Life-point show position offset");
 
 /* 32-byte state shared by duel-view input and interaction helpers. */
 struct DuelViewState {

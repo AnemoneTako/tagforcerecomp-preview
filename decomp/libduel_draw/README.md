@@ -26,6 +26,7 @@
 | `ClearHelpText`, `ConfigureHelpTextFont` | `FUN_09a72d98`, `FUN_09a72f38` | Release and reset the help-text window state, then configure its font. |
 | `GetHelpSceneAction`, `ConfigureHelpSceneHeadingFont` | `FUN_09a73d68`, `FUN_09a74088` | Map pad input to help-scene actions and set the heading font. |
 | `ClearHelpGuide`, `ConfigureHelpGuideFont` | `FUN_09a745e0`, `FUN_09a74614` | Release and reset the help-guide window state, then configure its font. |
+| `EndLifePoint2D`, `DrawLifePointCounterBack`, `GetLifePointDigit`, `DrawLifePointDigit2D`, `DrawLifePointShowBack`, `DrawLifePointGlyph`, `DrawLifePointPanel2D` | `FUN_09a66310`, `FUN_09a67084`, `FUN_09a67acc`, `FUN_09a67734`, `FUN_09a67fd4`, `FUN_09a682d4`, `FUN_09a683b0` | Restore the life-point projection, select visible decimal digits, and draw the compact or wide LP counter panels, backgrounds, and glyphs. |
 
 ## Verification
 
@@ -38,3 +39,5 @@ The seven render-state and camera helpers above are submitted as a grouped batch
 The nine side-to-player wrappers above were included in a focused verify replay of `sessao_20261213_172841` through frame 18,000. The replay finished without mismatch or crash, but it did not call any of these nine functions, so they remain unverified at runtime.
 
 The ten help UI functions above are a grouped batch. The font, window, and drawing helpers change engine or display-list state and are not eligible for result-only verification; the action and heading queries are eligible. Runtime coverage depends on opening the help screens, and this batch has not yet been exercised in a replay.
+
+The seven life-point display functions above are a grouped batch. The digit selector is pure; the other six update projection or graphics display-list state. This batch has passed static registration checking and the isolated build, but has not been exercised in a runtime replay.

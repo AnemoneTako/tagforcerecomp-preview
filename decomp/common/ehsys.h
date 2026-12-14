@@ -320,6 +320,8 @@ constexpr uint32_t SetColorMask = 0x11EBE80C;   /* (guess) (list, red, green, bl
 constexpr uint32_t SetStencilFunction = 0xF0243623;   /* (guess) (list, function, reference, mask) */
 constexpr uint32_t SetDepthBias = 0x890D2BD0;   /* (guess) (list, bias in f12) */
 constexpr uint32_t SetPerspectiveProjection = 0x8CA1052F;   /* (guess) (field of view, aspect, near, far in f12..f15) */
+constexpr uint32_t PowerFloat = 0x424598D9;   /* (guess) powf: base in f12, exponent in f13, result in f0 */
+constexpr uint32_t CeilingFloat = 0x0A0CC3A4;   /* (guess) ceilf: value in f12, result in f0 */
 }  // namespace nid
 
 
