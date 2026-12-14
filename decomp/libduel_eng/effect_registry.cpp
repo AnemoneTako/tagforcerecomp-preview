@@ -1,15 +1,11 @@
 /* libduel_eng: native card-effect program registry, derived from the EU ULES-00600 PRX.
  * This is the static callback registry, not the 8-byte live effect-list nodes in duel_data.h. */
-#include "duel_data.h"
+#include "effect_program.h"
 #include <stddef.h>
 
 namespace {
 using namespace duel_eng;
 constexpr const char *kModule = "libduel_eng";
-
-namespace fn {
-constexpr uint32_t FindEffectProgram = offsetOf(0x09EB4574);
-}
 
 enum class EffectGroup : uint32_t { Group0, Group1, Group2, Group3 };
 
@@ -19,14 +15,6 @@ struct EffectLookupKey {
     uint16_t sourceEvent;
 };
 static_assert(sizeof(EffectLookupKey) == 4, "effect lookup key layout");
-
-/* A registry row holds a full 32-bit card ID and five guest callback addresses.
- * Their detailed ABI is intentionally not assumed by these lookup functions. */
-struct EffectProgramEntry {
-    uint32_t cardId;
-    uint32_t callbacks[5];
-};
-static_assert(sizeof(EffectProgramEntry) == 24, "effect program registry layout");
 
 struct EffectProgramTable {
     uint32_t offset;
@@ -84,5 +72,5 @@ void swap_FindEffectProgram(SwapCtx &x) {
     x.ret(findEffectProgram(x, key));
 }
 SwapReg reg_FindEffectProgram({"libduel_eng.FindEffectProgram", kModule,
-    fn::FindEffectProgram, swap_FindEffectProgram, true});
+    effect_fn::FindEffectProgram, swap_FindEffectProgram, true});
 }

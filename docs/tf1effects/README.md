@@ -22,6 +22,7 @@ The command catalog is historical; identical numeric commands in different proto
 ## Reading and contributing
 
 - [Engine map and reviewed layouts](ENGINE_MAP.md)
+- [Native callback dispatch contracts and batch 03 validation](EFFECT_DISPATCH.md)
 - [Contributor guide for humans and agents](CONTRIBUTOR_GUIDE.md)
 - [Runtime validation report](RUNTIME_VALIDATION.md)
 
