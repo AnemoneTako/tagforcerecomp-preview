@@ -80,6 +80,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-third call chain set: reading one of four flags from a record, a check for ten fixed card ids | [chains53.cpp](chains53.cpp), [small.h](small.h) | 2 |
 | Fifty-fourth call chain set: two more checks for fixed lists of ten card ids | [chains54.cpp](chains54.cpp), [small.h](small.h) | 2 |
 | Fifty-fifth call chain set: one more fixed card id list, a node's horizontal span clipped to the screen | [chains55.cpp](chains55.cpp), [small.h](small.h) | 2 |
+| Fifty-sixth call chain set: sending a network entry's message with a 16-bit tag | [chains56.cpp](chains56.cpp), [small.h](small.h) | 1 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1354,3 +1355,15 @@ Checked:
   swaps went from 1,972 to 1,974.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).
+
+## Fifty-sixth call chain set ([chains56.cpp](chains56.cpp), [small.h](small.h))
+
+- Sending a network entry's message: like the post in the forty-fifth set, but copies the 50 bytes from src+4 and
+  also stores the 16-bit tag at src into the message buffer before sending.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, with the network state and the entry state chosen at random and
+  every call it makes caught. The hash was the same with the swap on, skipped and verified (`d1f19b5a79795697`). A
+  deliberate mistake in the copy length changed the hash. Active swaps went from 1,974 to 1,975.
+- A full replay gave 15 of 15 identical screenshots with the swap on and skipped, and a long verify replay was clean.
+  Not reached in play (done).

@@ -915,6 +915,8 @@ constexpr uint32_t IsCardInListC = off(0x0884C9A4);
 /* batch 72 (chains55.cpp) */
 constexpr uint32_t IsCardInListD = off(0x0884CCD8);
 constexpr uint32_t RowSpanSet = off(0x08857808);
+/* batch 73 (chains56.cpp) */
+constexpr uint32_t NetEntrySend = off(0x0886771C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
