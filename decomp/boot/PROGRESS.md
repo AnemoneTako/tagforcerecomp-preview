@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 26, todo 1050, verified 1032 (of 2108).
+Totals: done 28, todo 1048, verified 1032 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -1289,9 +1289,9 @@ Totals: done 26, todo 1050, verified 1032 (of 2108).
 | `08840D6C` |  |  | todo |  |  |
 | `08840E6C` |  |  | todo |  |  |
 | `088413C8` |  |  | verified | 48 chains31 | 20000 direct calls: same results with swaps on and skipped |
-| `0884145C` |  |  | todo |  |  |
+| `0884145C` |  |  | done | 64 chains47 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `088414D4` |  |  | todo |  |  |
-| `08841560` |  |  | todo |  |  |
+| `08841560` |  |  | done | 64 chains47 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `088415D8` |  |  | todo |  |  |
 | `08841664` |  |  | verified | 23 chains6 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `088416A8` | TextAnswerZero | small.cpp | verified | 08 small | not reached in replay; 10000 direct calls: same results with swaps on and skipped, TF_DECOMP_VERIFY clean |
