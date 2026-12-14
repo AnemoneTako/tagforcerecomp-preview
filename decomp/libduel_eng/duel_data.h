@@ -77,6 +77,7 @@ constexpr uint32_t kDuelTurnPlayer = kDuelGlobal7D460;    /* 0 or 1: whose turn 
 constexpr uint32_t kDuelPhase = kDuelGlobal7D46C;         /* 1 Standby, 2 Main 1, 3 Battle, 4 Main 2, 5 End */
 constexpr uint32_t kDuelTurnNumber = 0x09F7D464;          /* counts from 0 */
 constexpr uint32_t kDuelGlobal7D478 = 0x09F7D478, kDuelGlobal7D47C = 0x09F7D47C;
+constexpr uint32_t kDuel47DCValuePointer = 0x09F7866C; /* optional pointer to a 16-bit value */
 constexpr uint32_t kDuelGlobal77880 = 0x09F77880;         /* set before the duel; meaning not settled (random seed or setup mode) */
 constexpr uint32_t kDuelSetupValue228Offset = 0x228;
 constexpr uint32_t kDuelSetupValue228 = kDuelGlobal77880 + kDuelSetupValue228Offset; /* meaning not mapped */

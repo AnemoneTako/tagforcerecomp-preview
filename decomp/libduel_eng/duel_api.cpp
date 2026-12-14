@@ -72,6 +72,13 @@ SwapReg reg_IsGlobal7D478State3({"libduel_eng.IsGlobal7D478State3", MODULE, offs
 void swap_GetGlobal7D47C(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelGlobal7D47C)); }
 SwapReg reg_GetGlobal7D47C({"libduel_eng.GetGlobal7D47C", MODULE, offsetOf(0x09F62664), swap_GetGlobal7D47C, true});
 
+/* FUN_09f62c1c(): read the halfword referenced by an optional global pointer. */
+void swap_GetDuel47DCValue(SwapCtx &x) {
+    const uint32_t valueAddress = x.at<uint32_t>(kDuel47DCValuePointer);
+    x.ret(valueAddress ? x.at<uint16_t>(valueAddress) : 0u);
+}
+SwapReg reg_GetDuel47DCValue({"libduel_eng.GetDuel47DCValue", MODULE, offsetOf(0x09F62C1C), swap_GetDuel47DCValue, true});
+
 /* FUN_09f62b8c(): read the unmapped duel global exported as W624 in the US build. */
 void swap_GetDuelGlobal7D4B4(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelGlobal7D4B4)); }
 SwapReg reg_GetDuelGlobal7D4B4({"libduel_eng.GetDuelGlobal7D4B4", MODULE, offsetOf(0x09F62B8C), swap_GetDuelGlobal7D4B4, true});
