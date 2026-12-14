@@ -29,6 +29,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | More call chains: save item bits, deck slot halfwords, C library wrappers, movie status bits, random step, clears | [chains2.cpp](chains2.cpp), [small.h](small.h) | 36 |
 | Third call chain set: save item marks, settings bits, card texts and table entries, sound slots and cues, small checks | [chains3.cpp](chains3.cpp), [small.h](small.h) | 36 |
 | Fourth call chain set: settings bits, card number checks, effect set-up, movie queue, matrices, sound helpers | [chains4.cpp](chains4.cpp), [small.h](small.h) | 38 |
+| Fifth call chain set: font flag bits and sizes, module step pairs, 3x3 matrices, text matches, C library streams | [chains5.cpp](chains5.cpp), [small.h](small.h) | 35 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -495,3 +496,22 @@ Checked:
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
 - Slips caught on the way: the card index check was the wrong way round, and the queue's divide must copy the
   processor's rules for a size of 0.
+
+## Fifth call chain set ([chains5.cpp](chains5.cpp), [small.h](small.h))
+
+- Font: six flag bit setters, the font size, the font texture and reserving words in the font's draw list.
+- Modules: six "two step" module calls (kinds 0 to 5) and the "all modules loaded" check.
+- Maths: copying and turning a 3x3 matrix on its side.
+- Text: two "starts with this word" checks, a network entry name copy and a sound name builder.
+- Other: three queries that answer through a stack word, a set-up chain, a save record address, two script
+  "find and run" calls, a script slot set-up, the pad repeat delays, a GPU command, a card record field and two C
+  library stream helpers.
+
+Checked:
+- The direct-call plugin hooked 25 destinations. It made 20,000 random calls, each function at least 504 times. The
+  hash was the same with the swaps on and skipped (`26646b469afc2a95`), with 0 verify mismatches.
+  - A deliberate mistake changed exactly that function.
+  - Under `TF_DECOMP_VERIFY` the end hash differs for three functions that declare memory regions (font size, font
+    texture, pad repeat), though no mismatch is reported. Verify runs both versions, so this looks like the
+    checker's own doing; it is not yet explained.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
