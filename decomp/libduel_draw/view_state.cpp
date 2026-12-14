@@ -8,20 +8,11 @@
 namespace {
 using namespace duel_draw;
 
-constexpr uint32_t kDuelViewState = 0x09E4CF58;
 constexpr uint32_t kLifePointsBySide = 0x09E6418C;
 constexpr uint32_t kPadRequestFlags = 0x65FA8E18; /* inferred: any pending duel-input request */
-constexpr uint32_t kViewX14Offset = 20;
-constexpr uint32_t kViewIdleSide0Offset = 24;
-constexpr uint32_t kViewIdleSide1Offset = 28;
-
-struct DuelViewState {
-    uint8_t unknown00[16];
-    int32_t interactionMode;
-    int32_t x14;
-    int32_t idleSide0;
-    int32_t idleSide1;
-};
+constexpr uint32_t kViewX14Offset = offsetof(DuelViewState, x14);
+constexpr uint32_t kViewIdleSide0Offset = offsetof(DuelViewState, idleSide0);
+constexpr uint32_t kViewIdleSide1Offset = offsetof(DuelViewState, idleSide1);
 
 static void inputDriverRegions(SwapCtx &, Regions &out) {
     out.push_back({kDuelViewState + kViewIdleSide0Offset, 8});

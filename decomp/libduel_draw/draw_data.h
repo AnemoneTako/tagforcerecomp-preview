@@ -2,6 +2,7 @@
  * duel's scene data; it owns almost no rules. Typed names for what the swaps in this directory touch. */
 #pragma once
 #include "../common/swap.h"
+#include <stddef.h>
 #include <stdint.h>
 
 namespace duel_draw {
@@ -17,6 +18,39 @@ constexpr uint32_t kSideToDuelPlayer = 0x09E6B6A8;
 /* A word the drawing code tests for "not zero"; its meaning is not mapped yet. */
 constexpr uint32_t kDrawStateWord09E6B6F4 = 0x09E6B6F4;
 constexpr uint32_t kDuelDrawHeapHandle = 0x09E67180;
+constexpr uint32_t kDuelSpeedOptionTable = 0x09A847A8;
+constexpr uint32_t kDuelViewState = 0x09E4CF58;
+
+/* 32-byte state shared by duel-view input and interaction helpers. */
+struct DuelViewState {
+    uint8_t unknown00[16];
+    int32_t interactionMode;
+    int32_t x14;
+    int32_t idleSide0;
+    int32_t idleSide1;
+};
+static_assert(sizeof(DuelViewState) == 32, "DuelViewState layout");
+
+/* The engine state fields these queries use, followed by 0x18C-byte character records. */
+struct DuelCharacterSlot { uint8_t unknown00[0x18C]; };
+struct DuelGameState {
+    uint8_t unknown000[0x118];
+    uint8_t tagDuelMode;
+    uint8_t gameFlag119;
+    uint8_t unknown11A[0x16];
+    DuelCharacterSlot characterSlots[1];
+};
+static_assert(offsetof(DuelGameState, characterSlots) == 0x130, "DuelGameState character-slot offset");
+static_assert(sizeof(DuelCharacterSlot) == 0x18C, "DuelCharacterSlot stride");
+
+/* Series results are stored after a 16-bit duel count. */
+struct DuelSeriesResults {
+    uint8_t unknown00[0x34];
+    uint16_t duelCount;
+    uint16_t results[1];
+};
+static_assert(offsetof(DuelSeriesResults, duelCount) == 0x34, "DuelSeriesResults count offset");
+static_assert(offsetof(DuelSeriesResults, results) == 0x36, "DuelSeriesResults values offset");
 
 /* Per-slot scene records: 0xB00 bytes per player, 0xB0 bytes per slot, starting at kSceneRecords + kSceneRecordsFieldOffset. Slots 0xB..0xD
  * are shared "special" records, found through the player's entry in kSpecialSlotPlayerIndex. */
