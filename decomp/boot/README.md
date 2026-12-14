@@ -60,6 +60,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-third call chain set: adding a value to a small list, a handler chosen by name, an entry's size, starting a movie's buffer | [chains33.cpp](chains33.cpp), [small.h](small.h) | 4 |
 | Thirty-fourth call chain set: finding a chunk of one of two kinds, filling in a command header (two variants), checking a peer name | [chains34.cpp](chains34.cpp), [small.h](small.h) | 4 |
 | Thirty-fifth call chain set: resetting a table of 768 slots, a pair of capped counters, printing to a file through a 1 KB buffer | [chains35.cpp](chains35.cpp), [small.h](small.h) | 3 |
+| Thirty-sixth call chain set: three graphics chip command builders (a jump over reserved list space, an address command, a fixed text drawing setup) | [chains36.cpp](chains36.cpp), [small.h](small.h) | 3 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1042,3 +1043,17 @@ Checked:
   Active swaps went from 1,924 to 1,927.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (the slot table reset was reached in play).
+
+## Thirty-sixth call chain set ([chains36.cpp](chains36.cpp), [small.h](small.h))
+
+- Reserving space in a graphics command list: sending a jump past the reserved bytes and moving the write position.
+- Sending one graphics command with a 24-bit address, whose command number depends on an index and a kind.
+- Sending a fixed 20-command text drawing setup, with the font texture, its palette and a given address filled in.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,627 times. Its graphics send hook now
+  mixes up to 32 sent command words, so the whole 20-command setup is compared. The hash was the same with the swaps
+  on and skipped (`190c3f4ea27af8ec`). A deliberate mistake in the address command's kind rule changed that
+  function's results only. Active swaps went from 1,927 to 1,930.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (all 3 reached in play).
