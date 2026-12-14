@@ -36,6 +36,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Ninth call chain set: two-word GPU commands, sound object and slot lookups, save entries and flags, panel and text drawing chains | [chains9.cpp](chains9.cpp), [small.h](small.h) | 19 |
 | Tenth call chain set: a random range, save data scans, stream and thread setup, a panel chain, an identity matrix check, a pair table lookup | [chains10.cpp](chains10.cpp), [small.h](small.h) | 9 |
 | Eleventh call chain set: save entry writers and defaults, system call wrappers that note the error code, a sound cue start, a draw block reservation, card texts, an event transform | [chains11.cpp](chains11.cpp), [small.h](small.h) | 9 |
+| Twelfth call chain set: a record queue, graphics commands 0xD8-0xDA and 0xC0, sound cue volumes, a system call wrapper, entry flag writers, C library calls that set up their thread first, a pair pick | [chains12.cpp](chains12.cpp), [small.h](small.h) | 11 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -629,3 +630,19 @@ Checked:
   and a deliberate mistake changed exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (4 of the 9 reached).
+
+## Twelfth call chain set ([chains12.cpp](chains12.cpp), [small.h](small.h))
+
+- A record queue push (four halfwords per record), ORing a byte list into 16-byte entries, and a 3-bit field in an
+  entry's first byte.
+- Graphics commands 0xD8, 0xD9 and 0xDA sent together, and 0xC0 with stored base bits (the value is remembered).
+- Sound cue volumes (the value is scaled by 4129/128), a third system call wrapper that keeps the error code, and two
+  C library calls that first make sure the library's thread block is set up.
+- A pair pick: six pairs are copied to the stack, one is picked and two answers about it are joined into one word.
+
+Checked:
+- The direct-call plugin hooked 19 destinations. It made 20,000 random calls, each function at least 1,760 times. The
+  hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`e9b5b63da397c143`), with no mismatch,
+  and a deliberate mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (6 of the 11 reached).
