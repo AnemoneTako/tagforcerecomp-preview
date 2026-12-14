@@ -4,7 +4,7 @@
 
 namespace {
 using namespace duel_eng;
-constexpr const char *kModule = "libduel_eng";
+constexpr const char *MODULE = "libduel_eng";
 namespace fn {
 constexpr uint32_t BoundedDuelRandom = offsetOf(0x09EB30B8);
 }
@@ -20,7 +20,7 @@ void swap_BoundedDuelRandom(SwapCtx &x) {
         x.arg(1), x.arg(2), x.arg(3), x.arg(4), x.arg(5), x.arg(6), x.arg(7));
     x.ret((bound * random) >> kRandomResultShift);
 }
-SwapReg reg_BoundedDuelRandom({"libduel_eng.BoundedDuelRandom", kModule,
+SwapReg reg_BoundedDuelRandom({"libduel_eng.BoundedDuelRandom", MODULE,
     fn::BoundedDuelRandom, swap_BoundedDuelRandom});
 
 } // namespace

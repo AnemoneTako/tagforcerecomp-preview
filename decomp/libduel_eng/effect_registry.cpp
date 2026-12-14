@@ -5,7 +5,7 @@
 
 namespace {
 using namespace duel_eng;
-constexpr const char *kModule = "libduel_eng";
+constexpr const char *MODULE = "libduel_eng";
 
 enum class EffectGroup : uint32_t { Group0, Group1, Group2, Group3 };
 
@@ -71,6 +71,6 @@ void swap_FindEffectProgram(SwapCtx &x) {
     const auto key = x.at<EffectLookupKey>(x.arg(0));
     x.ret(findEffectProgram(x, key));
 }
-SwapReg reg_FindEffectProgram({"libduel_eng.FindEffectProgram", kModule,
+SwapReg reg_FindEffectProgram({"libduel_eng.FindEffectProgram", MODULE,
     effect_fn::FindEffectProgram, swap_FindEffectProgram, true});
 }
