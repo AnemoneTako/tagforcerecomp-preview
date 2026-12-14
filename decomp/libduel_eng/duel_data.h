@@ -91,6 +91,7 @@ constexpr uint32_t kDuelTurnNumber = 0x09F7D464;          /* counts from 0 */
 constexpr uint32_t kDuelGlobal7D478 = 0x09F7D478, kDuelGlobal7D47C = 0x09F7D47C;
 constexpr uint32_t kDuel47DCValuePointer = 0x09F7866C; /* optional pointer to a 16-bit value */
 constexpr uint32_t kDuelGlobal77880 = 0x09F77880;         /* set before the duel; meaning not settled (random seed or setup mode) */
+constexpr uint32_t kDuelModeFlags = 0x09F7BC44;          /* mode bitfield read by GetDuelModeBit */
 constexpr uint32_t kDuelSetupValue228Offset = 0x228;
 constexpr uint32_t kDuelSetupValue228 = kDuelGlobal77880 + kDuelSetupValue228Offset; /* meaning not mapped */
 constexpr uint32_t kDuelSetupValue224Offset = 0x224;
@@ -111,6 +112,7 @@ constexpr uint32_t kChainRecords = 0x09F781E0;            /* start of the chain 
 constexpr uint32_t kCardIdList = 0x09F7BC58;              /* 4-byte entries; low 13 bits of the first halfword are a card id */
 constexpr uint32_t kDuelRequestBuffer = 0x09F7E000;       /* command/request data shared with the duel networking path */
 constexpr uint32_t kDuelHostArguments = 0x09F7E014;       /* four saved host callback arguments */
+constexpr uint32_t kDuelHostCallback = 0x09F7E010;        /* callback address set before host arguments are captured */
 constexpr uint32_t kRequestFlagGetter = offsetOf(0x09F67550); /* internal request-flag reader called by the exported API */
 constexpr int32_t kPhaseMain1 = 2, kPhaseMain2 = 4;
 
@@ -203,6 +205,12 @@ constexpr uint32_t GetExtraDeckCardUid = offsetOf(0x09F628A4);
 constexpr uint32_t GetGraveyardCardUid = offsetOf(0x09F628EC);
 constexpr uint32_t GetZoneFCardUid = offsetOf(0x09F62934);
 constexpr uint32_t GetFieldSlotUid = offsetOf(0x09F62A68);
+constexpr uint32_t GetDuelModeBit = offsetOf(0x09F625EC);
+constexpr uint32_t SetDuelSetupValue10 = offsetOf(0x09F62768);
+constexpr uint32_t SetDuelSetupValue224 = offsetOf(0x09F62780);
+constexpr uint32_t SetDuelSetupValue228 = offsetOf(0x09F62798);
+constexpr uint32_t SetDuelGlobal7D4B4 = offsetOf(0x09F62B98);
+constexpr uint32_t SetDuelHostCallback = offsetOf(0x09F62E04);
 }
 
 }  // namespace duel_eng
