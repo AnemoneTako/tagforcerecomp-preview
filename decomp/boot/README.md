@@ -61,6 +61,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-fourth call chain set: finding a chunk of one of two kinds, filling in a command header (two variants), checking a peer name | [chains34.cpp](chains34.cpp), [small.h](small.h) | 4 |
 | Thirty-fifth call chain set: resetting a table of 768 slots, a pair of capped counters, printing to a file through a 1 KB buffer | [chains35.cpp](chains35.cpp), [small.h](small.h) | 3 |
 | Thirty-sixth call chain set: three graphics chip command builders (a jump over reserved list space, an address command, a fixed text drawing setup) | [chains36.cpp](chains36.cpp), [small.h](small.h) | 3 |
+| Thirty-seventh call chain set: a best-fit block search, one of three 16-bit values from a table entry, stepping a ring of queued items | [chains37.cpp](chains37.cpp), [small.h](small.h) | 3 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1057,3 +1058,17 @@ Checked:
   function's results only. Active swaps went from 1,927 to 1,930.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (all 3 reached in play).
+
+## Thirty-seventh call chain set ([chains37.cpp](chains37.cpp), [small.h](small.h))
+
+- A best-fit search over a heap's block list: the shortest marked block that is at least the asked size.
+- Reading the 16-bit value at +28, +30 or +32 of a table entry, chosen by a kind (0, 1 or 2).
+- Stepping a ring of queued items: when the queue is ready, running the current item and waking the owner, then
+  moving the position on by one (wrapping round).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,624 times. The hash was the same with
+  the swaps on and skipped (`d85fdb7a406751a6`). A deliberate mistake in the best-fit size test was flagged by verify
+  (the function is pure) for that function only. Active swaps went from 1,930 to 1,933.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 3 reached in play).

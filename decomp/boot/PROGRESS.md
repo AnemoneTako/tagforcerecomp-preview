@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 11, todo 1076, verified 1021 (of 2108).
+Totals: done 11, todo 1073, verified 1024 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -992,7 +992,7 @@ Totals: done 11, todo 1076, verified 1021 (of 2108).
 | `08837404` |  |  | verified | 26 chains9 | 20000 direct calls: same results with swaps on and skipped; verify clean |
 | `08837480` |  |  | todo |  |  |
 | `0883751C` |  |  | todo |  |  |
-| `088377FC` |  |  | todo |  |  |
+| `088377FC` |  |  | verified | 54 chains37 | 20000 direct calls: same results with swaps on and skipped |
 | `0883788C` |  |  | todo |  |  |
 | `0883794C` |  |  | todo |  |  |
 | `088379D4` |  |  | todo |  |  |
@@ -1157,7 +1157,7 @@ Totals: done 11, todo 1076, verified 1021 (of 2108).
 | `0883D9E4` |  |  | todo |  |  |
 | `0883DA7C` |  |  | verified | 14 frames | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883DA9C` |  |  | todo |  |  |
-| `0883DDB4` |  |  | todo |  |  |
+| `0883DDB4` |  |  | verified | 54 chains37 | 20000 direct calls: same results with swaps on and skipped |
 | `0883DE34` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0883DE3C` |  |  | verified | 36 chains19 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883DEAC` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1607,7 +1607,7 @@ Totals: done 11, todo 1076, verified 1021 (of 2108).
 | `08851430` | MovieClearDelay | settings.cpp | done | 10 settings | passes on to a system function; not reached in the replay and not callable safely with test values |
 | `0885143C` |  |  | todo |  |  |
 | `08851488` |  |  | todo |  |  |
-| `0885160C` |  |  | todo |  |  |
+| `0885160C` |  |  | verified | 54 chains37 | 20000 direct calls: same results with swaps on and skipped |
 | `088516A8` |  |  | todo |  |  |
 | `08851788` |  |  | verified | 29 chains12 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0885180C` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
