@@ -726,6 +726,14 @@ constexpr uint32_t PanelLastValue = off(0x08851880);
 constexpr uint32_t FrameSlotsCheck = off(0x08866D08);
 constexpr uint32_t SceneEnterSteps = off(0x0883C0A0);
 constexpr uint32_t SoundGroupStart = off(0x088569A8);
+/* batch 34 (chains17.cpp) */
+constexpr uint32_t EffectCommandA = off(0x08825928);
+constexpr uint32_t EffectCommandB = off(0x08825A60);
+constexpr uint32_t FileHeaderSizeGet = off(0x0882FE30);
+constexpr uint32_t FileHeaderReset = off(0x0882FD78);
+constexpr uint32_t RandomLetters = off(0x08869208);
+constexpr uint32_t SaveEntryFlagSet = off(0x0883E15C);
+constexpr uint32_t SoundIdRecord = off(0x0885F274);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
