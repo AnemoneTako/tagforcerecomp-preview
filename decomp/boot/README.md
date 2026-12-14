@@ -74,6 +74,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Forty-seventh call chain set: whether a character is an upper-case or a lower-case letter | [chains47.cpp](chains47.cpp), [small.h](small.h) | 2 |
 | Forty-eighth call chain set: finishing a text box, the start-up of the game's systems | [chains48.cpp](chains48.cpp), [small.h](small.h) | 2 |
 | Forty-ninth call chain set: removing a network entry, a binary search in a fixed table of 101 entries keyed by 16-bit codes | [chains49.cpp](chains49.cpp), [small.h](small.h) | 2 |
+| Fiftieth call chain set: building a two-part panel on the current layer, drawing a text line at a given position | [chains50.cpp](chains50.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1257,5 +1258,21 @@ Checked:
   it, so it declares those three bytes for verify (with no declared memory the verify run read the byte the
   original had already written). A deliberate mistake in the low four bits changed the results and was flagged by
   verify for the search only (5,051 times). Active swaps went from 1,960 to 1,962.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
+
+## Fiftieth call chain set ([chains50.cpp](chains50.cpp), [small.h](small.h))
+
+- Building a panel: with a current layer and bit 3 of the context flags set, finds the node, takes its first child,
+  attaches it to the layer, sizes it 23 x 11 cells and sets two cell ranges.
+- Drawing a text line: copies the four default colours, builds the draw colours, saves the text mode, sets the font,
+  spacing, no width limit and alignment, draws at (x, y) scaled by 64 with the width left to the 480-pixel screen
+  edge, then restores the mode.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,988 times, with every call they make
+  caught and recorded with all of its arguments. The hash was the same with the swaps on, skipped and verified
+  (`4cac13da16aa423a`). A deliberate mistake in one cell range changed the hash for the panel only. Active swaps
+  went from 1,962 to 1,964.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).
