@@ -1,4 +1,4 @@
-/* Store the selected index in the active duel pick list. */
+/* Return the address of a four-byte pick-list entry at the requested index. */
 #include "duel_data.h"
 
 #define MODULE "libduel_eng"
@@ -6,9 +6,8 @@
 namespace {
 using namespace duel_eng;
 
-void swap_SetDuelPickIndex(SwapCtx &x) {
-    x.at<uint32_t>(kDuelPickCurrentIndex) = x.arg(0);
+void swap_GetDuelPickCardAddressByIndex(SwapCtx &x) {
+    x.ret(kDuelPickCardEntries + x.arg(0) * 4u);
 }
-void pickIndexRegions(SwapCtx &, Regions &out) { out.push_back({kDuelPickCurrentIndex, 4}); }
-SwapReg reg_SetDuelPickIndex({"libduel_eng.SetDuelPickIndex", MODULE, fn::SetDuelPickIndex, swap_SetDuelPickIndex, false, pickIndexRegions});
+SwapReg reg_GetDuelPickCardAddressByIndex({"libduel_eng.GetDuelPickCardAddressByIndex", MODULE, fn::GetDuelPickCardAddressByIndex, swap_GetDuelPickCardAddressByIndex, true});
 }
