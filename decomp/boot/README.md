@@ -62,6 +62,8 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-fifth call chain set: resetting a table of 768 slots, a pair of capped counters, printing to a file through a 1 KB buffer | [chains35.cpp](chains35.cpp), [small.h](small.h) | 3 |
 | Thirty-sixth call chain set: three graphics chip command builders (a jump over reserved list space, an address command, a fixed text drawing setup) | [chains36.cpp](chains36.cpp), [small.h](small.h) | 3 |
 | Thirty-seventh call chain set: a best-fit block search, one of three 16-bit values from a table entry, stepping a ring of queued items | [chains37.cpp](chains37.cpp), [small.h](small.h) | 3 |
+| Thirty-eighth call chain set: a heap's used and free totals, setting a level on an "EHF" object, closing an entry by id | [chains38.cpp](chains38.cpp), [small.h](small.h) | 3 |
+| Thirty-ninth call chain set: formatted text drawn in a box (two forms), adding experience with level-ups | [chains39.cpp](chains39.cpp), [small.h](small.h) | 3 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1072,3 +1074,34 @@ Checked:
   (the function is pure) for that function only. Active swaps went from 1,930 to 1,933.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 3 reached in play).
+
+## Thirty-eighth call chain set ([chains38.cpp](chains38.cpp), [small.h](small.h))
+
+- Adding up a heap's used and free block lengths and storing the two totals where asked.
+- Setting a level on an object that starts with the "EHF" mark: limited by the object's own limit, remembered
+  globally, with the first level kept, then applied.
+- Closing an entry found by its id: flushing its data first, or only marking it to close later when it is busy.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,601 times. The hash was the same with
+  the swaps on and skipped (`43ef83f924b80b84`). A deliberate mistake (used and free totals swapped) changed the
+  results. Verify did not flag it, since the totals go to memory, which verify does not compare here. Active swaps
+  went from 1,933 to 1,936.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (1 of the 3 reached in play).
+
+## Thirty-ninth call chain set ([chains39.cpp](chains39.cpp), [small.h](small.h))
+
+- Drawing formatted text in a box: the text is formatted (extra arguments wait at the top of a 3,200-byte frame),
+  a 2 KB buffer is cleared, the text is converted into it and drawn. One form takes the box in whole pixels and
+  turns it into 1/64 units, the other takes 1/64 units already.
+- Adding experience: unless the level is already 99, the amount is added and the level goes up while the total
+  reaches the next level's need; the answer is how many levels were gained.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,551 times. Its level-need hook answers a
+  growing need (8 times the level squared), so the level-up loop always ends. The hash was the same with the swaps on
+  and skipped (`f3ab30e949e61fc8`). A deliberate mistake in the level-up test changed the results. Active swaps went
+  from 1,936 to 1,939.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  None of the 3 is reached in that replay, so they are marked done rather than verified.
