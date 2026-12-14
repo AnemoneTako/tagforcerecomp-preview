@@ -708,6 +708,15 @@ constexpr uint32_t SoundObjectAttach = off(0x0885F5C4);
 constexpr uint32_t GpuQuad55 = off(0x0883A534);
 constexpr uint32_t StreamReadAdvance = off(0x08810E24);
 constexpr uint32_t StreamSeekSet = off(0x08810F28);
+/* batch 32 (chains15.cpp) */
+constexpr uint32_t FrameMatchCount = off(0x08866AC4);
+constexpr uint32_t PanelRequestMake = off(0x08851910);
+constexpr uint32_t SaveEntryClamp8000 = off(0x0883FDCC);
+constexpr uint32_t SoundStepScaled = off(0x088638B8);
+constexpr uint32_t PoolBlockMake = off(0x0880C194);
+constexpr uint32_t NameFindDot = off(0x08833A1C);
+constexpr uint32_t FontLineWidth = off(0x0884488C);
+constexpr uint32_t TextNextChar16 = off(0x08818E74);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

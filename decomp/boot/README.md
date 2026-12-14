@@ -39,6 +39,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twelfth call chain set: a record queue, graphics commands 0xD8-0xDA and 0xC0, sound cue volumes, a system call wrapper, entry flag writers, C library calls that set up their thread first, a pair pick | [chains12.cpp](chains12.cpp), [small.h](small.h) | 11 |
 | Thirteenth call chain set: a font layout call, save entries, an address graphics command, two kind 5 event steps, system call wrappers that keep the error code, a module record check | [chains13.cpp](chains13.cpp), [small.h](small.h) | 12 |
 | Fourteenth call chain set: a full-screen colour fill, a file header size, a sound level, an object check, a sound object attach, a four-word graphics command, two stream calls | [chains14.cpp](chains14.cpp), [small.h](small.h) | 8 |
+| Fifteenth call chain set: a frame match counter, a panel request, a capped save value, a scaled sound step, a pool block, a file name's dot, a font line width, a 16-bit text reader | [chains15.cpp](chains15.cpp), [small.h](small.h) | 8 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -682,3 +683,19 @@ Checked:
   (`7e723706e449942d`), with no mismatch, and a deliberate mistake in the fourth word changed exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (5 of the 8 reached).
+
+## Fifteenth call chain set ([chains15.cpp](chains15.cpp), [small.h](small.h))
+
+- A frame counter that counts a second time when a wanted value matches a table entry, and a cleared 140-byte
+  panel request of kind 3 that is filled in and sent.
+- A save value kept within 0..8000, and a sound step of (value << 15) / 15 that is 0 while the sound is busy.
+- A block for n 92-byte items with a 12-byte header, cleared after it is made.
+- The last '.' in a file name, the font's line width (size * scale / 20, plus 448 with one flag), and reading the
+  next character of a 16-bit text, joining surrogate pairs and replacing broken ones.
+
+Checked:
+- The direct-call plugin hooked 16 destinations and made 20,000 random calls, each function at least 2,439 times.
+  The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`635e1160447f03fb`), with no
+  mismatch. A deliberate mistake in the font width changed only that function, and verify flagged only it.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (4 of the 8 reached).
