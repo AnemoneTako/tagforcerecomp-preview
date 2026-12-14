@@ -59,6 +59,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-second call chain set: a second localized movie open, a number read from 16-bit text, registering a file key, an identity matrix check | [chains32.cpp](chains32.cpp), [small.h](small.h) | 4 |
 | Thirty-third call chain set: adding a value to a small list, a handler chosen by name, an entry's size, starting a movie's buffer | [chains33.cpp](chains33.cpp), [small.h](small.h) | 4 |
 | Thirty-fourth call chain set: finding a chunk of one of two kinds, filling in a command header (two variants), checking a peer name | [chains34.cpp](chains34.cpp), [small.h](small.h) | 4 |
+| Thirty-fifth call chain set: resetting a table of 768 slots, a pair of capped counters, printing to a file through a 1 KB buffer | [chains35.cpp](chains35.cpp), [small.h](small.h) | 3 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1027,3 +1028,17 @@ Checked:
   results only. Active swaps went from 1,920 to 1,924.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (both header setters reached in play).
+
+## Thirty-fifth call chain set ([chains35.cpp](chains35.cpp), [small.h](small.h))
+
+- Resetting a table of 768 slots (48 bytes each): stopping each slot in use, stopping the owner when it is set and not
+  busy, then clearing the table.
+- Adding to a pair of counters: the first is kept between 0 and 999,999,999; the second only grows (also capped).
+- Printing to a file through a temporary 1 KB buffer on the stack, then flushing it and copying the error flag back.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,524 times. The hash was the same with
+  the swaps on and skipped (`377201715596ee1d`). A deliberate mistake in the counter rule changed the results.
+  Active swaps went from 1,924 to 1,927.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (the slot table reset was reached in play).
