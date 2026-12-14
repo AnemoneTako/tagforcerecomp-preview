@@ -21,6 +21,7 @@
 | `IsCardNameRestricted` | `FUN_09f4faec` | Checks active field slots for card `0x1368`, compares card ids through `CardIdsEquivalent`, and tests the restriction's effect value. |
 | `GetEffectiveFieldCardId` | `libduel_eng_EA6BA0BA` | Resolves the card id after the duel's identity-changing field effects and restriction checks. |
 | `FindGraveyardIndexByUid` | `FUN_09f4a7a0` | Scans the player's Graveyard UID entries and returns the matching index, or `-1`. |
+| `FindZoneFIndexByUid` | `FUN_09f4a814` | Scans the player's Zone F UID entries and returns the matching index, or `-1`; the pile's gameplay meaning is not mapped. |
 | `CardHasAttribute` | `FUN_09f49e18` | Compares a card's attribute, read through the `CardAttribute` ehsys import, with a requested code; preserves the original a1 register value across the import call. |
 | `IsActiveFieldCardWithId` | `FUN_09f4c238` | Matches an effective card id, applies the field-slot eligibility mask, then checks the per-slot suppression bit. |
 | `IsFieldCardTargetSelectable` | `FUN_09f4c338` | Checks the slot's +0x08 value and requires bit 1 in its state word to be clear; target-selection callers use it as an eligibility test. |
@@ -80,6 +81,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
 
 `FindGraveyardIndexByUid` (`FUN_09f4a7a0`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
+
+`FindZoneFIndexByUid` (`FUN_09f4a814`) searches the list counted at player-record +0x1C. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 

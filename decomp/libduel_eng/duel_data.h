@@ -97,6 +97,7 @@ constexpr uint32_t kRecordLifePoints = 0x00;
 constexpr uint32_t kRecordHandCount = 0x0C, kRecordDeckCount = 0x10, kRecordGraveyardCount = 0x14;
 constexpr uint32_t kRecordExtraDeckCount = 0x18, kRecordCount1C = 0x1C;   /* 0x1C is probably the banished count */
 constexpr uint32_t kRecordGraveyardUidEntries = 0x710;
+constexpr uint32_t kRecordZoneFUidEntries = 0xA80;
 /* Field-card slot offsets used by the getters: +0x06 defence position, +0x08 face up, +0x0C a linked word, +0x10 state flags. */
 constexpr uint32_t kSlotDefense = 0x06, kSlotFaceUp = 0x08, kSlotLink = 0x0C, kSlotStateFlags = 0x10;
 
@@ -133,6 +134,7 @@ constexpr uint32_t HasFieldCardEffectKind1Or2WithValue = offsetOf(0x09F46844);
 constexpr uint32_t GetFieldCardEffectValue = offsetOf(0x09F46898);
 constexpr uint32_t GetEffectiveFieldCardId = offsetOf(0x09F4ABF0);
 constexpr uint32_t FindGraveyardIndexByUid = offsetOf(0x09F4A7A0);
+constexpr uint32_t FindZoneFIndexByUid = offsetOf(0x09F4A814);
 }
 
 }  // namespace duel_eng
