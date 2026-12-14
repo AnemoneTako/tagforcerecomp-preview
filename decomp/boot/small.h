@@ -829,6 +829,11 @@ constexpr uint32_t TextureAreaSetup = off(0x088340EC);
 constexpr uint32_t SectorRead = off(0x0884EEF4);
 constexpr uint32_t ShadowAlphaFromColor = off(0x088479D4);
 constexpr uint32_t MovieOpenLocalized = off(0x08851998);
+/* batch 49 (chains32.cpp) */
+constexpr uint32_t MovieOpenLocalizedB = off(0x08851A50);
+constexpr uint32_t TextToNumber16 = off(0x08840BB0);
+constexpr uint32_t FileKeyRegister = off(0x08833020);
+constexpr uint32_t MatrixIsIdentity = off(0x0881C830);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

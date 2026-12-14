@@ -56,6 +56,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-ninth call chain set: a held-button repeat tick, a number as 16-bit text, a fixed set of cards, setting up the module table, setting a screen effect | [chains29.cpp](chains29.cpp), [small.h](small.h) | 5 |
 | Thirtieth call chain set: counting down peer timeouts, two more fixed card sets, a lookup by byte key, an on/off message handler | [chains30.cpp](chains30.cpp), [small.h](small.h) | 5 |
 | Thirty-first call chain set: a signed number as 16-bit text, a texture area, reading whole sectors, a shadow strength from a colour, opening a movie in the game's language | [chains31.cpp](chains31.cpp), [small.h](small.h) | 5 |
+| Thirty-second call chain set: a second localized movie open, a number read from 16-bit text, registering a file key, an identity matrix check | [chains32.cpp](chains32.cpp), [small.h](small.h) | 4 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -979,3 +980,18 @@ Checked:
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (4 of the 5 reached in play). A first version had the dark and bright cases of the shadow strength swapped; verify
   and the replay (12 screenshots differed) caught it before this was published.
+
+## Thirty-second call chain set ([chains32.cpp](chains32.cpp), [small.h](small.h))
+
+- A second way to open a movie in the game's language (its own table of file names).
+- Reading a decimal number (with an optional minus sign) from 16-bit text, stopping at the first non-digit.
+- Registering a 4-byte file key: answers 0 if it is already known, otherwise adds it with its value and answers 1.
+- Checking whether a 4x4 matrix is the identity (1.0 on the diagonal, 0 everywhere else).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 4,858 times. The hash was the same with
+  the swaps on and skipped (`28a8d7220ab9080e`). A deliberate mistake in the matrix check (always answering yes) was
+  flagged by verify (the function is pure) for that function only. A first, weaker mistake changed only a case
+  the test never produces, so it was replaced. Active swaps went from 1,912 to 1,916.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 4 reached in play).
