@@ -25,6 +25,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Lookups: card level and attribute tests, font flags, save data fields, sound entries, movie queue peeks | [lookups.cpp](lookups.cpp), [small.h](small.h) | 35 |
 | Bit fields of card data, settings and sound entries; own network record; graphics slot marks | [fields2.cpp](fields2.cpp), [small.h](small.h) | 23 |
 | Small steps: save data parts and copies, vectors, drawing and script tables, font, movie reset, sound mute | [steps.cpp](steps.cpp), [small.h](small.h) | 35 |
+| Short call chains: card tables, save data entries, sound cues, network record and sound heap setters | [chains.cpp](chains.cpp), [small.h](small.h) | 35 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -415,4 +416,20 @@ Checked:
   save state at a scratch block and randomised the drawing, movie, script and sound words. It made 20,000 random calls,
   each function at least 514 times. The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY`
   (`b88d8edb1747f90b`), and a deliberate mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+
+## Short call chains ([chains.cpp](chains.cpp), [small.h](small.h))
+
+- Lookups that ask another function for a record and read one field: card tables (by the card's index), save data
+  entries and items, sound cues (with the game's answer when nothing is found).
+- Setters: bytes of this console's own network record, the sound heap (set and restore).
+- Chains of two or three calls: text box reset, module open, texture steps, the network start call, the card
+  information screen, the movie queue step and a system information copy.
+- Leaf steps: the font's two settings bytes, "store if positive", 3D vector negation, zeroing to a 64-byte boundary and
+  the card group table.
+
+Checked:
+- The direct-call plugin hooked 22 destinations. Record finders answered a scratch block, or sometimes nothing (0). It
+  made 20,000 random calls, each function at least 525 times. The hash was the same with the swaps on, skipped and under
+  `TF_DECOMP_VERIFY` (`217ae8550d38cb2f`), and a deliberate mistake changed exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
