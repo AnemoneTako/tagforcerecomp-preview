@@ -47,6 +47,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | C++ name | Original | Purpose |
 |---|---:|---|
 | `GetDuelRequestBuffer` | `FUN_09f622d0` | Returns the address of the duel request buffer used by the networking path. |
+| `GetDuelHostArguments` | `FUN_09f62e10` | Copies the four saved host callback arguments to the caller's 16-byte buffer. |
 | `GetDuelPlayerRecords` | `FUN_09f622c4` | Returns the base address of the two duel player records. |
 | `GetPlayerDuelDeckBuffer` | `FUN_09f622dc` | Returns the selected player's `0x108`-byte duel deck buffer address; the original does not mask the player index. |
 | `GetDuelUnknown3830Value` | `FUN_09f623f4` | Reads a 16-bit entry from the array at `0x09F7D51C` using the argument as an index; the data's meaning is not mapped. |
@@ -65,6 +66,8 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `GetListedCardId` | `FUN_09f627f8` | Card id of an entry in the 4-byte list at `0x09F7BC58`. |
 | `GetZoneCardId` / `GetZoneFaceUp` / `GetZoneDefense` / `GetZoneStateBit5` / `GetZoneLink` | `FUN_09f62a30` / `FUN_09f62ab8` / `FUN_09f62aec` / `FUN_09f62b20` / `FUN_09f62b58` | A zone's card id, +0x08 face up, +0x06 defence, bit 5 of +0x10, word +0x0C. |
 | `GetChainRecords` | `FUN_09f62c38` | Returns the address `0x09F781E0`. |
+
+`GetDuelHostArguments` (`FUN_09f62e10`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it, and `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.GetDuelHostArguments` reported no mismatch or crash while comparing its 16-byte output region.
 
 Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,800, with the mods it was recorded with): `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.` reported no mismatch, and the captures at every 1,000 frames were byte-identical with and without this file's swaps. Reached by that duel: 19 of the 32 (turn player, phase, turn number, LP get/set, the hand/deck/Graveyard/Extra Deck counts, listed card id, local player get/set/opponent, `IsLocalPlayer`, `IsHumanControlled`, `SetPlayerControlType`, `SetGlobal77880`, `GetZoneDefense`, `GetChainRecords`). Not reached yet: `IsMainPhase`, `IsGlobal7D478State3`, `GetGlobal7D47C`, `GetGlobal77880`, `IsLocalOpponent`, `IsCpuControlled`, `IsControlType2`, `IsPlayer0ControlType3`, `GetCount1C`, `GetZoneCardId`, `GetZoneFaceUp`, `GetZoneStateBit5`, `GetZoneLink`.
 
