@@ -23,6 +23,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Vector and colour setters, file helpers, the font object's settings, sound and network resets | [objects.cpp](objects.cpp), [small.h](small.h) | 27 |
 | Small stack-frame wrappers: save data parts, C library steps, movie, sound and network steps | [frames.cpp](frames.cpp), [small.h](small.h) | 36 |
 | Lookups: card level and attribute tests, font flags, save data fields, sound entries, movie queue peeks | [lookups.cpp](lookups.cpp), [small.h](small.h) | 35 |
+| Bit fields of card data, settings and sound entries; own network record; graphics slot marks | [fields2.cpp](fields2.cpp), [small.h](small.h) | 23 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -383,4 +384,18 @@ Checked:
 - The direct-call plugin aimed the font, sound list and queue pointers at a scratch block and hooked 6 destinations. It
   made 20,000 random calls, each function at least 519 times. The hash was the same with the swaps on, skipped and under
   `TF_DECOMP_VERIFY` (`b6d70cb4a5f464d3`), and a deliberate mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+
+## Bit fields and small steps ([fields2.cpp](fields2.cpp), [small.h](small.h))
+
+- Bit fields read from the card data, the settings bytes in the save data and the sound object list's entries and groups.
+- Bytes 0 to 2 of this console's own network player record.
+- The four graphics slot marks (clear all, mark the current matrix mode's slot).
+- Clearing a movie object's pending word, copying a module's four-word area, and the "double is not a number" test.
+
+Checked:
+- The direct-call plugin aimed the sound list and font at a scratch block, randomised the slot marks and hooked the card
+  data and save data destinations. It made 20,000 random calls, each function at least 822 times. The hash was the same
+  with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`ffeea6d7d8a382aa`), and a deliberate mistake changed exactly
+  that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.

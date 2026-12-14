@@ -297,6 +297,30 @@ constexpr uint32_t MoviePicturePeekTime = off(0x08851330);
 constexpr uint32_t SoundEntryByte2 = off(0x0885BC84);
 constexpr uint32_t SoundEntryByte3 = off(0x0885BCA4);
 constexpr uint32_t SoundGroupData = off(0x0885BD70);
+/* batch 16 (fields2.cpp) */
+constexpr uint32_t SoundGroupData8 = off(0x0885BE1C);
+constexpr uint32_t SoundEntryByte5 = off(0x0885BFC0);
+constexpr uint32_t SoundEntryKind = off(0x0885BC3C);
+constexpr uint32_t SoundEntryByte1Low = off(0x0885BC60);
+constexpr uint32_t SoundEntryTest4 = off(0x0885BF28);
+constexpr uint32_t SoundEntryTest5 = off(0x0885BF9C);
+constexpr uint32_t SaveConfigTop = off(0x0883F0FC);
+constexpr uint32_t SaveConfigBits45 = off(0x0883F1CC);
+constexpr uint32_t SaveConfigBits34 = off(0x0883F4C4);
+constexpr uint32_t SaveConfigLow = off(0x088403FC);
+constexpr uint32_t CardField6 = off(0x0884B58C);
+constexpr uint32_t CardField4Wide = off(0x0884B72C);
+constexpr uint32_t CardField4High = off(0x0884B754);
+constexpr uint32_t CardField5 = off(0x0884B7A0);
+constexpr uint32_t CardAttributeIs0 = off(0x0884C100);
+constexpr uint32_t NetSelfRecordByte0 = off(0x0886C488);
+constexpr uint32_t NetSelfRecordByte1 = off(0x0886C4B0);
+constexpr uint32_t NetSelfRecordByte2 = off(0x0886C4D8);
+constexpr uint32_t GraphicsSlotsClear = off(0x08837084);
+constexpr uint32_t GraphicsSlotMark = off(0x08837060);
+constexpr uint32_t MovieClearPending = off(0x08850900);
+constexpr uint32_t ModuleCopyArea = off(0x0885671C);
+constexpr uint32_t DoubleIsNan = off(0x08809B88);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -390,4 +414,6 @@ constexpr uint32_t kCompressedPicture = 0x1A4D5043; /* the tag of a compressed c
 constexpr uint32_t kLibcState = 0x088E9E28;        /* pointer to the C library's state */
 constexpr uint32_t kPadRepeat = 0x08903DB0;        /* the pad repeat bytes (two signed bytes) */
 constexpr uint32_t kScriptCallbacks = 0x08903F7C;  /* the three script callbacks */
+/* batch 16 (fields2.cpp) */
+constexpr uint32_t kGraphicsSlots = 0x08903940;    /* four graphics slot marks; kMatrixMode picks the one to mark */
 }  // namespace boot
