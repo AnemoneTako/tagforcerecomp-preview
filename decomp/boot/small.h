@@ -674,6 +674,31 @@ constexpr uint32_t SoundCueStart = off(0x0885E604);
 constexpr uint32_t DrawBlockReserve = off(0x088481C0);
 constexpr uint32_t CardText701 = off(0x0884B940);
 constexpr uint32_t EventKind5Transform = off(0x088245BC);
+/* batch 29 (chains12.cpp) */
+constexpr uint32_t RecordPush = off(0x08851788);
+constexpr uint32_t GpuTripleD8 = off(0x0883B4B0);
+constexpr uint32_t GpuWordC0Note = off(0x0883B094);
+constexpr uint32_t SoundCueVolumeA = off(0x0885E250);
+constexpr uint32_t SoundCueVolumeB = off(0x0885E2B8);
+constexpr uint32_t KernelCallNoteC = off(0x0880C888);
+constexpr uint32_t EntryFlagsOr = off(0x08832EE8);
+constexpr uint32_t EntryField3Set = off(0x0883E2CC);
+constexpr uint32_t LibcCallReadyA = off(0x08813484);
+constexpr uint32_t LibcCallReadyB = off(0x088151B8);
+constexpr uint32_t PairPickJoin = off(0x08848610);
+/* batch 30 (chains13.cpp) */
+constexpr uint32_t FontLayoutCall = off(0x08844804);
+constexpr uint32_t SaveTripleSetB = off(0x0883E994);
+constexpr uint32_t GpuAddressB0 = off(0x0883B280);
+constexpr uint32_t EventKind5Copy = off(0x08823148);
+constexpr uint32_t EntryField2Set = off(0x0883E3DC);
+constexpr uint32_t EventKind5Point = off(0x08823D44);
+constexpr uint32_t StreamCallNote138 = off(0x08816420);
+constexpr uint32_t KernelCallNoteD = off(0x0880CF34);
+constexpr uint32_t KernelCallNoteE = off(0x08810038);
+constexpr uint32_t KernelCallNoteF = off(0x08816AB4);
+constexpr uint32_t ModuleRecordsIdle = off(0x08856F7C);
+constexpr uint32_t SaveEntryHalf = off(0x0883F03C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -848,4 +873,8 @@ constexpr uint32_t kPairTable = 0x08873080;      /* 83 pairs of halfwords: a key
 constexpr uint32_t kThreadCallback = 0x0880C2EC; /* routine address stored by ThreadSetupThree */
 /* batch 28 (chains11.cpp) */
 constexpr uint32_t kKernelError = 0x08E3C324;    /* the last system call's error code, cleared before each call */
+/* batch 29 (chains12.cpp) */
+constexpr uint32_t kGpuC0Base = 0x08903F04;     /* bits added to every 0xC0 graphics command */
+constexpr uint32_t kGpuC0Last = 0x08903F08;     /* the last value sent with a 0xC0 graphics command */
+constexpr uint32_t kPairPickTable = 0x088ED2D0; /* 6 pairs of halfwords copied to the stack by PairPickJoin */
 }  // namespace boot
