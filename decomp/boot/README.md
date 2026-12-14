@@ -33,6 +33,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Sixth call chain set: card record fields and checks, graphics table loads, sound voices and levels, movie queue peeks | [chains6.cpp](chains6.cpp), [small.h](small.h) | 29 |
 | Seventh call chain set: one-word GPU commands, the sound random step, a movie queue push, save data helpers, list and slot helpers, drawing chains | [chains7.cpp](chains7.cpp), [small.h](small.h) | 29 |
 | Eighth call chain set: GPU command words, save data slots, card table reads and checks, a 16-slot ring, handler and sound job helpers | [chains8.cpp](chains8.cpp), [small.h](small.h) | 31 |
+| Ninth call chain set: two-word GPU commands, sound object and slot lookups, save entries and flags, panel and text drawing chains | [chains9.cpp](chains9.cpp), [small.h](small.h) | 19 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -578,3 +579,20 @@ Checked:
   mistake changed exactly that function.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (16 of the 31 reached).
+
+## Ninth call chain set ([chains9.cpp](chains9.cpp), [small.h](small.h))
+
+- Graphics: three two-word GPU command senders (the low 24 bits and the top 8 bits of a value), running a GPU job and
+  putting back a saved GPU state, two panel drawing chains, raising a draw item's level, setting the text area and a
+  "get the owner and pass six values on" wrapper.
+- Sound: a sound object's 16-byte entry and word, finding a sound slot by id and running a sound bank's routine.
+- Save data: one of three save halfwords, the save table entry with the highest count and bit 3 of the save flags.
+- Other: noting the current error context object, an event step for kind 5 and the movie start chain.
+
+Checked:
+- The direct-call plugin hooked 28 destinations. It made 20,000 random calls, each function at least 997 times. The
+  hash was the same with the swaps on and skipped (`24c43352a3b145df`), with no verify mismatch, and a deliberate
+  mistake changed exactly that function. Under `TF_DECOMP_VERIFY` only the GPU state restore and the error context
+  hashes differ: both change a stored value, and verify runs them twice.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (9 of the 19 reached).
