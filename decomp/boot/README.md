@@ -38,6 +38,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Eleventh call chain set: save entry writers and defaults, system call wrappers that note the error code, a sound cue start, a draw block reservation, card texts, an event transform | [chains11.cpp](chains11.cpp), [small.h](small.h) | 9 |
 | Twelfth call chain set: a record queue, graphics commands 0xD8-0xDA and 0xC0, sound cue volumes, a system call wrapper, entry flag writers, C library calls that set up their thread first, a pair pick | [chains12.cpp](chains12.cpp), [small.h](small.h) | 11 |
 | Thirteenth call chain set: a font layout call, save entries, an address graphics command, two kind 5 event steps, system call wrappers that keep the error code, a module record check | [chains13.cpp](chains13.cpp), [small.h](small.h) | 12 |
+| Fourteenth call chain set: a full-screen colour fill, a file header size, a sound level, an object check, a sound object attach, a four-word graphics command, two stream calls | [chains14.cpp](chains14.cpp), [small.h](small.h) | 8 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -665,3 +666,19 @@ Checked:
   looks at every word; batch 29's three-word command was re-checked with it (on = skipped).
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (4 of the 12 reached).
+
+## Fourteenth call chain set ([chains14.cpp](chains14.cpp), [small.h](small.h))
+
+- A full-screen (480 x 272) colour fill that is skipped for a fully clear colour, and storing a width and height in
+  a file's header.
+- A sound level of v * 10 / 58 (86 for a negative v), and attaching a value to a free sound object that is waiting.
+- An object check on two flag bits and a word, and graphics commands 0x55, 0x58, 0x56 and 0x57 sent together.
+- Two stream calls: a read that adds the count to the stream's position and a seek that stores it; both clear the
+  stream's 0x1000 flag when the call fails.
+
+Checked:
+- The direct-call plugin hooked 14 destinations; its graphics hook reads every word sent. It made 20,000 random calls,
+  each function at least 2,429 times. The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY`
+  (`7e723706e449942d`), with no mismatch, and a deliberate mistake in the fourth word changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (5 of the 8 reached).

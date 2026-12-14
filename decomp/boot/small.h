@@ -699,6 +699,15 @@ constexpr uint32_t KernelCallNoteE = off(0x08810038);
 constexpr uint32_t KernelCallNoteF = off(0x08816AB4);
 constexpr uint32_t ModuleRecordsIdle = off(0x08856F7C);
 constexpr uint32_t SaveEntryHalf = off(0x0883F03C);
+/* batch 31 (chains14.cpp) */
+constexpr uint32_t ScreenFillColor = off(0x08857798);
+constexpr uint32_t FileHeaderSizeSet = off(0x0882FEA0);
+constexpr uint32_t SoundLevelScale = off(0x0885E0F0);
+constexpr uint32_t ObjectReadyCheck = off(0x08851B34);
+constexpr uint32_t SoundObjectAttach = off(0x0885F5C4);
+constexpr uint32_t GpuQuad55 = off(0x0883A534);
+constexpr uint32_t StreamReadAdvance = off(0x08810E24);
+constexpr uint32_t StreamSeekSet = off(0x08810F28);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
