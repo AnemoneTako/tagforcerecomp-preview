@@ -66,6 +66,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `GetListedCardId` | `FUN_09f627f8` | Card id of an entry in the 4-byte list at `0x09F7BC58`. |
 | `GetZoneCardId` / `GetZoneFaceUp` / `GetZoneDefense` / `GetZoneStateBit5` / `GetZoneLink` | `FUN_09f62a30` / `FUN_09f62ab8` / `FUN_09f62aec` / `FUN_09f62b20` / `FUN_09f62b58` | A zone's card id, +0x08 face up, +0x06 defence, bit 5 of +0x10, word +0x0C. |
 | `GetChainRecords` | `FUN_09f62c38` | Returns the address `0x09F781E0`. |
+| `GetDuelList2` | `FUN_09f62bd0` | Returns the address of the unmapped list2 state at `0x09F790DC`. |
 
 `GetDuelHostArguments` (`FUN_09f62e10`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it, and `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.GetDuelHostArguments` reported no mismatch or crash while comparing its 16-byte output region.
 
@@ -80,6 +81,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`GetDuelList2` (`FUN_09f62bd0`) returns the list2 state address. Its contents and runtime use are not yet mapped, so this getter remains unverified until a replay reaches it.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
