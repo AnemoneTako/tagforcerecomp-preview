@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 11, todo 1079, verified 1018 (of 2108).
+Totals: done 11, todo 1076, verified 1021 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -1022,7 +1022,7 @@ Totals: done 11, todo 1079, verified 1018 (of 2108).
 | `088391F4` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08839214` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
 | `08839220` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
-| `0883922C` |  |  | todo |  |  |
+| `0883922C` |  |  | verified | 53 chains36 | 20000 direct calls: same results with swaps on and skipped |
 | `088392D4` |  |  | todo |  |  |
 | `088394BC` |  |  | todo |  |  |
 | `0883967C` |  |  | todo |  |  |
@@ -1044,7 +1044,7 @@ Totals: done 11, todo 1079, verified 1018 (of 2108).
 | `0883A4D8` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883A534` |  |  | verified | 31 chains14 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883A5AC` |  |  | todo |  |  |
-| `0883A67C` |  |  | todo |  |  |
+| `0883A67C` |  |  | verified | 53 chains36 | 20000 direct calls: same results with swaps on and skipped |
 | `0883A704` |  |  | todo |  |  |
 | `0883A8A4` |  |  | todo |  |  |
 | `0883A93C` |  |  | verified | 23 chains6 | 20000 direct calls: same results with swaps on, skipped and under verify |
@@ -1375,7 +1375,7 @@ Totals: done 11, todo 1079, verified 1018 (of 2108).
 | `088471E4` |  |  | todo |  |  |
 | `08847560` |  |  | todo |  |  |
 | `088477B4` |  |  | todo |  |  |
-| `088478FC` |  |  | todo |  |  |
+| `088478FC` |  |  | verified | 53 chains36 | 20000 direct calls: same results with swaps on and skipped |
 | `088479D4` |  |  | verified | 48 chains31 | 20000 direct calls: same results with swaps on and skipped |
 | `08847A6C` |  |  | todo |  |  |
 | `08847C14` |  |  | todo |  |  |

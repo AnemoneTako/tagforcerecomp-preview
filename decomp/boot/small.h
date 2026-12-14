@@ -848,6 +848,10 @@ constexpr uint32_t PeerNameKnown = off(0x08866B3C);
 constexpr uint32_t SoundSlotsReset = off(0x08829174);
 constexpr uint32_t CounterPairAdd = off(0x0883D938);
 constexpr uint32_t FilePrintBuffered = off(0x088133DC);
+/* batch 53 (chains36.cpp) */
+constexpr uint32_t GpuListSkip = off(0x0883922C);
+constexpr uint32_t GpuAddressCommand = off(0x0883A67C);
+constexpr uint32_t GpuFontPassSend = off(0x088478FC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
