@@ -917,6 +917,20 @@ constexpr uint32_t IsCardInListD = off(0x0884CCD8);
 constexpr uint32_t RowSpanSet = off(0x08857808);
 /* batch 73 (chains56.cpp) */
 constexpr uint32_t NetEntrySend = off(0x0886771C);
+/* batch 74 (chains57.cpp) */
+constexpr uint32_t StreamBuffersFree = off(0x0881064C);
+constexpr uint32_t RecipeNameGet = off(0x0884A5CC);
+/* batch 75 (chains58.cpp) */
+constexpr uint32_t NumberToWideText = off(0x08840CC0);
+/* batch 76 (chains59.cpp) */
+constexpr uint32_t SubListRunA = off(0x08835D40);
+constexpr uint32_t SubListRunB = off(0x08835C98);
+/* batch 77 (chains60.cpp) */
+constexpr uint32_t SubListRunC = off(0x08834D3C);
+constexpr uint32_t GrowthProgressGet = off(0x0883D878);
+/* batch 78 (chains61.cpp) */
+constexpr uint32_t SubListRunD = off(0x08836620);
+constexpr uint32_t RingRemoveById = off(0x08832704);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
