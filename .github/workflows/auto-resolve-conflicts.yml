@@ -38,11 +38,17 @@ jobs:
 
             git fetch -q origin "$base" "$head"
             git checkout -q -B "pr-$pr" "origin/$head"
-            # On conflicts, keep the PR branch's version
-            if git merge --no-edit -X ours "origin/$base" -m "Merge $base into $head (auto-resolved conflicts)"; then
-              git push origin "HEAD:$head" && echo "#$pr: resolved and pushed"
+            # Never resolve conflicts automatically: a conflict means the PR and master changed the same lines, and
+            # picking one side would silently drop the other's work. Merge only when git can do it cleanly.
+            if git merge --no-edit "origin/$base" -m "Merge $base into $head"; then
+              git push origin "HEAD:$head" && echo "#$pr: merged cleanly and pushed"
             else
-              echo "#$pr: could not auto-resolve (e.g. modify/delete conflicts)"
               git merge --abort
+              echo "#$pr: conflicts, needs a manual merge"
+              marker="<!-- auto-resolve-conflicts -->"
+              if ! gh pr view "$pr" --repo "$REPO" --json comments --jq '.comments[].body' | grep -qF "$marker"; then
+                body=$(printf '%s\nThis branch conflicts with `%s`. Please merge or rebase `%s` into it and resolve the conflicts by hand.' "$marker" "$base" "$base")
+                gh pr comment "$pr" --repo "$REPO" --body "$body" || true
+              fi
             fi
           done
