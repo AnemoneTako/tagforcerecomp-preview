@@ -39,6 +39,8 @@ Chosen from `tools/decomp/decomp_cobertura.sh` on the Free Duel session `sessao_
 
 `GetDuelDrawHeapHandle` (`FUN_09a2d8dc`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it and reported no mismatch with `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_draw.GetDuelDrawHeapHandle`.
 
+The card-selection window helpers and picked-entry accessor are grouped in `card_selection.cpp`. The picked-entry accessor optionally copies the active list to its output buffer and returns the list count; the two reset entry points clear the shared selection subwindow, while the three draw entry points pass a stack-backed value through the window renderer.
+
 The seven render-state and camera helpers above are submitted as a grouped batch. The six display-list/matrix functions call GE helpers with stateful side effects and therefore are not eligible for automatic result comparison. `DepthEnable`, `BlendEnable` and `GetFramebufferAddress` ran in the focused replay of `sessao_20261213_172841` through frame 18,000; `GetFramebufferAddress` had no mismatch. The other four helpers were not reached by that session and remain unverified at runtime.
 
 The nine side-to-player wrappers above were included in a focused verify replay of `sessao_20261213_172841` through frame 18,000. The replay finished without mismatch or crash, but it did not call any of these nine functions, so they remain unverified at runtime.
