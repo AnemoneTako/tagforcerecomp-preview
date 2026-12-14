@@ -70,6 +70,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Forty-third call chain set: three values of a table entry, freeing four held blocks back to their pool | [chains43.cpp](chains43.cpp), [small.h](small.h) | 2 |
 | Forty-fourth call chain set: a small request for kinds 1, 2 and 5, two values scaled from 0..58 to 0..10 and passed on | [chains44.cpp](chains44.cpp), [small.h](small.h) | 2 |
 | Forty-fifth call chain set: an entry's data inside a pack file, posting a network entry's message | [chains45.cpp](chains45.cpp), [small.h](small.h) | 2 |
+| Forty-sixth call chain set: a binary search in a fixed table of 111 keyed entries, setting the drawing scissor and region | [chains46.cpp](chains46.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1194,3 +1195,18 @@ Checked:
   written size changed the results. Active swaps went from 1,952 to 1,954.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   The pack lookup is reached in play (verified); the network post is not (done).
+
+## Forty-sixth call chain set ([chains46.cpp](chains46.cpp), [small.h](small.h))
+
+- A binary search in a fixed, sorted table of 111 six-byte entries (key byte, flags byte, 16-bit value): returns the
+  value and the low four flag bits, or -1 when the key is not there.
+- Setting the drawing scissor and region: remembers the rectangle and, when sending is on, sends the four GPU
+  commands for it (0xD4/0xD5 scissor, 0x15/0x16 region).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,958 times. The hash was the same with
+  the swaps on and skipped (`dca8e3c34e5780da`). A deliberate mistake in the returned value changed the results, and
+  the verify run flagged the search only (3,222 times). (A first mistake in flag bit 3 was not seen: the table's
+  flags all fit in three bits.) Active swaps went from 1,954 to 1,956.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Both are reached in play (verified).
