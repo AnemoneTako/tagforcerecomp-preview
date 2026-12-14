@@ -844,6 +844,10 @@ constexpr uint32_t ChunkPairFind = off(0x088354E0);
 constexpr uint32_t CommandHeaderSetOn = off(0x088573A0);
 constexpr uint32_t CommandHeaderSetOff = off(0x088572EC);
 constexpr uint32_t PeerNameKnown = off(0x08866B3C);
+/* batch 52 (chains35.cpp) */
+constexpr uint32_t SoundSlotsReset = off(0x08829174);
+constexpr uint32_t CounterPairAdd = off(0x0883D938);
+constexpr uint32_t FilePrintBuffered = off(0x088133DC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
