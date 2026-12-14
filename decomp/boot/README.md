@@ -79,6 +79,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-second call chain set: drawing a two-part count badge, resetting the screen state block | [chains52.cpp](chains52.cpp), [small.h](small.h) | 2 |
 | Fifty-third call chain set: reading one of four flags from a record, a check for ten fixed card ids | [chains53.cpp](chains53.cpp), [small.h](small.h) | 2 |
 | Fifty-fourth call chain set: two more checks for fixed lists of ten card ids | [chains54.cpp](chains54.cpp), [small.h](small.h) | 2 |
+| Fifty-fifth call chain set: one more fixed card id list, a node's horizontal span clipped to the screen | [chains55.cpp](chains55.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1337,5 +1338,19 @@ Checked:
   the list entries. The hash was the same with the swaps on, skipped and verified (`d8ba0ac22b8b2460`). A deliberate
   mistake in one id of each list changed the hash for both and was flagged by verify 661 and 1,063 times. Active
   swaps went from 1,970 to 1,972.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
+
+## Fifty-fifth call chain set ([chains55.cpp](chains55.cpp), [small.h](small.h))
+
+- One more fixed card id list of ten: 6207, 6186 to 6188, 6175, 5239, 4678, 4392, 4068 and 4069.
+- Setting a node's horizontal span: when the start is left of both the end and the 480-pixel screen edge, clamps the
+  start to 0 and the end to 480, sizes the node to the width and places it at (start, y).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,908 times, with spans from off the left
+  edge to past the right edge. The hash was the same with the swaps on, skipped and verified (`1f4d30be379a2222`). A
+  deliberate mistake in both changed the hash for both and was flagged by verify 959 times for the id list. Active
+  swaps went from 1,972 to 1,974.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).
