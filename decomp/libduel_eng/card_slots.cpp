@@ -204,6 +204,21 @@ void swap_CountCardEffectEntriesByValue(SwapCtx &x) {
 }
 SwapReg reg_CountCardEffectEntriesByValue({"libduel_eng.CountCardEffectEntriesByValue", MODULE, fn::CountCardEffectEntriesByValue, swap_CountCardEffectEntriesByValue, true});
 
+/* FUN_09f45878(source player, source zone, field player, field zone): whether that field zone has a kind-10+ entry from the source. */
+void swap_HasFieldZoneEffectFromSource(SwapCtx &x) {
+    const uint32_t sourcePlayer = x.arg(0), sourceZone = x.arg(1);
+    const uint32_t fieldPlayer = x.arg(2);
+    const int32_t fieldZone = (int32_t)x.arg(3);
+    const uint16_t listHead = fieldCardSlot(x, fieldPlayer, fieldZone).effectListHead;
+    const uint32_t entryAddress = findEffectEntry(x, listHead, [sourcePlayer, sourceZone](const CardEffectEntry &entry) {
+        if ((entry.kindAndFlags & 0x0Fu) < 10) return false;
+        const uint32_t packedSource = entry.effectCode;
+        return (packedSource & 0xFFu) == sourcePlayer && (packedSource >> 8) == sourceZone;
+    });
+    x.ret(entryAddress != 0 ? 1u : 0u);
+}
+SwapReg reg_HasFieldZoneEffectFromSource({"libduel_eng.HasFieldZoneEffectFromSource", MODULE, fn::HasFieldZoneEffectFromSource, swap_HasFieldZoneEffectFromSource, true});
+
 /* FUN_09f465c0(player, slot, effectCode): whether this field card has a matching effect entry. */
 void swap_HasFieldCardEffect(SwapCtx &x) {
     const uint32_t player = x.arg(0);

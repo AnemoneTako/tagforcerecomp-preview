@@ -12,6 +12,7 @@
 | `FindCardEffectEntryByValue` | `FUN_09f46378` | Finds kind 1/2 entries with no extra flags, optionally matching the 16-bit value. |
 | `CountCardEffectEntries` | `FUN_09f4640c` | Counts entries of kind 0–5 with a given effect code. |
 | `CountCardEffectEntriesByValue` | `FUN_09f464b4` | Counts entries by effect code and 16-bit value. |
+| `HasFieldZoneEffectFromSource` | `FUN_09f45878` | Checks a field zone's kind-10+ effects for an entry tagged with a given source player and zone. |
 | `HasFieldCardEffect` | `FUN_09f465c0` | Tests whether a field-card slot has an effect code. |
 | `HasFieldCardEffectWithValue` | `FUN_09f4670c` | Tests for a kind 0–5 entry with the effect code and value. |
 | `HasFieldCardEffectOfKind` | `FUN_09f4679c` | Tests for an effect code in one exact kind. |
@@ -89,6 +90,7 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetPlayerStateFlag` (`FUN_09f62be4`) reads an indexed bit from the player state-flags word. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this accessor remains unverified at runtime.
 `GetDuelSpecialState` (`FUN_09f62c10`) returns the base of the partially mapped special-state block. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so the getter remains unverified at runtime.
 `GetDuel47DCValue` (`FUN_09f62c1c`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it and `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.GetDuel47DCValue` reported no mismatch or crash.
+`HasFieldZoneEffectFromSource` (`FUN_09f45878`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this effect query remains unverified at runtime.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
