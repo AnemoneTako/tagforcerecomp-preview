@@ -48,6 +48,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-first call chain set: pushing a script thread record, reading a movie chunk, a card icon check, copying profile texts, counting text lines, sorting values, a growing sum | [chains21.cpp](chains21.cpp), [small.h](small.h) | 7 |
 | Twenty-second call chain set: a 0xC9 graphics command, retrying a sound start, a card id from its code, a value hook, a sound record by id | [chains22.cpp](chains22.cpp), [small.h](small.h) | 5 |
 | Twenty-third call chain set: making a sound id, drawing a label by kind, seeking a movie frame, swapping two blocks, resetting card flags, a record field address, a sound range index | [chains23.cpp](chains23.cpp), [small.h](small.h) | 7 |
+| Twenty-fourth call chain set: graphics commands 0x54 to 0x57, finding a rank, setting a table slot, finding an address in a list, drawing a scaled rectangle, a count tier, a sorted search | [chains24.cpp](chains24.cpp), [small.h](small.h) | 7 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -851,5 +852,20 @@ Checked:
   The hash was the same with the swaps on and skipped (`377afa00baa1334a`). A deliberate mistake in the sound
   range index was flagged by verify (the function is pure) for that function only, 1,824 times. Active swaps went
   from 1,863 to 1,870.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 7 reached in play).
+
+## Twenty-fourth call chain set ([chains24.cpp](chains24.cpp), [small.h](small.h))
+
+- Sending graphics commands 0x54 to 0x57 (four 24-bit values), and drawing a rectangle with coordinates scaled by 64
+  on layer 0.
+- Finding the rank that a value has reached, setting slot i of a table's area when it fits, and finding a 6-byte
+  address in a list.
+- The tier of a count (0, 1, 2 or 3 at 2, 9, 41 and 152), and a binary search for a 16-bit value in a sorted list.
+
+Checked:
+- The direct-call plugin hooked 23 destinations and made 20,000 random calls, each function at least 2,816 times.
+  The hash was the same with the swaps on and skipped (`bdc68723efbaa1ca`). A deliberate mistake in the count tier
+  changed only that function, and verify (the function is pure) flagged only it. Active swaps went from 1,870 to 1,877.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 7 reached in play).
