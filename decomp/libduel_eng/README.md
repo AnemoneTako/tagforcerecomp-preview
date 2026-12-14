@@ -26,6 +26,9 @@
 | `FindGraveyardIndexByUid` | `FUN_09f4a7a0` | Scans the player's Graveyard UID entries and returns the matching index, or `-1`. |
 | `FindZoneFIndexByUid` | `FUN_09f4a814` | Scans the player's Zone F UID entries and returns the matching index, or `-1`; the pile's gameplay meaning is not mapped. |
 | `FindHandIndexByUid` | `FUN_09f4a888` | Scans the player's hand UID entries and returns the matching index, or `-1`. |
+| `GetHandCardUid` / `GetDeckCardUid` | `FUN_09f62814` / `FUN_09f6285c` | Reads the packed UID for a player's hand or deck entry. |
+| `GetExtraDeckCardUid` / `GetGraveyardCardUid` | `FUN_09f628a4` / `FUN_09f628ec` | Reads the packed UID for a player's Extra Deck or Graveyard entry. |
+| `GetZoneFCardUid` / `GetFieldSlotUid` | `FUN_09f62934` / `FUN_09f62a68` | Reads the packed UID for a Zone F entry or a field-card slot. |
 | `CanPayCardCost` | `FUN_09f438d8` | Rejects restricted card ids; otherwise compares the player's LP with 124 times the number of active `0x132C` cards, as in the EU generated body. |
 | `CardHasAttribute` | `FUN_09f49e18` | Compares a card's attribute, read through the `CardAttribute` ehsys import, with a requested code; preserves the original a1 register value across the import call. |
 | `IsActiveFieldCardWithId` | `FUN_09f4c238` | Matches an effective card id, applies the field-slot eligibility mask, then checks the per-slot suppression bit. |
@@ -115,6 +118,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 
 `GetDuelPickCardAddressByIndex` (`FUN_09eb2b54`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this address getter remains unverified.
 
+`GetHandCardUid`, `GetDeckCardUid`, `GetExtraDeckCardUid`, `GetGraveyardCardUid`, `GetZoneFCardUid`, and `GetFieldSlotUid` were added as one packed-UID accessor batch. Replaying `sessao_20261213_172841` through frame 18,000 reached `GetDeckCardUid` and `GetExtraDeckCardUid` without a mismatch; the other four accessors and the five UID searchers were not reached, so runtime verification remains pending for those functions.
+
 `GetDuelPickEntryCount` (`FUN_09eb2b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
 
 `SetDuelPickIndex` (`FUN_09eb2b28`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this write remains unverified.
@@ -141,6 +146,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
 `duel_data.h` names the known parts of a field-card slot and leaves the rest as `unknownNN`. The pick-state header is at `0x09F790DC`; generated accessors place its current index at +8, entry count at +0x0C, card entries at +0x10, and zone/ordinal pairs at +0x810. Effect entries are 8-byte linked-list nodes at `0x09F7C458`, indexed by 16-bit ids; 0 terminates the list. Extend the structures only when the generated code and observed duel state support the field's meaning.
+
+Packed card UIDs occupy four-byte entries. The low UID bit is stored in bit 5 of the byte at +1; UID bits 1–8 come from bits 6–13 of the halfword at +2. The UID accessors and pile-search swaps share this EU-derived decoding.
 
 ## Coverage
 

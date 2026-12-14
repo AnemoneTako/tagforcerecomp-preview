@@ -126,17 +126,20 @@ constexpr uint32_t kRecordLifePoints = 0x00;
 constexpr uint32_t kRecordHandCount = 0x0C, kRecordDeckCount = 0x10, kRecordGraveyardCount = 0x14;
 constexpr uint32_t kRecordExtraDeckCount = 0x18, kRecordCount1C = 0x1C;   /* 0x1C is probably the banished count */
 constexpr uint32_t kZoneHand = 0x0B, kZoneExtraDeck = 0x0C, kZoneDeck = 0x0D, kZoneGraveyard = 0x0E, kZoneF = 0x0F;
-constexpr uint32_t kRecordDeckUidEntriesOffset = 0x3A0;
-struct DuelDeckUidEntry {
-    uint8_t unknown00;
-    uint8_t uidLowBit;       /* bit 0 contributes bit 0 of the 9-bit UID */
-    uint16_t uidHighBits;    /* bits 6..13 contribute UID bits 1..8 */
-};
-static_assert(sizeof(DuelDeckUidEntry) == 4, "duel deck UID entry layout");
+constexpr uint32_t kRecordHandUidEntries = 0x120;
+constexpr uint32_t kRecordDeckUidEntries = 0x3A0;
 constexpr uint32_t kRecordExtraDeckUidEntries = 0x620;
 constexpr uint32_t kRecordGraveyardUidEntries = 0x710;
 constexpr uint32_t kRecordZoneFUidEntries = 0xA80;
-constexpr uint32_t kRecordHandUidEntries = 0x120;
+struct DuelCardUidEntry {
+    uint8_t unknown00;
+    uint8_t uidLowSource;    /* bit 5 contributes bit 0 of the 9-bit UID */
+    uint16_t uidHighSource;  /* bits 6..13 contribute UID bits 1..8 */
+};
+static_assert(sizeof(DuelCardUidEntry) == 4, "packed duel card UID entry layout");
+inline uint32_t decodeDuelCardUid(const DuelCardUidEntry &entry) {
+    return ((((uint32_t)entry.uidHighSource >> 6) & 0xFFu) << 1) | ((entry.uidLowSource >> 5) & 1u);
+}
 /* Field-card slot offsets used by the getters: +0x06 defence position, +0x08 face up, +0x0C a linked word, +0x10 state flags. */
 constexpr uint32_t kSlotDefense = 0x06, kSlotFaceUp = 0x08, kSlotLink = 0x0C, kSlotStateFlags = 0x10;
 
@@ -194,6 +197,12 @@ constexpr uint32_t GetDuelPickEntryCount = offsetOf(0x09EB2B8C);
 constexpr uint32_t RenumberDuelPickOrdinalsAfterRemoval = offsetOf(0x09EB2F48);
 constexpr uint32_t SelectDuelPickIndexByOrdinal = offsetOf(0x09EB2FC8);
 constexpr uint32_t GetDuelPickCardAddressByOrdinal = offsetOf(0x09EB3020);
+constexpr uint32_t GetHandCardUid = offsetOf(0x09F62814);
+constexpr uint32_t GetDeckCardUid = offsetOf(0x09F6285C);
+constexpr uint32_t GetExtraDeckCardUid = offsetOf(0x09F628A4);
+constexpr uint32_t GetGraveyardCardUid = offsetOf(0x09F628EC);
+constexpr uint32_t GetZoneFCardUid = offsetOf(0x09F62934);
+constexpr uint32_t GetFieldSlotUid = offsetOf(0x09F62A68);
 }
 
 }  // namespace duel_eng
