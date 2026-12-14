@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 20, todo 1061, verified 1027 (of 2108).
+Totals: done 23, todo 1058, verified 1027 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -779,7 +779,7 @@ Totals: done 20, todo 1061, verified 1027 (of 2108).
 | `0882BD08` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0882BD1C` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0882BD30` |  |  | todo |  |  |
-| `0882BE30` |  |  | todo |  |  |
+| `0882BE30` |  |  | done | 59 chains42 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0882BED8` |  |  | todo |  |  |
 | `0882BFA8` |  |  | todo |  |  |
 | `0882C0BC` | TmsAlloc | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
@@ -907,7 +907,7 @@ Totals: done 20, todo 1061, verified 1027 (of 2108).
 | `08833A78` |  |  | todo |  |  |
 | `08833AE4` |  |  | verified | 19 chains2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08833B14` |  |  | todo |  |  |
-| `08833C24` |  |  | todo |  |  |
+| `08833C24` |  |  | done | 59 chains42 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `08833CDC` |  |  | todo |  |  |
 | `08833DF8` |  |  | verified | 44 chains27 | 20000 direct calls: same results with swaps on and skipped |
 | `08833E88` |  |  | todo |  |  |
@@ -1505,7 +1505,7 @@ Totals: done 20, todo 1061, verified 1027 (of 2108).
 | `0884E01C` |  |  | todo |  |  |
 | `0884E15C` |  |  | todo |  |  |
 | `0884E1F8` |  |  | verified | 47 chains30 | 20000 direct calls: same results with swaps on and skipped |
-| `0884E26C` |  |  | todo |  |  |
+| `0884E26C` |  |  | done | 59 chains42 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0884E2EC` |  |  | todo |  |  |
 | `0884E3FC` |  |  | todo |  |  |
 | `0884E494` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
