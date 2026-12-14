@@ -78,6 +78,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-first call chain set: a request that only runs for kind 5, a binary search in a sorted table of ids | [chains51.cpp](chains51.cpp), [small.h](small.h) | 2 |
 | Fifty-second call chain set: drawing a two-part count badge, resetting the screen state block | [chains52.cpp](chains52.cpp), [small.h](small.h) | 2 |
 | Fifty-third call chain set: reading one of four flags from a record, a check for ten fixed card ids | [chains53.cpp](chains53.cpp), [small.h](small.h) | 2 |
+| Fifty-fourth call chain set: two more checks for fixed lists of ten card ids | [chains54.cpp](chains54.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1323,5 +1324,18 @@ Checked:
   the list. The hash was the same with the swaps on, skipped and verified (`94a05eda09c5ac7e`). A deliberate mistake
   in both changed the hash for both and was flagged by verify 383 times for the id check. Active swaps went from
   1,968 to 1,970.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
+
+## Fifty-fourth call chain set ([chains54.cpp](chains54.cpp), [small.h](small.h))
+
+- Two more fixed card id lists, each of ten ids, sharing one small "is it in the list" helper: 5645 to 5647, 5296,
+  5295, 5291, 5286, 5284, 5195 and 5182; and 6752 to 6757 with 6658 to 6661.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,908 times, with ids on and right next to
+  the list entries. The hash was the same with the swaps on, skipped and verified (`d8ba0ac22b8b2460`). A deliberate
+  mistake in one id of each list changed the hash for both and was flagged by verify 661 and 1,063 times. Active
+  swaps went from 1,970 to 1,972.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).

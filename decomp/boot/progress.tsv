@@ -1073,3 +1073,5 @@
 0883bc14	verified	69 chains52	reached in the replay; verify (92-byte block) clean; mutation flagged 9912 times
 0883f400	done	70 chains53	20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay
 0884c430	done	70 chains53	20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay
+0884c604	done	71 chains54	20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay
+0884c9a4	done	71 chains54	20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay
