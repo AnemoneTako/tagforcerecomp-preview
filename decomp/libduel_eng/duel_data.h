@@ -96,6 +96,7 @@ constexpr int32_t kPhaseMain1 = 2, kPhaseMain2 = 4;
 constexpr uint32_t kRecordLifePoints = 0x00;
 constexpr uint32_t kRecordHandCount = 0x0C, kRecordDeckCount = 0x10, kRecordGraveyardCount = 0x14;
 constexpr uint32_t kRecordExtraDeckCount = 0x18, kRecordCount1C = 0x1C;   /* 0x1C is probably the banished count */
+constexpr uint32_t kRecordExtraDeckUidEntries = 0x620;
 /* Field-card slot offsets used by the getters: +0x06 defence position, +0x08 face up, +0x0C a linked word, +0x10 state flags. */
 constexpr uint32_t kSlotDefense = 0x06, kSlotFaceUp = 0x08, kSlotLink = 0x0C, kSlotStateFlags = 0x10;
 
@@ -131,6 +132,7 @@ constexpr uint32_t HasFieldCardEffectKind1Or2 = offsetOf(0x09F467F0);
 constexpr uint32_t HasFieldCardEffectKind1Or2WithValue = offsetOf(0x09F46844);
 constexpr uint32_t GetFieldCardEffectValue = offsetOf(0x09F46898);
 constexpr uint32_t GetEffectiveFieldCardId = offsetOf(0x09F4ABF0);
+constexpr uint32_t FindExtraDeckIndexByUid = offsetOf(0x09F4A72C);
 }
 
 }  // namespace duel_eng
