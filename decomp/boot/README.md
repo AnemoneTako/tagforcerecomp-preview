@@ -41,6 +41,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fourteenth call chain set: a full-screen colour fill, a file header size, a sound level, an object check, a sound object attach, a four-word graphics command, two stream calls | [chains14.cpp](chains14.cpp), [small.h](small.h) | 8 |
 | Fifteenth call chain set: a frame match counter, a panel request, a capped save value, a scaled sound step, a pool block, a file name's dot, a font line width, a 16-bit text reader | [chains15.cpp](chains15.cpp), [small.h](small.h) | 8 |
 | Sixteenth call chain set: a handle pass-on, free sound slots, a sound entry's address, a sound player state, a panel's last value, a frame slot check, the steps on entering a scene, a sound group start | [chains16.cpp](chains16.cpp), [small.h](small.h) | 8 |
+| Seventeenth call chain set: two effect commands, reading and resetting a file header's size, random capital letters, a save entry flag, finding a sound by its id | [chains17.cpp](chains17.cpp), [small.h](small.h) | 7 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -717,3 +718,20 @@ Checked:
   1,816 to 1,824.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (3 of the 8 reached).
+
+## Seventeenth call chain set ([chains17.cpp](chains17.cpp), [small.h](small.h))
+
+- Two effect commands: kind 5 runs the effect with three stored values (the second also passes more), kind 6 clears
+  the effect pair.
+- Reading the width and height from a file's header (both -1 without a file), and putting the header's size back to
+  its start value before sending the file on again.
+- Filling a name with 1 to 8 random capital letters, setting or clearing a save entry's 0x80 flag, and finding the
+  280-byte sound record that a sound id points to.
+
+Checked:
+- The direct-call plugin hooked 19 destinations and made 20,000 random calls, each function at least 2,806 times.
+  The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`4c5200cd7e7f9e33`), with no
+  mismatch. A deliberate mistake in the sound record size changed only that function, and verify flagged only it.
+  Active swaps went from 1,824 to 1,831.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 7 reached).
