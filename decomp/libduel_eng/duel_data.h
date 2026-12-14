@@ -50,6 +50,14 @@ struct DuelUnknown3830Entry {
 constexpr uint32_t kDuelUnknown3830EntryStride = 2;
 static_assert(sizeof(DuelUnknown3830Entry) == kDuelUnknown3830EntryStride, "unknown 0x3830 entry layout");
 
+struct DuelPickStateHeader {
+    uint32_t unknown00;
+    int32_t kind;
+    uint32_t currentIndex;
+    uint32_t count;
+};
+static_assert(sizeof(DuelPickStateHeader) == 0x10, "duel pick-state header layout");
+
 /* Entries are linked by 16-bit indices; 0 is the end of the list. Only kinds 0..5 are considered by FindCardEffectEntry. */
 struct CardEffectEntry {
     uint16_t effectCode;     /* +0x00; kind 10+ stores packed source player/zone here */
@@ -94,6 +102,7 @@ constexpr uint32_t kPlayerDuelDeckBuffers = 0x09F77894;   /* 0x108-byte duel dec
 constexpr uint32_t kPlayerDuelDeckBufferStride = 0x108;
 constexpr uint32_t kDuelUnknown3830 = 0x09F7D51C;          /* halfword array; meaning not mapped */
 constexpr uint32_t kDuelList2Global = 0x09F790DC;         /* list2 state; contents not mapped */
+constexpr uint32_t kDuelPickStateHeader = 0x09F7906C;     /* kind at +4, current index at +8, count at +0x0C */
 constexpr uint32_t kChainRecords = 0x09F781E0;            /* start of the chain data, returned as an address */
 constexpr uint32_t kCardIdList = 0x09F7BC58;              /* 4-byte entries; low 13 bits of the first halfword are a card id */
 constexpr uint32_t kDuelRequestBuffer = 0x09F7E000;       /* command/request data shared with the duel networking path */
@@ -169,6 +178,7 @@ constexpr uint32_t FindHandIndexByUid = offsetOf(0x09F4A888);
 constexpr uint32_t CanPayCardCost = offsetOf(0x09F438D8);
 constexpr uint32_t IsDuelRequestFlagSet = offsetOf(0x09F62DD0);
 constexpr uint32_t GetDuelZoneCount = offsetOf(0x09F43664);
+constexpr uint32_t GetDuelPickLimit = offsetOf(0x09EB2A80);
 }
 
 }  // namespace duel_eng
