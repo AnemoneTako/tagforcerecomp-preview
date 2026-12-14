@@ -876,6 +876,9 @@ constexpr uint32_t ScenePassKind5 = off(0x08823DAC);
 constexpr uint32_t CardInGroup66 = off(0x0884E26C);
 constexpr uint32_t ListRemoveEntry = off(0x08833C24);
 constexpr uint32_t HandleModeSetup = off(0x0882BE30);
+/* batch 60 (chains43.cpp) */
+constexpr uint32_t EntryTripleGet = off(0x0883D9E4);
+constexpr uint32_t SlotsRelease4 = off(0x08863E30);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
