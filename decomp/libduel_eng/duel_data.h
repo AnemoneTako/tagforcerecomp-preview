@@ -112,6 +112,7 @@ static_assert(sizeof(DuelHostArguments) == 16, "duel host argument block layout"
 constexpr uint32_t kRecordLifePoints = 0x00;
 constexpr uint32_t kRecordHandCount = 0x0C, kRecordDeckCount = 0x10, kRecordGraveyardCount = 0x14;
 constexpr uint32_t kRecordExtraDeckCount = 0x18, kRecordCount1C = 0x1C;   /* 0x1C is probably the banished count */
+constexpr uint32_t kZoneHand = 0x0B, kZoneExtraDeck = 0x0C, kZoneDeck = 0x0D, kZoneGraveyard = 0x0E, kZoneF = 0x0F;
 constexpr uint32_t kRecordDeckUidEntriesOffset = 0x3A0;
 struct DuelDeckUidEntry {
     uint8_t unknown00;
@@ -167,6 +168,7 @@ constexpr uint32_t FindZoneFIndexByUid = offsetOf(0x09F4A814);
 constexpr uint32_t FindHandIndexByUid = offsetOf(0x09F4A888);
 constexpr uint32_t CanPayCardCost = offsetOf(0x09F438D8);
 constexpr uint32_t IsDuelRequestFlagSet = offsetOf(0x09F62DD0);
+constexpr uint32_t GetDuelZoneCount = offsetOf(0x09F43664);
 }
 
 }  // namespace duel_eng
