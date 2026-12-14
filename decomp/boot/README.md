@@ -52,6 +52,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-fifth call chain set: giving sound channels to a record, a sound's state flags, composing a 4x4 matrix, refreshing the peer list, copying a directory entry's name | [chains25.cpp](chains25.cpp), [small.h](small.h) | 5 |
 | Twenty-sixth call chain set: draining the command list, setting a scroll position, starting a card pick, stopping sounds by range, unlinking a movie chunk | [chains26.cpp](chains26.cpp), [small.h](small.h) | 5 |
 | Twenty-seventh call chain set: submitting an audio buffer, opening a card pick, resetting a voice slot, a fixed list check, opening a file with a fixed extension | [chains27.cpp](chains27.cpp), [small.h](small.h) | 5 |
+| Twenty-eighth call chain set: running a screen effect, stepping a stream chunk, finding a pick entry, binding a texture file, sending a command mode | [chains28.cpp](chains28.cpp), [small.h](small.h) | 5 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -917,3 +918,17 @@ Checked:
   1,887 to 1,892.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 5 reached in play).
+
+## Twenty-eighth call chain set ([chains28.cpp](chains28.cpp), [small.h](small.h))
+
+- Running a screen effect (kind 5 only), and moving a stream on to its next chunk while dropping old links to it.
+- Finding an entry in the card pick's sorted table, and opening a picture file to make it the current texture.
+- Adding a one-word mode command to a command list.
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,922 times.
+  The hash was the same with the swaps on and skipped (`d2ade13e1daa01c5`). A deliberate mistake in the pick entry
+  search was flagged by verify (the function is pure) for that function only, 1,702 times. Active swaps went from
+  1,892 to 1,897.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (none of the 5 is reached in that replay, so the direct calls are the proof).

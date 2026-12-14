@@ -805,6 +805,12 @@ constexpr uint32_t CardPickOpen = off(0x088578AC);
 constexpr uint32_t VoiceSlotReset = off(0x0886191C);
 constexpr uint32_t FixedListHas = off(0x08840884);
 constexpr uint32_t FileOpenWithExt = off(0x08833DF8);
+/* batch 45 (chains28.cpp) */
+constexpr uint32_t ScreenEffectRun = off(0x08823F4C);
+constexpr uint32_t StreamChunkNext = off(0x08852260);
+constexpr uint32_t PickEntryFind = off(0x08859EB0);
+constexpr uint32_t TextureFileBind = off(0x08828E70);
+constexpr uint32_t CommandModeSend = off(0x08839B00);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
