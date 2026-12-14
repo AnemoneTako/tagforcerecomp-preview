@@ -868,6 +868,10 @@ constexpr uint32_t ExpAddLevelUp = off(0x0883D7E4);
 constexpr uint32_t CardInSpecialSet = off(0x0884C584);
 constexpr uint32_t GpuVertsCopyMoved = off(0x08856144);
 constexpr uint32_t RecordTableCopy = off(0x088677D8);
+/* batch 58 (chains41.cpp) */
+constexpr uint32_t CardInGroup65 = off(0x0884CB00);
+constexpr uint32_t CardNotInGroup67 = off(0x0884DDDC);
+constexpr uint32_t ScenePassKind5 = off(0x08823DAC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
