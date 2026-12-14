@@ -45,6 +45,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Eighteenth call chain set: two packed graphics commands, a screen mode check, a file table search, swapping a stream limit, writing a 16-bit text character | [chains18.cpp](chains18.cpp), [small.h](small.h) | 6 |
 | Nineteenth call chain set: three six-card checks, removing an item from a linked list, adding to a capped save value, a kind 5 effect run, a card's save word address | [chains19.cpp](chains19.cpp), [small.h](small.h) | 7 |
 | Twentieth call chain set: a six-card check, a sound cue's remaining length, an 8-bit text reader, an effect handle, a card pick mark, a raw stream write, a music channel release | [chains20.cpp](chains20.cpp), [small.h](small.h) | 7 |
+| Twenty-first call chain set: pushing a script thread record, reading a movie chunk, a card icon check, copying profile texts, counting text lines, sorting values, a growing sum | [chains21.cpp](chains21.cpp), [small.h](small.h) | 7 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -796,3 +797,23 @@ Checked:
   Active swaps went from 1,844 to 1,851.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (`StreamWriteRaw` and `TextNextChar16` reached).
+
+## Twenty-first call chain set ([chains21.cpp](chains21.cpp), [small.h](small.h))
+
+- Pushing a script thread record (three words; the index is read again after each store, as the original does).
+- Reading the next part of a movie: up to 2048 bytes at once, or posting a 2048-byte read that calls back into the
+  small reader (0x088520AC) when it is done.
+- A card icon check (1 for icons 2 and 3, 0 for icon 0, otherwise a further check), and copying texts 12 to 15 into
+  the profile.
+- Counting the lines of a text up to the first empty one, sorting 16-bit values from largest to smallest, and a sum
+  of n terms that start at 7 and each grow by a seventh.
+
+Checked:
+- The direct-call plugin hooked 26 destinations and made 20,000 random calls, each function at least 2,796 times.
+  The hash was the same with the swaps on and skipped (`8313fa806a1fa3d9`). A deliberate mistake in the growing sum
+  changed only that function. `TF_DECOMP_VERIFY` only checks swaps marked pure or with listed memory: the growing
+  sum is now marked pure, and verify flagged the mistake there (2,220 times) and nothing in the correct build.
+  Active swaps went from 1,851 to 1,858.
+- The first full replay stopped at the first movie read: the callback address was written as 0x088540AC (the direct
+  test hooks the read, so it could not see this). With 0x088520AC the replay gave 15 of 15 identical screenshots with
+  the swaps on and skipped, and a long verify replay was clean (`MovieReadChunk` and `ProfileTextsCopy` reached).
