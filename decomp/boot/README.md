@@ -50,6 +50,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-third call chain set: making a sound id, drawing a label by kind, seeking a movie frame, swapping two blocks, resetting card flags, a record field address, a sound range index | [chains23.cpp](chains23.cpp), [small.h](small.h) | 7 |
 | Twenty-fourth call chain set: graphics commands 0x54 to 0x57, finding a rank, setting a table slot, finding an address in a list, drawing a scaled rectangle, a count tier, a sorted search | [chains24.cpp](chains24.cpp), [small.h](small.h) | 7 |
 | Twenty-fifth call chain set: giving sound channels to a record, a sound's state flags, composing a 4x4 matrix, refreshing the peer list, copying a directory entry's name | [chains25.cpp](chains25.cpp), [small.h](small.h) | 5 |
+| Twenty-sixth call chain set: draining the command list, setting a scroll position, starting a card pick, stopping sounds by range, unlinking a movie chunk | [chains26.cpp](chains26.cpp), [small.h](small.h) | 5 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -885,3 +886,18 @@ Checked:
   entries changed the hash. None of these five are pure, so the verify run has nothing to compare here. Active swaps
   went from 1,877 to 1,882.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped (4 of the 5 reached in play).
+
+## Twenty-sixth call chain set ([chains26.cpp](chains26.cpp), [small.h](small.h))
+
+- Draining the graphics command list (clearing each command's mark and copying the commands out).
+- Setting a list's cursor and scroll offset, and starting a card pick (keeping three values and copying the picked
+  card's 8-byte info).
+- Stopping every playing sound in a given range, and unlinking a movie's current chunk (moving to the next one or
+  clearing the "reading" bit).
+
+Checked:
+- The direct-call plugin hooked 22 destinations and made 20,000 random calls, each function at least 3,959 times.
+  The hash was the same with the swaps on and skipped (`553249fc1df59377`). A deliberate mistake in the scroll
+  position changed only that function. None of these five are pure, so the verify run has nothing to compare here.
+  Active swaps went from 1,882 to 1,887.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped (1 of the 5 reached in play).
