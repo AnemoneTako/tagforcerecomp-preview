@@ -46,7 +46,7 @@ void divideU(SwapCtx &x, uint32_t n, uint32_t d) {
 const uint32_t tGpuSend = off(0x08834A14), tModeRead = off(0x088680EC), tModeSet = off(0x088669D8),
                tSearch = off(0x0880A694);
 const uint32_t kScreenKind = 0x08E26F38, kScreenSet = 0x08E26FDC, kFileTableStart = 0x08901C78,
-               kFileTableEnd = 0x08901C7C, kFileCompare = 0x0882F2CC, kBadChar = 0x088F7F68;
+               kFileTableEnd = 0x08901C7C, kFileCompare = 0x0882F2CC, kBadChar = 0x088F8058;
 
 /* a stack frame of `size` bytes keeping ra and the listed (register, slot) pairs */
 void push(SwapCtx &x, uint32_t size, uint32_t raSlot, std::initializer_list<std::pair<int, uint32_t>> regs) {

@@ -44,6 +44,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Seventeenth call chain set: two effect commands, reading and resetting a file header's size, random capital letters, a save entry flag, finding a sound by its id | [chains17.cpp](chains17.cpp), [small.h](small.h) | 7 |
 | Eighteenth call chain set: two packed graphics commands, a screen mode check, a file table search, swapping a stream limit, writing a 16-bit text character | [chains18.cpp](chains18.cpp), [small.h](small.h) | 6 |
 | Nineteenth call chain set: three six-card checks, removing an item from a linked list, adding to a capped save value, a kind 5 effect run, a card's save word address | [chains19.cpp](chains19.cpp), [small.h](small.h) | 7 |
+| Twentieth call chain set: a six-card check, a sound cue's remaining length, an 8-bit text reader, an effect handle, a card pick mark, a raw stream write, a music channel release | [chains20.cpp](chains20.cpp), [small.h](small.h) | 7 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -772,3 +773,26 @@ Checked:
   Active swaps went from 1,837 to 1,844.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (1 of the 7 reached).
+
+## Twentieth call chain set ([chains20.cpp](chains20.cpp), [small.h](small.h))
+
+- A check that answers 1 for six particular card ids, and how much of a playing sound cue (kinds 3 and 4) is left.
+- Reading one character of 8-bit (UTF-8) text, with the replacement character for a bad first byte.
+- Opening (kind 5) and closing (kind 6) the kept effect handle, and marking the picked card when it has save bit 3
+  and a count of at least 2.
+- Writing bytes straight to a C library stream's file (an append stream seeks to the end first), and releasing a
+  music channel (stopping its music if it still plays).
+
+Fix in this batch: `TextNextChar16` (batch 32, [chains15.cpp](chains15.cpp)) and `TextPutChar16` (batch 35,
+[chains18.cpp](chains18.cpp)) read the replacement character from 0x088F7F68; the original reads it from 0x088F8058.
+Both addresses held the same value in the earlier tests, so they matched. The test now fills both addresses with
+different values and puts the old address back into a test build: the hash changes at `TextNextChar16`.
+
+Checked:
+- The direct-call plugin hooked 27 destinations and made 20,000 random calls over the 7 new functions and the two
+  fixed text functions, each at least 2,183 times. The hash was the same with the swaps on, skipped and under
+  `TF_DECOMP_VERIFY` (`61861578aad5451b`), with no mismatch. A test build with a deliberate mistake in one card id
+  and the old address changed only those two functions, and verify flagged the card check.
+  Active swaps went from 1,844 to 1,851.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (`StreamWriteRaw` and `TextNextChar16` reached).

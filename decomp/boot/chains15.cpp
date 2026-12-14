@@ -49,7 +49,7 @@ const uint32_t tPanelAlloc = off(0x0883CC7C), tMemSet = off(0x0880E140), tPanelK
                tSoundBusy = off(0x08863228), tSoundSet = off(0x0884F094), tPoolAlloc = off(0x0880D554),
                tStrLen = off(0x08811324);
 const uint32_t kFrameMode = 0x08E26FC8, kFrameCountA = 0x08E2664C, kFrameCountB = 0x08E26648,
-               kFrameWant = 0x08E26FCE, kFrameTable = 0x08E26A12, kBadChar = 0x088F7F68;
+               kFrameWant = 0x08E26FCE, kFrameTable = 0x08E26A12, kBadChar = 0x088F8058;
 
 /* a stack frame of `size` bytes keeping ra and the listed (register, slot) pairs */
 void push(SwapCtx &x, uint32_t size, uint32_t raSlot, std::initializer_list<std::pair<int, uint32_t>> regs) {

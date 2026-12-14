@@ -749,6 +749,14 @@ constexpr uint32_t ListRemove = off(0x0885C1D4);
 constexpr uint32_t SaveEntryAddCapped = off(0x0883FE2C);
 constexpr uint32_t EffectKind5Run = off(0x08824ACC);
 constexpr uint32_t CardSaveWordAddress = off(0x0883DE3C);
+/* batch 37 (chains20.cpp) */
+constexpr uint32_t CardIsSixD = off(0x0884E660);
+constexpr uint32_t SoundCueRemaining = off(0x0885E098);
+constexpr uint32_t TextNextChar8 = off(0x08818F54);
+constexpr uint32_t EffectHandleOpenClose = off(0x08822F70);
+constexpr uint32_t CardPickMark = off(0x088588D8);
+constexpr uint32_t StreamWriteRaw = off(0x08810E9C);
+constexpr uint32_t MusicChannelRelease = off(0x08863750);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
