@@ -793,6 +793,12 @@ constexpr uint32_t SoundStateFlags = off(0x0885EBB0);
 constexpr uint32_t Matrix4Compose = off(0x0881DC60);
 constexpr uint32_t PeerListRefresh = off(0x08867960);
 constexpr uint32_t DirEntryNameCopy = off(0x088339AC);
+/* batch 43 (chains26.cpp) */
+constexpr uint32_t CommandListDrain = off(0x08834A74);
+constexpr uint32_t ScrollPositionSet = off(0x08849A10);
+constexpr uint32_t CardPickBegin = off(0x08858950);
+constexpr uint32_t SoundStopByRange = off(0x0885E810);
+constexpr uint32_t MovieUnlinkCurrent = off(0x088522F0);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

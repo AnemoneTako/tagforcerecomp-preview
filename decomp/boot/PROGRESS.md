@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 11, todo 1124, verified 973 (of 2108).
+Totals: done 11, todo 1119, verified 978 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -923,7 +923,7 @@ Totals: done 11, todo 1124, verified 973 (of 2108).
 | `0883491C` |  |  | todo |  |  |
 | `088349A8` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `08834A14` |  |  | todo |  |  |
-| `08834A74` |  |  | todo |  |  |
+| `08834A74` |  |  | verified | 43 chains26 | 20000 direct calls: same results with swaps on and skipped |
 | `08834B04` |  |  | todo |  |  |
 | `08834BC0` |  |  | todo |  |  |
 | `08834C6C` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1395,7 +1395,7 @@ Totals: done 11, todo 1124, verified 973 (of 2108).
 | `08848A14` | DrawWindowContent | window_content.cpp | verified | window path | captures matched with swaps on/off (earlier work) |
 | `088493CC` | UpdateWindow | window_update.cpp | verified | window path | captures matched with swaps on/off (earlier work) |
 | `088499D4` |  |  | verified | 20 chains3 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
-| `08849A10` |  |  | todo |  |  |
+| `08849A10` |  |  | verified | 43 chains26 | 20000 direct calls: same results with swaps on and skipped |
 | `08849A94` | BeginClose | window_update.cpp | verified | window path | captures matched with swaps on/off (earlier work) |
 | `08849AD8` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08849B0C` | DrawWindowButton | window_content.cpp | verified | window path | captures matched with swaps on/off (earlier work) |
@@ -1627,7 +1627,7 @@ Totals: done 11, todo 1124, verified 973 (of 2108).
 | `0885214C` |  |  | todo |  |  |
 | `08852260` |  |  | todo |  |  |
 | `088522E0` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
-| `088522F0` |  |  | todo |  |  |
+| `088522F0` |  |  | verified | 43 chains26 | 20000 direct calls: same results with swaps on and skipped |
 | `08852370` |  |  | verified | 40 chains23 | 20000 direct calls: same results with swaps on and skipped |
 | `088523F4` |  |  | todo |  |  |
 | `088524E4` |  |  | verified | 14 frames | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1722,7 +1722,7 @@ Totals: done 11, todo 1124, verified 973 (of 2108).
 | `08857954` |  |  | todo |  |  |
 | `08857CD4` |  |  | todo |  |  |
 | `088588D8` |  |  | verified | 37 chains20 | 20000 direct calls: same results with swaps on, skipped and under verify |
-| `08858950` |  |  | todo |  |  |
+| `08858950` |  |  | verified | 43 chains26 | 20000 direct calls: same results with swaps on and skipped |
 | `088589D8` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `088589EC` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08858A1C` |  |  | verified | 11 steps | 20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean |
@@ -1815,7 +1815,7 @@ Totals: done 11, todo 1124, verified 973 (of 2108).
 | `0885E554` |  |  | todo |  |  |
 | `0885E604` |  |  | verified | 28 chains11 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0885E668` |  |  | todo |  |  |
-| `0885E810` |  |  | todo |  |  |
+| `0885E810` |  |  | verified | 43 chains26 | 20000 direct calls: same results with swaps on and skipped |
 | `0885E8A4` |  |  | todo |  |  |
 | `0885E9C0` |  |  | verified | 33 chains16 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0885EA10` |  |  | verified | 42 chains25 | 20000 direct calls: same results with swaps on and skipped |
