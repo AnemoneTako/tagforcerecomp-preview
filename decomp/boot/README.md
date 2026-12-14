@@ -47,6 +47,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twentieth call chain set: a six-card check, a sound cue's remaining length, an 8-bit text reader, an effect handle, a card pick mark, a raw stream write, a music channel release | [chains20.cpp](chains20.cpp), [small.h](small.h) | 7 |
 | Twenty-first call chain set: pushing a script thread record, reading a movie chunk, a card icon check, copying profile texts, counting text lines, sorting values, a growing sum | [chains21.cpp](chains21.cpp), [small.h](small.h) | 7 |
 | Twenty-second call chain set: a 0xC9 graphics command, retrying a sound start, a card id from its code, a value hook, a sound record by id | [chains22.cpp](chains22.cpp), [small.h](small.h) | 5 |
+| Twenty-third call chain set: making a sound id, drawing a label by kind, seeking a movie frame, swapping two blocks, resetting card flags, a record field address, a sound range index | [chains23.cpp](chains23.cpp), [small.h](small.h) | 7 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -835,3 +836,20 @@ Checked:
   Active swaps went from 1,858 to 1,863.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (3 of the 5 reached).
+
+## Twenty-third call chain set ([chains23.cpp](chains23.cpp), [small.h](small.h))
+
+- Making a sound id (a serial plus flag bits for "out of range" and "busy"), and finding which sound range holds a
+  number in a sorted table.
+- Drawing a label in style 34 or 35 for kinds 13 and 14, and seeking a movie to a frame (posting a read of that
+  frame's data, or marking -1 while the movie closes).
+- Swapping two blocks through a temporary block, resetting the flags of every card (ids 4007 to 6957, then a fixed
+  list of 83 pairs), and the address of a field in a 396-byte record.
+
+Checked:
+- The direct-call plugin hooked 25 destinations and made 20,000 random calls, each function at least 2,787 times.
+  The hash was the same with the swaps on and skipped (`377afa00baa1334a`). A deliberate mistake in the sound
+  range index was flagged by verify (the function is pure) for that function only, 1,824 times. Active swaps went
+  from 1,863 to 1,870.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 7 reached in play).
