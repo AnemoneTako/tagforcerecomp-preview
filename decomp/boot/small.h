@@ -321,6 +321,42 @@ constexpr uint32_t GraphicsSlotMark = off(0x08837060);
 constexpr uint32_t MovieClearPending = off(0x08850900);
 constexpr uint32_t ModuleCopyArea = off(0x0885671C);
 constexpr uint32_t DoubleIsNan = off(0x08809B88);
+/* batch 17 (steps.cpp) */
+constexpr uint32_t WordBeforeEnd = off(0x0882F024);
+constexpr uint32_t EffectBlockData = off(0x0882F924);
+constexpr uint32_t NetGetPair = off(0x08867D2C);
+constexpr uint32_t FontSetBytePair = off(0x0884474C);
+constexpr uint32_t FontResetPointer = off(0x08848688);
+constexpr uint32_t CardTopListEntry = off(0x0884B648);
+constexpr uint32_t MovieReset = off(0x08850038);
+constexpr uint32_t DrawStoreFour = off(0x08839D68);
+constexpr uint32_t ScriptThreadWordA = off(0x0883C41C);
+constexpr uint32_t ScriptThreadWordB = off(0x0883C444);
+constexpr uint32_t DrawListPush = off(0x088391B0);
+constexpr uint32_t ScriptSetWait = off(0x0883C084);
+constexpr uint32_t Vec4Copy = off(0x0881B9C4);
+constexpr uint32_t QuatCopy = off(0x0881E524);
+constexpr uint32_t Vec4IsZero = off(0x0881B750);
+constexpr uint32_t QuatIsZero = off(0x0881D718);
+constexpr uint32_t Vec3Abs = off(0x0881AD48);
+constexpr uint32_t SaveConfigByte = off(0x0883F274);
+constexpr uint32_t SaveConfigByteB = off(0x088630F4);
+constexpr uint32_t SaveCurrentDeckGet = off(0x0883F970);
+constexpr uint32_t SaveDeckName = off(0x0883FF78);
+constexpr uint32_t SaveFlagSet = off(0x0883D11C);
+constexpr uint32_t SaveWordAt88 = off(0x0883D908);
+constexpr uint32_t SaveTextArea = off(0x0883E3B4);
+constexpr uint32_t SaveWordHigh = off(0x0883F844);
+constexpr uint32_t SaveCopyIn28 = off(0x0883D714);
+constexpr uint32_t SaveCopyOutA = off(0x0883E588);
+constexpr uint32_t SaveCopyInA = off(0x0883E5BC);
+constexpr uint32_t SaveCopyOutB = off(0x0883EE3C);
+constexpr uint32_t SaveCopyInB = off(0x0883EE70);
+constexpr uint32_t SaveDecksCopyOut = off(0x0883E554);
+constexpr uint32_t SaveDecksClear = off(0x0883E5F0);
+constexpr uint32_t SoundMuteOn = off(0x088631E4);
+constexpr uint32_t SoundMuteOff = off(0x08863204);
+constexpr uint32_t Vec2PairZero = off(0x0881B994);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -416,4 +452,13 @@ constexpr uint32_t kPadRepeat = 0x08903DB0;        /* the pad repeat bytes (two 
 constexpr uint32_t kScriptCallbacks = 0x08903F7C;  /* the three script callbacks */
 /* batch 16 (fields2.cpp) */
 constexpr uint32_t kGraphicsSlots = 0x08903940;    /* four graphics slot marks; kMatrixMode picks the one to mark */
+/* batch 17 (steps.cpp) */
+constexpr uint32_t kNetPairA = 0x08E2664C;         /* two network words handed out together (first) */
+constexpr uint32_t kNetPairB = 0x08E26648;         /* (second) */
+constexpr uint32_t kMovieWordA = 0x08BEF79C;       /* two movie words cleared on reset */
+constexpr uint32_t kMovieWordB = 0x08BEF798;
+constexpr uint32_t kDrawFour = 0x08903F28;         /* four drawing values stored together */
+constexpr uint32_t kScriptThreadTable = 0x08903F9C; /* script thread records, 12 bytes each */
+constexpr uint32_t kScriptThreadIndex = 0x08903FFC; /* the current script thread's index */
+constexpr uint32_t kDrawListSlots = 0x08903E94;    /* draw list starts, one word per layer */
 }  // namespace boot

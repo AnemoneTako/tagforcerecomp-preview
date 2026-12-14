@@ -1,153 +1,244 @@
-/* BOOT swaps: more short functions: sound commands for fixed sound groups, network settings, small decimal-number helpers,
- * the draw clear values and a few comparisons (see small.h, README.md). Each leaves r2/r3 (and the float registers) as the game's
- * code does. */
+/* BOOT swaps: small steps of the save data (parts, copies in and out), vectors, drawing and script tables, the font,
+ * the movie and sound mute (see small.h, README.md). */
 #include "small.h"
-#include "../../runtime/core/psp_rt.h"
 
 #define MODULE "BOOT"
 using namespace boot;
 
 namespace {
-void regions_word(uint32_t addr, Regions &out) { out.push_back({addr, 4}); }
-void regions_first(SwapCtx &x, Regions &out) { out.push_back({x.arg(0), 8}); }
-void regions_second(SwapCtx &x, Regions &out) { out.push_back({x.arg(1), 8}); }
 uint32_t A(SwapCtx &x, int i) { return x.arg(i); }
-/* passes the call on to another BOOT function with these eight arguments */
-void pass(SwapCtx &x, uint32_t target, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3) {
-    x.callLocal(target, a0, a1, a2, a3, A(x, 4), A(x, 5), A(x, 6), A(x, 7));
+uint32_t &W(SwapCtx &x, uint32_t address) { return x.at<uint32_t>(address); }
+uint32_t R(SwapCtx &x, int n) { return x.c->r[n]; }
+uint8_t B(SwapCtx &x, uint32_t address) { return x.at<uint8_t>(address); }
+const uint32_t kMemCopy = off(0x0880DD1C), kMemSet = off(0x0880E140), kSoundVolume = off(0x0885EF38);
+
+/* The game's 16-byte stack frame: the return address at raSlot and (when keep >= 0) r16 at keepSlot, holding the first
+ * argument across the call as the game does. Calls target with a0..a3 and answers its r2. */
+uint32_t framed(SwapCtx &x, uint32_t raSlot, int keepSlot, uint32_t target, uint32_t a0, uint32_t a1 = 0, uint32_t a2 = 0,
+                bool passRest = true) {
+    x.c->r[29] -= 16; W(x, x.c->r[29] + raSlot) = x.c->r[31];
+    uint32_t keep = 0;
+    if (keepSlot >= 0) { keep = x.c->r[16]; W(x, x.c->r[29] + keepSlot) = keep; x.c->r[16] = A(x, 0); }
+    if (passRest) x.callLocal(target, a0, R(x, 5), R(x, 6), R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+    else x.callLocal(target, a0, a1, a2, R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+    x.c->r[31] = W(x, x.c->r[29] + raSlot);
+    if (keepSlot >= 0) x.c->r[16] = W(x, x.c->r[29] + keepSlot);
+    x.c->r[29] += 16;
+    return x.c->r[2];
 }
 }  // namespace
 
 #define REG(Name, pure, regions) static SwapReg reg_##Name({"BOOT." #Name, MODULE, fn::Name, swap_##Name, pure, regions});
-/* the word at a fixed address (r2) */
-#define GET(Name, address)                                                                                               \
-    static void swap_##Name(SwapCtx &x) { x.ret(x.at<uint32_t>(address)); }                                              \
+#define BYTES(base, n) [](SwapCtx &x, Regions &out) { out.push_back({(base), (n)}); }
+
+/* --- leaf steps --- */
+/* 0882F024 (start, length): the little-endian word made of the 4 bytes just before start + length */
+static void swap_WordBeforeEnd(SwapCtx &x) {
+    const uint32_t end = A(x, 0) + A(x, 1);
+    const uint32_t b0 = B(x, end - 4), b1 = B(x, end - 3), b2 = B(x, end - 2), b3 = B(x, end - 1);
+    x.c->r[5] = b1; x.c->r[4] = b2; x.c->r[3] = b3;
+    x.ret(b0 | b1 << 8 | b2 << 16 | b3 << 24);
+}
+REG(WordBeforeEnd, true, nullptr)
+/* 0882F924 (block): its data pointer (+56), or, when that is 0, the block plus its offset at +24 */
+static void swap_EffectBlockData(SwapCtx &x) {
+    const uint32_t block = A(x, 0), data = W(x, block + 56);
+    x.c->r[3] = block + 16;
+    x.ret(data != 0 ? data : block + W(x, block + 24));
+}
+REG(EffectBlockData, true, nullptr)
+/* 08867D2C (out a, out b): hands out the two network pair words */
+static void swap_NetGetPair(SwapCtx &x) {
+    const uint32_t outA = A(x, 0), outB = A(x, 1);
+    x.c->r[6] = W(x, kNetPairA); W(x, outA) = x.c->r[6];
+    x.c->r[3] = W(x, kNetPairB); W(x, outB) = x.c->r[3];
+}
+REG(NetGetPair, false, [](SwapCtx &x, Regions &out) { out.push_back({x.arg(0), 4}); out.push_back({x.arg(1), 4}); })
+/* 0884474C (a, b): stores two bytes of the font settings (+0x50C2A, +0x50C2B) */
+static void swap_FontSetBytePair(SwapCtx &x) {
+    const uint32_t a = A(x, 0), b = A(x, 1), font = W(x, kFont);
+    x.c->r[7] = font; x.c->r[6] = x.c->r[3] = font + 0x50000;
+    x.at<uint8_t>(font + 0x50C2A) = (uint8_t)a; x.at<uint8_t>(font + 0x50C2B) = (uint8_t)b;
+}
+REG(FontSetBytePair, false, BYTES(x.at<uint32_t>(kFont) + 0x50C2A, 2))
+/* 08848688: points the font's write pointer (+0x50C10) back at its buffer (+0x20C10) */
+static void swap_FontResetPointer(SwapCtx &x) {
+    const uint32_t font = W(x, kFont);
+    x.c->r[5] = font; x.c->r[1] = 0x20C10; x.c->r[4] = font + 0x20C10; x.c->r[3] = font + 0x50000;
+    W(x, font + 0x50C10) = font + 0x20C10;
+}
+REG(FontResetPointer, false, BYTES(x.at<uint32_t>(kFont) + 0x50C10, 4))
+/* 0884B648 (n): entry n of the card list block's offset table (+28), made absolute with its base (+32) */
+static void swap_CardTopListEntry(SwapCtx &x) {
+    const uint32_t list = W(x, kCardTopList), n4 = A(x, 0) << 2;
+    x.c->r[4] = n4; x.c->r[3] = W(x, list + 32);
+    x.ret(x.c->r[3] + W(x, W(x, list + 28) + n4));
+}
+REG(CardTopListEntry, true, nullptr)
+/* 08850038 (object): clears the two movie words and the object's three words at +12..+20; answers 0 */
+static void swap_MovieReset(SwapCtx &x) {
+    const uint32_t obj = A(x, 0);
+    W(x, kMovieWordA) = 0; W(x, kMovieWordB) = 0; W(x, obj + 12) = 0; W(x, obj + 16) = 0; W(x, obj + 20) = 0;
+    x.ret(0);
+}
+REG(MovieReset, false, [](SwapCtx &x, Regions &out) { out.push_back({kMovieWordB, 8}); out.push_back({x.arg(0) + 12, 12}); })
+/* 08839D68 (r4, a, b, c, d): stores the four drawing values; answers r4 */
+static void swap_DrawStoreFour(SwapCtx &x) {
+    const uint32_t first = A(x, 0);
+    for (int i = 0; i < 4; i++) W(x, kDrawFour + 4 * i) = A(x, 1 + i);
+    x.c->r[3] = 0x08900000; x.ret(first);
+}
+REG(DrawStoreFour, false, BYTES(kDrawFour, 16))
+/* 0883C41C / 0883C444: word 0 or 1 of the current script thread's record */
+#define THREADWORD(Name, offset)                                                                                         \
+    static void swap_##Name(SwapCtx &x) {                                                                                \
+        const uint32_t n = W(x, kScriptThreadIndex);                                                                     \
+        x.c->r[4] = n; x.c->r[3] = n * 12; x.ret(W(x, kScriptThreadTable + (offset) + n * 12));                          \
+    }                                                                                                                    \
     REG(Name, true, nullptr)
-/* stores the first argument at a fixed address; r3 keeps the address's upper half as the game's code loads it (rounded up when the lower half is negative) */
-#define SET(Name, address)                                                                                               \
-    static void swap_##Name(SwapCtx &x) { x.c->r[3] = ((address) + 0x8000u) & 0xFFFF0000u; x.at<uint32_t>(address) = x.arg(0); } \
-    REG(Name, false, [](SwapCtx &, Regions &out) { regions_word(address, out); })
-
-/* 088048E0 (file, status): the C library's "file status": marks every file as a character device (8192 at +4); answers 0 */
-static void swap_FileStatus(SwapCtx &x) { x.c->r[3] = 8192; x.at<uint32_t>(x.arg(1) + 4) = 8192; x.ret(0); }
-REG(FileStatus, false, regions_second)
-
-/* 08819C18 (a float): rounds it up to a whole number (also left in f1) */
-static void swap_FloatCeilToInt(SwapCtx &x) { x.c->f[1].i = f2i_(x.c->f[12].f, 2); x.ret(x.c->f[1].u); }
-REG(FloatCeilToInt, true, nullptr)
-
-/* 0881A590 (vector, x, y): sets a 2D vector from f12 and f13; answers the vector */
-static void swap_Vec2Set(SwapCtx &x) { x.at<uint32_t>(x.arg(0)) = x.c->f[12].u; x.at<uint32_t>(x.arg(0) + 4) = x.c->f[13].u; x.ret(x.arg(0)); }
-REG(Vec2Set, false, regions_first)
-/* 0881A5B8 (vector): sets a 2D vector to zero; answers the vector */
-static void swap_Vec2Zero(SwapCtx &x) { x.at<uint32_t>(x.arg(0)) = 0; x.at<uint32_t>(x.arg(0) + 4) = 0; x.ret(x.arg(0)); }
-REG(Vec2Zero, false, regions_first)
-/* 0881A914 / 0881BB64 (vector or 2x2 matrix): the sum of its two parts (x + y) or of its diagonal (+0 and +12), in f0 */
-static void swap_Vec2Sum(SwapCtx &x) {
-    x.c->f[3].u = x.at<uint32_t>(x.arg(0) + 4); x.c->f[2].u = x.at<uint32_t>(x.arg(0)); x.c->f[0].f = x.c->f[2].f + x.c->f[3].f;
+THREADWORD(ScriptThreadWordA, 0)
+THREADWORD(ScriptThreadWordB, 4)
+/* 088391B0 (start): clears the draw list flag and stores start for the current layer; answers 1 */
+static void swap_DrawListPush(SwapCtx &x) {
+    const uint32_t start = A(x, 0);
+    W(x, kDrawListFlag) = 0;
+    x.c->r[5] = W(x, kDrawListLayer) << 2; x.c->r[3] = kDrawListSlots + x.c->r[5];
+    W(x, x.c->r[3]) = start; x.ret(1);
 }
-REG(Vec2Sum, true, nullptr)
-static void swap_Mat2Trace(SwapCtx &x) {
-    x.c->f[3].u = x.at<uint32_t>(x.arg(0) + 12); x.c->f[2].u = x.at<uint32_t>(x.arg(0)); x.c->f[0].f = x.c->f[2].f + x.c->f[3].f;
+REG(DrawListPush, false, [](SwapCtx &x, Regions &out) {
+    out.push_back({kDrawListFlag, 4}); out.push_back({kDrawListSlots + (x.at<uint32_t>(kDrawListLayer) << 2), 4}); })
+/* 0883C084 (thread, wait): stores a positive wait at +80; answers whether it did */
+static void swap_ScriptSetWait(SwapCtx &x) {
+    const uint32_t thread = A(x, 0), wait = A(x, 1);
+    if ((int32_t)wait > 0) { W(x, thread + 80) = wait; x.ret(1); } else x.ret(0);
 }
-REG(Mat2Trace, true, nullptr)
+REG(ScriptSetWait, false, BYTES(x.arg(0) + 80, 4))
 
-/* 08829A7C / 08829A8C: asks the effect system to remove all effects / to pause (stores 1; r4 is left at 1 too) */
-static void swap_EffectSetKill(SwapCtx &x) { x.c->r[4] = 1; x.c->r[3] = 0x08900000; x.at<uint32_t>(kEffectKill) = 1; }
-REG(EffectSetKill, false, [](SwapCtx &, Regions &out) { regions_word(kEffectKill, out); })
-static void swap_EffectSetHold(SwapCtx &x) { x.c->r[4] = 1; x.c->r[3] = 0x08900000; x.at<uint32_t>(kEffectHold) = 1; }
-REG(EffectSetHold, false, [](SwapCtx &, Regions &out) { regions_word(kEffectHold, out); })
-
-/* 0882AA68 (a, b): compares two effect commands by their first words (a - b, for sorting) */
-static void swap_EffectCompare(SwapCtx &x) {
-    x.c->r[3] = x.at<uint32_t>(x.arg(0)); x.ret(x.c->r[3] - x.at<uint32_t>(x.arg(1)));
+/* --- vectors --- */
+/* 0881B9C4 / 0881E524 (to, from): copies four words; answers to */
+#define COPY4(Name)                                                                                                      \
+    static void swap_##Name(SwapCtx &x) {                                                                                \
+        const uint32_t to = A(x, 0), from = A(x, 1);                                                                     \
+        x.c->r[7] = W(x, from); x.c->r[2] = to; W(x, to) = x.c->r[7];                                                    \
+        x.c->r[6] = W(x, from + 4); W(x, to + 4) = x.c->r[6];                                                            \
+        x.c->r[3] = W(x, from + 8); W(x, to + 8) = x.c->r[3];                                                            \
+        x.c->r[6] = W(x, from + 12); W(x, to + 12) = x.c->r[6];                                                          \
+    }                                                                                                                    \
+    REG(Name, false, BYTES(x.arg(0), 16))
+COPY4(Vec4Copy)
+COPY4(QuatCopy)
+/* 0881B750 / 0881D718 (v): 1 when all four float words are zero (the sign of a zero ignored) */
+#define ISZERO4(Name)                                                                                                    \
+    static void swap_##Name(SwapCtx &x) {                                                                                \
+        const uint32_t v = A(x, 0), w0 = W(x, v), w1 = W(x, v + 4), w2 = W(x, v + 8), w3 = W(x, v + 12);                 \
+        x.c->r[5] = w0; x.c->r[8] = w2; x.c->r[7] = w3; x.c->r[6] = w0 | w1; x.c->r[4] = w0 | w1 | w2;                   \
+        x.c->r[3] = (w0 | w1 | w2 | w3) & 0x7FFFFFFF; x.ret(x.c->r[3] == 0);                                             \
+    }                                                                                                                    \
+    REG(Name, true, nullptr)
+ISZERO4(Vec4IsZero)
+ISZERO4(QuatIsZero)
+/* 0881AD48 (to, from): the 3D vector with every sign cleared; answers to */
+static void swap_Vec3Abs(SwapCtx &x) {
+    const uint32_t to = A(x, 0), from = A(x, 1);
+    x.c->r[2] = to;
+    x.c->r[3] = W(x, from) & 0x7FFFFFFF; W(x, to) = x.c->r[3];
+    x.c->r[6] = W(x, from + 4) & 0x7FFFFFFF; W(x, to + 4) = x.c->r[6];
+    x.c->r[3] = W(x, from + 8) & 0x7FFFFFFF; W(x, to + 8) = x.c->r[3];
 }
-REG(EffectCompare, true, nullptr)
-/* 0884A7E0 (a, b): compares two halfwords (a - b, for sorting) */
-static void swap_CompareHalfwords(SwapCtx &x) {
-    x.c->r[3] = x.at<uint16_t>(x.arg(0)); x.ret(x.c->r[3] - x.at<uint16_t>(x.arg(1)));
+REG(Vec3Abs, false, BYTES(x.arg(0), 12))
+/* 0881B994 (v): zeroes two 2D vectors in a row; answers v */
+static void swap_Vec2PairZero(SwapCtx &x) {
+    const uint32_t v = A(x, 0);
+    x.c->r[29] -= 16; W(x, x.c->r[29]) = x.c->r[16]; W(x, x.c->r[29] + 4) = x.c->r[31]; x.c->r[16] = v;
+    x.callLocal(fn::Vec2Zero, v, R(x, 5), R(x, 6), R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+    x.callLocal(fn::Vec2Zero, v + 8, R(x, 5), R(x, 6), R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+    x.c->r[2] = v;
+    x.c->r[31] = W(x, x.c->r[29] + 4); x.c->r[16] = W(x, x.c->r[29]); x.c->r[29] += 16;
 }
-REG(CompareHalfwords, true, nullptr)
+REG(Vec2PairZero, false, nullptr)
 
-/* 0882AC88: loads the current camera's view (the camera + 64): passes on to 088365CC */
-static void swap_CameraLoadView(SwapCtx &x) {
-    x.c->r[2] = x.at<uint32_t>(kCamera);
-    pass(x, off(0x088365CC), x.c->r[2] + 64, A(x, 1), A(x, 2), A(x, 3));
+/* --- save data --- */
+/* 0883F274 / 088630F4 (n): settings byte 3 + n */
+#define CONFIGBYTE(Name)                                                                                                 \
+    static void swap_##Name(SwapCtx &x) { const uint32_t n = A(x, 0); x.ret(B(x, framed(x, 12, 8, fn::SaveConfig, n) + n + 3)); } \
+    REG(Name, false, nullptr)
+CONFIGBYTE(SaveConfigByte)
+CONFIGBYTE(SaveConfigByteB)
+/* 0883F970 (out): copies the current deck number (a halfword) to out */
+static void swap_SaveCurrentDeckGet(SwapCtx &x) {
+    const uint32_t out = A(x, 0);
+    const uint32_t at = framed(x, 12, 8, fn::SaveCurrentDeck, out);
+    x.c->r[3] = (uint32_t)(int32_t)x.at<int16_t>(at); x.at<uint16_t>(out) = (uint16_t)x.c->r[3];
 }
-REG(CameraLoadView, false, nullptr)
-
-/* 0883B92C / 0883B93C / 0883B94C (a, value): store the colour, stencil or depth the screen is cleared to; answer the first argument */
-#define CLEAR(Name, address)                                                                                             \
-    static void swap_##Name(SwapCtx &x) { x.c->r[3] = 0x08900000; x.ret(x.arg(0)); x.at<uint32_t>(address) = x.arg(1); } \
-    REG(Name, false, [](SwapCtx &, Regions &out) { regions_word(address, out); })
-CLEAR(DrawSetClearColor, kClearColor)
-CLEAR(DrawSetClearStencil, kClearStencil)
-CLEAR(DrawSetClearDepth, kClearDepth)
-
-/* 0883CC88 (mask): which of these system flag bits are set */
-static void swap_SystemFlagsTest(SwapCtx &x) { x.ret(x.at<uint32_t>(kSystemFlags) & x.arg(0)); }
-REG(SystemFlagsTest, true, nullptr)
-
-/* 0884B424: marks the card database as loaded (r2 left at 1) */
-static void swap_CardDataSetLoaded(SwapCtx &x) { x.ret(1); x.c->r[3] = 0x08BF0000; x.at<uint32_t>(kCardDataLoaded) = 1; }
-REG(CardDataSetLoaded, false, [](SwapCtx &, Regions &out) { regions_word(kCardDataLoaded, out); })
-
-/* 08858A1C (layer): stores the card information screen's layer (a halfword) */
-static void swap_CardInfoSetLayer(SwapCtx &x) { x.c->r[3] = 0x08BF0000; x.at<uint16_t>(kCardInfoLayer) = (uint16_t)x.arg(0); }
-REG(CardInfoSetLayer, false, [](SwapCtx &, Regions &out) { out.push_back({kCardInfoLayer, 2}); })
-
-/* 0885C8D4 (a, b): starts the sound thread: passes on to 0885C370 with 16 and 111 */
-static void swap_SoundThreadStart(SwapCtx &x) { pass(x, off(0x0885C370), A(x, 0), A(x, 1), 16, 111); }
-REG(SoundThreadStart, false, nullptr)
-/* 08863254 / 08863260: switch sound group FEFB / FEFA on (passes on to 0885F8D8 with the group and 1) */
-static void swap_SoundGroupFefbOn(SwapCtx &x) { pass(x, off(0x0885F8D8), 0xFFFFFEFB, 1, A(x, 2), A(x, 3)); }
-REG(SoundGroupFefbOn, false, nullptr)
-static void swap_SoundGroupFefaOn(SwapCtx &x) { pass(x, off(0x0885F8D8), 0xFFFFFEFA, 1, A(x, 2), A(x, 3)); }
-REG(SoundGroupFefaOn, false, nullptr)
-/* 08863294 (effect): plays a sound effect with no position (passes on to 0885E0F0 with two zeros) */
-static void swap_EffectPlay(SwapCtx &x) { pass(x, off(0x0885E0F0), A(x, 0), 0, 0, A(x, 3)); }
-REG(EffectPlay, false, nullptr)
-/* sound group FEFB: a command to 0885E8A4 with 0, or with the value given */
-static void swap_SoundGroupFefbZero(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEFB, 0, A(x, 2), A(x, 3)); }
-REG(SoundGroupFefbZero, false, nullptr)
-static void swap_SoundGroupFefb(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEFB, A(x, 0), A(x, 2), A(x, 3)); }
-REG(SoundGroupFefb, false, nullptr)
-/* sound group FEFA: a command to 0885E8A4 with 0, or with the value given */
-static void swap_SoundGroupFefaZero(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEFA, 0, A(x, 2), A(x, 3)); }
-REG(SoundGroupFefaZero, false, nullptr)
-static void swap_SoundGroupFefa(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEFA, A(x, 0), A(x, 2), A(x, 3)); }
-REG(SoundGroupFefa, false, nullptr)
-/* sound group FEF7: a command to 0885E8A4 with 0, or with the value given */
-static void swap_SoundGroupFef7Zero(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEF7, 0, A(x, 2), A(x, 3)); }
-REG(SoundGroupFef7Zero, false, nullptr)
-static void swap_SoundGroupFef7(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEF7, A(x, 0), A(x, 2), A(x, 3)); }
-REG(SoundGroupFef7, false, nullptr)
-/* sound group FEF9: a command to 0885E8A4 with 0, or with the value given */
-static void swap_SoundGroupFef9Zero(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEF9, 0, A(x, 2), A(x, 3)); }
-REG(SoundGroupFef9Zero, false, nullptr)
-static void swap_SoundGroupFef9(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEF9, A(x, 0), A(x, 2), A(x, 3)); }
-REG(SoundGroupFef9, false, nullptr)
-/* sound group FEF8: a command to 0885E8A4 with 0, or with the value given */
-static void swap_SoundGroupFef8Zero(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEF8, 0, A(x, 2), A(x, 3)); }
-REG(SoundGroupFef8Zero, false, nullptr)
-static void swap_SoundGroupFef8(SwapCtx &x) { pass(x, off(0x0885E8A4), 0xFFFFFEF8, A(x, 0), A(x, 2), A(x, 3)); }
-REG(SoundGroupFef8, false, nullptr)
-
-/* 08867360 (a): the console's own network address as text: passes on to 0881128C with the text's address */
-static void swap_NetOwnAddressText(SwapCtx &x) { pass(x, off(0x0881128C), A(x, 0), kNetOwnAddressText, A(x, 2), A(x, 3)); }
-REG(NetOwnAddressText, false, nullptr)
-GET(NetAlive, kNetAlive)                 /* 0886736C */
-SET(NetSetWatch, kNetWatch)              /* 08867378 */
-GET(NetState, kNetState)                 /* 0886749C */
-SET(NetSyncSetMode, kNetSyncMode)        /* 0886C168 */
-GET(NetPeerCount, kNetPeerCount)         /* 0886C3B4 */
-GET(NetPeerSelf, kNetPeerSelf)           /* 0886C3C0 */
-/* 0886C284: the address of this console's player record */
-static void swap_NetLocalRecord(SwapCtx &x) { x.ret(kNetLocalRecord); }
-REG(NetLocalRecord, true, nullptr)
-/* 08867D20: deletes the network's memory pool */
-static void swap_NetHoldDelete(SwapCtx &x) {
-    x.c->r[2] = 0x08E20000;
-    x.callImport("sceKernelDeleteFpl", x.at<uint32_t>(kNetHold), A(x, 1), A(x, 2), A(x, 3), A(x, 4), A(x, 5), A(x, 6), A(x, 7));
+REG(SaveCurrentDeckGet, false, nullptr)
+/* 0883FF78 (n): where deck name n's halfword is */
+static void swap_SaveDeckName(SwapCtx &x) {
+    const uint32_t n = A(x, 0);
+    const uint32_t names = framed(x, 12, 8, fn::SaveDeckNames, n);
+    x.c->r[3] = n << 1; x.ret(names + (n << 1));
 }
-REG(NetHoldDelete, false, nullptr)
+REG(SaveDeckName, false, nullptr)
+/* 0883D11C (n): sets flag byte n (at +15932 of the save state) to 1 */
+static void swap_SaveFlagSet(SwapCtx &x) {
+    const uint32_t n = A(x, 0);
+    const uint32_t state = framed(x, 12, 8, fn::SystemSaveState, n);
+    x.c->r[3] = n + state; x.c->r[4] = 1; x.at<uint8_t>(n + state + 15932) = 1;
+}
+REG(SaveFlagSet, false, nullptr)
+/* 0883D908 (n): word n of the save state's table at +88 */
+static void swap_SaveWordAt88(SwapCtx &x) {
+    const uint32_t n = A(x, 0);
+    const uint32_t state = framed(x, 12, 8, fn::SystemSaveState, n);
+    x.c->r[3] = n << 2; x.ret(W(x, state + (n << 2) + 88));
+}
+REG(SaveWordAt88, false, nullptr)
+/* 0883E3B4: the save state's text area (+19322), or 0 when there is no save state */
+static void swap_SaveTextArea(SwapCtx &x) {
+    const uint32_t state = framed(x, 12, -1, fn::SystemSaveState, A(x, 0));
+    x.ret(state != 0 ? state + 19322 : 0);
+}
+REG(SaveTextArea, false, nullptr)
+/* 0883F844: the save state's word at +40652 */
+static void swap_SaveWordHigh(SwapCtx &x) {
+    const uint32_t state = framed(x, 12, -1, fn::SystemSaveState, A(x, 0));
+    x.c->r[3] = state + 0x10000; x.ret(W(x, state + 40652));
+}
+REG(SaveWordHigh, false, nullptr)
+/* copies between a buffer and a part of the save state (or the deck block): in = buffer to save data, out = back */
+#define SAVECOPY(Name, source, offset, size, in)                                                                         \
+    static void swap_##Name(SwapCtx &x) {                                                                                \
+        const uint32_t buffer = A(x, 0);                                                                                 \
+        x.c->r[29] -= 16; W(x, x.c->r[29] + 12) = x.c->r[31]; W(x, x.c->r[29] + 8) = x.c->r[16]; x.c->r[16] = buffer;    \
+        x.callLocal(source, buffer, R(x, 5), R(x, 6), R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));                     \
+        const uint32_t part = x.c->r[2] + (offset);                                                                      \
+        if (in) x.callLocal(kMemCopy, part, buffer, size, R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));                \
+        else x.callLocal(kMemCopy, buffer, part, size, R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));                  \
+        x.c->r[31] = W(x, x.c->r[29] + 12); x.c->r[16] = W(x, x.c->r[29] + 8); x.c->r[29] += 16;                          \
+    }                                                                                                                    \
+    REG(Name, false, nullptr)
+SAVECOPY(SaveCopyIn28, fn::SystemSaveState, 28, 50, true)
+SAVECOPY(SaveCopyOutA, fn::SystemSaveState, 18746, 64, false)
+SAVECOPY(SaveCopyInA, fn::SystemSaveState, 18746, 64, true)
+SAVECOPY(SaveCopyOutB, fn::SystemSaveState, 18810, 512, false)
+SAVECOPY(SaveCopyInB, fn::SystemSaveState, 18810, 512, true)
+SAVECOPY(SaveDecksCopyOut, fn::SaveDecks, 0, 264, false)
+/* 0883E5F0: clears the deck block (264 bytes) */
+static void swap_SaveDecksClear(SwapCtx &x) {
+    x.c->r[29] -= 16; W(x, x.c->r[29] + 12) = x.c->r[31];
+    x.callLocal(fn::SaveDecks, R(x, 4), R(x, 5), R(x, 6), R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+    x.callLocal(kMemSet, x.c->r[2], 0, 264, R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+    x.c->r[31] = W(x, x.c->r[29] + 12); x.c->r[29] += 16;
+}
+REG(SaveDecksClear, false, nullptr)
+
+/* --- sound mute: sets or clears bit 0 of the sound flags, then sets the volume (0 or 127) --- */
+static void swap_SoundMuteOn(SwapCtx &x) {
+    x.c->r[3] = W(x, kSoundFlags) | 1; W(x, kSoundFlags) = x.c->r[3]; x.c->r[2] = 0x08C20000;
+    x.callLocal(kSoundVolume, 0, 0, R(x, 6), R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+}
+REG(SoundMuteOn, false, nullptr)
+static void swap_SoundMuteOff(SwapCtx &x) {
+    x.c->r[3] = W(x, kSoundFlags) & ~1u; W(x, kSoundFlags) = x.c->r[3]; x.c->r[2] = 0x08C20000;
+    x.callLocal(kSoundVolume, 127, 0, R(x, 6), R(x, 7), R(x, 8), R(x, 9), R(x, 10), R(x, 11));
+}
+REG(SoundMuteOff, false, nullptr)
