@@ -30,6 +30,8 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Third call chain set: save item marks, settings bits, card texts and table entries, sound slots and cues, small checks | [chains3.cpp](chains3.cpp), [small.h](small.h) | 36 |
 | Fourth call chain set: settings bits, card number checks, effect set-up, movie queue, matrices, sound helpers | [chains4.cpp](chains4.cpp), [small.h](small.h) | 38 |
 | Fifth call chain set: font flag bits and sizes, module step pairs, 3x3 matrices, text matches, C library streams | [chains5.cpp](chains5.cpp), [small.h](small.h) | 35 |
+| Sixth call chain set: card record fields and checks, graphics table loads, sound voices and levels, movie queue peeks | [chains6.cpp](chains6.cpp), [small.h](small.h) | 29 |
+| Seventh call chain set: one-word GPU commands, the sound random step, a movie queue push, save data helpers, list and slot helpers, drawing chains | [chains7.cpp](chains7.cpp), [small.h](small.h) | 29 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -515,3 +517,42 @@ Checked:
     texture, pad repeat), though no mismatch is reported. Verify runs both versions, so this looks like the
     checker's own doing; it is not yet explained.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+
+## Sixth call chain set ([chains6.cpp](chains6.cpp), [small.h](small.h))
+
+- Cards: three more 9-bit record fields (times 10, with 0 or 0xFFFF for "none"), a card flag bit, three
+  "is one of these three cards" checks and a check that skips card 6084.
+- Graphics: five graphics table loads with fixed sizes and data, one GPU command word and adding a mark letter to a
+  text.
+- Sound: starting a sound job, the current entry's word and halfword, setting the level and clearing a voice.
+- Movie: two status checks and two queue peeks.
+- Memory and C library: a simple allocator, freeing a heap slot, an offset table lookup, a four-value wrapper and
+  setting the two C library routine slots.
+
+Checked:
+- The direct-call plugin hooked 20 destinations. It made 20,000 random calls, each function at least 647 times. The
+  hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`fe7526c60629c663`), and a deliberate
+  mistake changed exactly that function.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (13 of the 29 reached).
+
+## Seventh call chain set ([chains7.cpp](chains7.cpp), [small.h](small.h))
+
+- Graphics: ten senders that build one GPU command word (a kind byte plus a value, or two values) on the stack and
+  send it, five drawing wrappers (a rectangle drawn from its size and place, two "get the owner and pass five values
+  on" wrappers and a chain of five drawing state steps) and a file header word.
+- Sound: one step of the sound random number state and setting a sound entry (a value scaled by 10/58).
+- Movie: pushing a value onto a movie queue (the index wraps with the MIPS divide's remainder).
+- Save data: resetting all 48 save entries, working out the save checksum, storing the player name and setting one
+  short value of a save entry.
+- Lists and slots: a module table lookup, finding a free slot among 16, adding to a linked list, freeing a script
+  slot's 16 memory slots, and calling a module when it reports ready.
+
+Checked:
+- The direct-call plugin hooked 22 destinations (the GPU send hook also folds in the word it is given). It made 20,000
+  random calls, each function at least 646 times. The hash was the same with the swaps on and skipped
+  (`ee0baab7b8416351`), with no verify mismatch, and a deliberate mistake changed exactly that function. Under
+  `TF_DECOMP_VERIFY` only the save checksum's hash differs: verify runs it twice, so the second run always reports
+  "unchanged".
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (16 of the 29 reached).
