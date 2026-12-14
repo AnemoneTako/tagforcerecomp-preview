@@ -88,6 +88,7 @@ constexpr uint32_t kPlayerControlTypes = 0x09F77888;      /* one word per player
 constexpr uint32_t kPlayerDuelDeckBuffers = 0x09F77894;   /* 0x108-byte duel deck buffers, one per player */
 constexpr uint32_t kPlayerDuelDeckBufferStride = 0x108;
 constexpr uint32_t kDuelUnknown3830 = 0x09F7D51C;          /* halfword array; meaning not mapped */
+constexpr uint32_t kDuelList2Global = 0x09F790DC;         /* list2 state; contents not mapped */
 constexpr uint32_t kChainRecords = 0x09F781E0;            /* start of the chain data, returned as an address */
 constexpr uint32_t kCardIdList = 0x09F7BC58;              /* 4-byte entries; low 13 bits of the first halfword are a card id */
 constexpr uint32_t kDuelRequestBuffer = 0x09F7E000;       /* command/request data shared with the duel networking path */

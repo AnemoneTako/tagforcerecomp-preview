@@ -178,4 +178,8 @@ SwapReg reg_GetZoneLink({"libduel_eng.GetZoneLink", MODULE, offsetOf(0x09F62B58)
 void swap_GetChainRecords(SwapCtx &x) { x.ret(kChainRecords); }
 SwapReg reg_GetChainRecords({"libduel_eng.GetChainRecords", MODULE, offsetOf(0x09F62C38), swap_GetChainRecords, true});
 
+/* FUN_09f62bd0(): address of the duel's list2 state global; contents are not mapped. */
+void swap_GetDuelList2(SwapCtx &x) { x.ret(kDuelList2Global); }
+SwapReg reg_GetDuelList2({"libduel_eng.GetDuelList2", MODULE, offsetOf(0x09F62BD0), swap_GetDuelList2, true});
+
 }  // namespace
