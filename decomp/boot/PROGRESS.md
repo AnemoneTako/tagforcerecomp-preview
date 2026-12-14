@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 41, todo 1031, verified 1036 (of 2108).
+Totals: done 42, todo 1029, verified 1037 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -250,7 +250,7 @@ Totals: done 41, todo 1031, verified 1036 (of 2108).
 | `08810038` |  |  | verified | 30 chains13 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `088100A0` |  |  | todo |  |  |
 | `088105F8` |  |  | todo |  |  |
-| `0881064C` |  |  | todo |  |  |
+| `0881064C` |  |  | done | 74 chains57 | 20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay |
 | `088106E0` |  |  | todo |  |  |
 | `08810854` |  |  | todo |  |  |
 | `08810904` |  |  | verified | 20 chains3 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -1409,7 +1409,7 @@ Totals: done 41, todo 1031, verified 1036 (of 2108).
 | `0884A3D0` | SelectNextCell | window_update.cpp | verified | window path | captures matched with swaps on/off (earlier work) |
 | `0884A4A0` | DrawScrollArrow | window_content.cpp | verified | window path | captures matched with swaps on/off (earlier work) |
 | `0884A5A4` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
-| `0884A5CC` |  |  | todo |  |  |
+| `0884A5CC` |  |  | verified | 74 chains57 | 20000 direct calls plus a full replay with verify: same results; reached in play |
 | `0884A694` |  |  | todo |  |  |
 | `0884A7E0` |  |  | verified | 11 steps | 20000 direct calls (settings randomised, destinations caught): same results with swaps on and skipped, verify clean |
 | `0884A7F0` |  |  | todo |  |  |

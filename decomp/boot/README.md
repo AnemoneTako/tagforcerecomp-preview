@@ -81,6 +81,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-fourth call chain set: two more checks for fixed lists of ten card ids | [chains54.cpp](chains54.cpp), [small.h](small.h) | 2 |
 | Fifty-fifth call chain set: one more fixed card id list, a node's horizontal span clipped to the screen | [chains55.cpp](chains55.cpp), [small.h](small.h) | 2 |
 | Fifty-sixth call chain set: sending a network entry's message with a 16-bit tag | [chains56.cpp](chains56.cpp), [small.h](small.h) | 1 |
+| Fifty-seventh call chain set: freeing open streams' buffers, a deck recipe's name in the game's language | [chains57.cpp](chains57.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1367,3 +1368,17 @@ Checked:
   deliberate mistake in the copy length changed the hash. Active swaps went from 1,974 to 1,975.
 - A full replay gave 15 of 15 identical screenshots with the swap on and skipped, and a long verify replay was clean.
   Not reached in play (done).
+
+## Fifty-seventh call chain set ([chains57.cpp](chains57.cpp), [small.h](small.h))
+
+- Freeing stream buffers: walks the chain of stream blocks at ctx+604 (next, count, first stream; 92 bytes each)
+  and frees, through ctx, the buffer at +16 of each stream whose flags at +12 have bit 0x80, then clears it.
+- A deck recipe's name: when "RCPnnn.ydc" exists in the archive, opens "recipe_name_x.bin" with x replaced by the
+  language letter from "jegfis" and returns its entry for the id; else 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,992 times, with random stream chains and
+  the file opener answering from the file name it is given. The hash was the same with the swaps on, skipped and
+  verified (`43d218ad15d947d6`). A deliberate mistake in each changed the hash. Active swaps went from 1,975 to 1,977.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The recipe name is reached in play (verified); the stream cleanup is not (done).
