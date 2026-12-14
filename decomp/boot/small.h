@@ -771,6 +771,14 @@ constexpr uint32_t SoundStartRetry = off(0x0885DE04);
 constexpr uint32_t CardIdFromCode = off(0x0884B5E8);
 constexpr uint32_t ValueHookOnce = off(0x0886B1BC);
 constexpr uint32_t SoundRecordById = off(0x0885F204);
+/* batch 40 (chains23.cpp) */
+constexpr uint32_t SoundIdMake = off(0x0885F2DC);
+constexpr uint32_t LabelKindDraw = off(0x08854004);
+constexpr uint32_t MovieSeekFrame = off(0x08852370);
+constexpr uint32_t BlockSwap = off(0x08843A04);
+constexpr uint32_t CardFlagsResetAll = off(0x0883E468);
+constexpr uint32_t RecordFieldAddress = off(0x0886355C);
+constexpr uint32_t SoundRangeIndex = off(0x0885BCC4);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
