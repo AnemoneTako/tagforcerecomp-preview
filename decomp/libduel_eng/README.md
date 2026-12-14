@@ -101,6 +101,7 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 
 `FindZoneFIndexByUid` (`FUN_09f4a814`) searches the list counted at player-record +0x1C. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
 
+`FindZoneFIndexByUid` (`FUN_09f4a814`) searches the list counted at player-record +0x1C. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
 `duel_data.h` names the known parts of a field-card slot and leaves the rest as `unknownNN`. Effect entries are 8-byte linked-list nodes at `0x09F7C458`, indexed by 16-bit ids; 0 terminates the list. Extend the structures only when the generated code and observed duel state support the field's meaning.
