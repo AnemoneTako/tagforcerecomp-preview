@@ -430,6 +430,43 @@ constexpr uint32_t FontDrawPush = off(0x08844358);
 constexpr uint32_t MovieStatusBit4 = off(0x0884E764);
 constexpr uint32_t MovieStatusBit8 = off(0x08850244);
 constexpr uint32_t MovieStatusBit800 = off(0x0884F978);
+/* batch 20 (chains3.cpp) */
+constexpr uint32_t SaveEntrySetByte = off(0x0883EEF8);
+constexpr uint32_t PadRepeatSet = off(0x08838C4C);
+constexpr uint32_t SaveConfigNibbleSet = off(0x0883F238);
+constexpr uint32_t MovieStatusIs8 = off(0x0884F944);
+constexpr uint32_t MovieNameCheck = off(0x088506EC);
+constexpr uint32_t ModuleTableFind = off(0x08857228);
+constexpr uint32_t FadeStepBump = off(0x0885746C);
+constexpr uint32_t SoundSlotsClear = off(0x0885C008);
+constexpr uint32_t SoundStartIfPositive = off(0x08862F24);
+constexpr uint32_t SoundChannelField20 = off(0x08863720);
+constexpr uint32_t NetLocalCopy = off(0x0886C2A4);
+constexpr uint32_t Vec4Negate = off(0x0881B428);
+constexpr uint32_t SaveItemBits12IsOne = off(0x0883E088);
+constexpr uint32_t SaveConfigLow3Set = off(0x0883F18C);
+constexpr uint32_t FontLowerTo = off(0x088486EC);
+constexpr uint32_t CardStateBytesSet = off(0x088499D4);
+constexpr uint32_t CardTopEntryA = off(0x0884B46C);
+constexpr uint32_t CardTopEntryB = off(0x0884B4B8);
+constexpr uint32_t CardText500 = off(0x0884B66C);
+constexpr uint32_t CardText550 = off(0x0884B69C);
+constexpr uint32_t CardText530 = off(0x0884B6CC);
+constexpr uint32_t CardText570 = off(0x0884B6FC);
+constexpr uint32_t SoundCueSetPair = off(0x0885F0CC);
+constexpr uint32_t SoundObjectKey = off(0x0885F1D8);
+constexpr uint32_t NetControlTake = off(0x08869364);
+constexpr uint32_t IsOneOrTwo = off(0x0886A73C);
+constexpr uint32_t LibcFlushIfWriting = off(0x08810904);
+constexpr uint32_t IsGzipHeader = off(0x0881F94C);
+constexpr uint32_t EffectStepIfFive = off(0x08823430);
+constexpr uint32_t AllocFreeSmall = off(0x08837290);
+constexpr uint32_t GpuJumpWrite = off(0x08839EC0);
+constexpr uint32_t SaveItemMark2 = off(0x0883E04C);
+constexpr uint32_t SaveItemMarkTop = off(0x0883E0F0);
+constexpr uint32_t SaveItemMarkLow = off(0x0883E1F8);
+constexpr uint32_t SaveItemMark3 = off(0x0883E260);
+constexpr uint32_t SaveConfigTop2Set = off(0x0883F124);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -547,4 +584,12 @@ constexpr uint32_t kPathSuffix = 0x088EC940;       /* the text PathBuild adds at
 constexpr uint32_t kEffectFlags = 0x08901B30;      /* effect flags byte (bit 0 set or cleared before two effect calls) */
 constexpr uint32_t kScriptArea = 0x089020E0;       /* a script word followed by a 4160-byte script area */
 constexpr uint32_t kNetHandle = 0x08E26FD4;        /* the network handle passed by NetHandleCall */
+/* batch 20 (chains3.cpp) */
+constexpr uint32_t kMovieNameText = 0x088ED9B4;    /* the name MovieNameCheck compares against */
+constexpr uint32_t kModuleRecords = 0x08BF0808;    /* 76-byte module records searched by ModuleTableFind */
+constexpr uint32_t kModuleTableCount = 0x08BF0CC8; /* how many records that table holds */
+constexpr uint32_t kSoundSlots = 0x08C21780;       /* 16 sound slots of 16 bytes */
+constexpr uint32_t kSoundBusy = 0x08C218B4;        /* nonzero while the sound system is busy (halfword) */
+constexpr uint32_t kSoundCuePair = 0x08C24150;     /* two cue bytes stored by SoundCueSetPair */
+constexpr uint32_t kGpuJumpSlot = 0x08903F24;      /* where the next two graphics command words are written */
 }  // namespace boot
