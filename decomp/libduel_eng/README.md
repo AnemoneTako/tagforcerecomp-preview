@@ -85,6 +85,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `GetDuelPickCardAddressByIndex` | `FUN_09eb2b54` | Returns the address of the four-byte pick-list entry at the requested index. |
 | `GetDuelPickZoneByIndex` | `FUN_09eb2c34` | Returns the zone byte associated with the pick-list entry at the requested index. |
 | `SetDuelPickIndex` | `FUN_09eb2b28` | Stores the current selected index at offset +8 in the duel pick-state header. |
+| `GetDuelPickEntryCount` | `FUN_09eb2b8c` | Returns the number of entries in the active duel pick list. |
 | `IsDuelRequestFlagSet` | `FUN_09f62dd0` | Returns 0 for negative indices or indices at least 96; otherwise delegates to the module's request-flag reader. |
 
 Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,800, with the mods it was recorded with): `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.` reported no mismatch, and the captures at every 1,000 frames were byte-identical with and without this file's swaps. Reached by that duel: 19 of the 32 (turn player, phase, turn number, LP get/set, the hand/deck/Graveyard/Extra Deck counts, listed card id, local player get/set/opponent, `IsLocalPlayer`, `IsHumanControlled`, `SetPlayerControlType`, `SetGlobal77880`, `GetZoneDefense`, `GetChainRecords`). Not reached yet: `IsMainPhase`, `IsGlobal7D478State3`, `GetGlobal7D47C`, `GetGlobal77880`, `IsLocalOpponent`, `IsCpuControlled`, `IsControlType2`, `IsPlayer0ControlType3`, `GetCount1C`, `GetZoneCardId`, `GetZoneFaceUp`, `GetZoneStateBit5`, `GetZoneLink`.
@@ -104,6 +105,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelPickZoneByIndex` (`FUN_09eb2c34`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
 
 `GetDuelPickCardAddressByIndex` (`FUN_09eb2b54`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this address getter remains unverified.
+
+`GetDuelPickEntryCount` (`FUN_09eb2b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
 
 `SetDuelPickIndex` (`FUN_09eb2b28`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this write remains unverified.
 
