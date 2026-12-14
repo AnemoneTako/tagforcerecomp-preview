@@ -1,10 +1,12 @@
 name: Auto-resolve PR conflicts
 
+# Runs whenever master changes (which is when PRs start to conflict),
+# or by hand from the Actions tab. PRs from forks are skipped by the
+# script, and a pull_request_target trigger failed to start for them.
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize]
   push:
     branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -18,8 +20,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          EVENT: ${{ github.event_name }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -u
           git clone "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" repo
@@ -27,11 +27,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if [ "$EVENT" = "pull_request_target" ]; then
-            prs="$PR_NUMBER"
-          else
-            prs=$(gh pr list --repo "$REPO" --state open --json number --jq '.[].number')
-          fi
+          prs=$(gh pr list --repo "$REPO" --state open --limit 200 --json number --jq '.[].number')
 
           for pr in $prs; do
             info=$(gh pr view "$pr" --repo "$REPO" --json headRefName,baseRefName,isCrossRepository,mergeable \
