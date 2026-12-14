@@ -91,7 +91,16 @@ constexpr uint32_t kDuelUnknown3830 = 0x09F7D51C;          /* halfword array; me
 constexpr uint32_t kChainRecords = 0x09F781E0;            /* start of the chain data, returned as an address */
 constexpr uint32_t kCardIdList = 0x09F7BC58;              /* 4-byte entries; low 13 bits of the first halfword are a card id */
 constexpr uint32_t kDuelRequestBuffer = 0x09F7E000;       /* command/request data shared with the duel networking path */
+constexpr uint32_t kDuelHostArguments = 0x09F7E014;       /* four saved host callback arguments */
 constexpr int32_t kPhaseMain1 = 2, kPhaseMain2 = 4;
+
+struct DuelHostArguments {
+    uint32_t argument0;
+    uint32_t argument1;
+    uint32_t argument2;
+    uint32_t argument3;
+};
+static_assert(sizeof(DuelHostArguments) == 16, "duel host argument block layout");
 /* Player-record offsets (from kDuelPlayerRecords). */
 constexpr uint32_t kRecordLifePoints = 0x00;
 constexpr uint32_t kRecordHandCount = 0x0C, kRecordDeckCount = 0x10, kRecordGraveyardCount = 0x14;

@@ -20,6 +20,19 @@ void regions_Word(uint32_t address, Regions &out) { out.push_back({address, 4});
 void swap_GetDuelRequestBuffer(SwapCtx &x) { x.ret(kDuelRequestBuffer); }
 SwapReg reg_GetDuelRequestBuffer({"libduel_eng.GetDuelRequestBuffer", MODULE, offsetOf(0x09F622D0), swap_GetDuelRequestBuffer, true});
 
+/* FUN_09f62e10(output): copy the four saved host callback arguments to the caller's buffer. */
+void swap_GetDuelHostArguments(SwapCtx &x) {
+    const uint32_t outputAddress = x.arg(0);
+    const DuelHostArguments &arguments = x.at<DuelHostArguments>(kDuelHostArguments);
+    DuelHostArguments &output = x.at<DuelHostArguments>(outputAddress);
+    output.argument0 = arguments.argument0;
+    output.argument1 = arguments.argument1;
+    output.argument2 = arguments.argument2;
+    output.argument3 = arguments.argument3;
+}
+SwapReg reg_GetDuelHostArguments({"libduel_eng.GetDuelHostArguments", MODULE, offsetOf(0x09F62E10), swap_GetDuelHostArguments, false,
+    [](SwapCtx &x, Regions &out) { out.push_back({x.arg(0), sizeof(DuelHostArguments)}); }});
+
 /* FUN_09f622c4(): address of the two player records used by the duel. */
 void swap_GetDuelPlayerRecords(SwapCtx &x) { x.ret(kDuelPlayerRecords); }
 SwapReg reg_GetDuelPlayerRecords({"libduel_eng.GetDuelPlayerRecords", MODULE, offsetOf(0x09F622C4), swap_GetDuelPlayerRecords, true});
