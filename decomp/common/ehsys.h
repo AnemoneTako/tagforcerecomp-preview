@@ -84,7 +84,8 @@ constexpr uint32_t FileSize = 0xD2A768F4;
 constexpr uint32_t FilterInput = 0xF843E20A;   /* (pad) clears the pad bits while a dialog is open */
 constexpr uint32_t FindTexture = 0xC6C15111;   /* texture handle inside an archive */
 constexpr uint32_t Format = 0xE50B9594;   /* sprintf with arguments */
-constexpr uint32_t FrameCounter = 0xB2B9FEFA;   /* guest address of {+0 frame number, +4 blink period} */
+constexpr uint32_t FrameCounter = 0xB2B9FEFA;   /* guest address of graphics timing state: +0 frame number, +4 blink period */
+constexpr uint32_t GetGraphicsState = 0xB2B9FEFA;   /* same state block; +0 bit 0 selects the framebuffer */
 constexpr uint32_t Free = 0x20E340D9;
 constexpr uint32_t FreeWindowSet = 0x5DF04F49;   /* frees the 16 windows of a set */
 constexpr uint32_t GetButtonMask = 0x8171F765;   /* pad mask of a button role: 0 = confirm, 1 = cancel (the confirm button depends on the region) */
@@ -141,6 +142,10 @@ constexpr uint32_t LoadSoundBanks = 0x70CB33BE;   /* loads sound banks 2, 3, 4, 
 constexpr uint32_t LookAt = 0xE2A5CE8D;   /* (guess) (eye, target, up) sets the view matrix */
 constexpr uint32_t MeasureTextWidth = 0x66F8E113;   /* text width in 1/64 pixels */
 constexpr uint32_t MatrixMode = 0x4F22C9AA;   /* (guess) 0 projection, 1 view, 2 world */
+constexpr uint32_t PopMatrixStack = 0xF8CDBCAB;   /* (guess) pops the selected GE matrix stack */
+constexpr uint32_t GetCurrentMatrix34 = 0x5739D1F8;   /* (guess) writes the selected GE matrix to a 3x4 float buffer */
+constexpr uint32_t MultiplyMatrices4x4 = 0xD697947E;   /* (guess) out = left * right */
+constexpr uint32_t CopyMatrix4x4 = 0x91EFFDC1;   /* (guess) copies a 4x4 float matrix */
 constexpr uint32_t MemSet = 0x10F3BB61;   /* ehsys memset (goes through the guest stores) */
 constexpr uint32_t PendingLoadsA = 0x06A1D1D8;   /* number of loads still running (group A) */
 constexpr uint32_t PendingLoadsB = 0x04E1CB0F;   /* number of loads still running (group B) */
