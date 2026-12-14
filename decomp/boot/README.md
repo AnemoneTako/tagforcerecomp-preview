@@ -72,6 +72,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Forty-fifth call chain set: an entry's data inside a pack file, posting a network entry's message | [chains45.cpp](chains45.cpp), [small.h](small.h) | 2 |
 | Forty-sixth call chain set: a binary search in a fixed table of 111 keyed entries, setting the drawing scissor and region | [chains46.cpp](chains46.cpp), [small.h](small.h) | 2 |
 | Forty-seventh call chain set: whether a character is an upper-case or a lower-case letter | [chains47.cpp](chains47.cpp), [small.h](small.h) | 2 |
+| Forty-eighth call chain set: finishing a text box, the start-up of the game's systems | [chains48.cpp](chains48.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1226,3 +1227,18 @@ Checked:
   results and was flagged by verify for that function only (14 times). Active swaps went from 1,956 to 1,958.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).
+
+## Forty-eighth call chain set ([chains48.cpp](chains48.cpp), [small.h](small.h))
+
+- Finishing a text box: reads its state, resets it and clears its flag when there is one, sends its text on and
+  returns 1 (none), 3, 4 or 5 depending on the state.
+- The start-up of the game's systems: starts five start-up scripts, clears the 0x107B8-byte system state, resets the
+  sound channels, makes a 16 KB heap, runs the other start-up steps, stores their results and sets the save
+  defaults.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,986 times. The hash was the same with
+  the swaps on and skipped (`5e389b3a1daf5eb0`). A deliberate mistake in the text box result changed the results
+  (the verify run did not flag it). Active swaps went from 1,958 to 1,960.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Both are reached in play (verified).
