@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 26, todo 1052, verified 1030 (of 2108).
+Totals: done 26, todo 1050, verified 1032 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -1073,7 +1073,7 @@ Totals: done 26, todo 1052, verified 1030 (of 2108).
 | `0883B280` |  |  | verified | 30 chains13 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883B2F0` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883B350` |  |  | todo |  |  |
-| `0883B3E4` |  |  | todo |  |  |
+| `0883B3E4` |  |  | verified | 63 chains46 | 20000 direct calls: same results with swaps on and skipped |
 | `0883B4B0` |  |  | verified | 29 chains12 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883B520` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
 | `0883B578` |  |  | verified | 25 chains8 | 20000 direct calls: same results with swaps on, skipped and under verify |
@@ -1269,7 +1269,7 @@ Totals: done 26, todo 1052, verified 1030 (of 2108).
 | `088404BC` |  |  | verified | 21 chains4 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `088404FC` |  |  | todo |  |  |
 | `0884055C` |  |  | todo |  |  |
-| `08840664` |  |  | todo |  |  |
+| `08840664` |  |  | verified | 63 chains46 | 20000 direct calls: same results with swaps on and skipped |
 | `088406E8` |  |  | verified | 47 chains30 | 20000 direct calls: same results with swaps on and skipped |
 | `08840758` |  |  | todo |  |  |
 | `088407F0` |  |  | todo |  |  |
