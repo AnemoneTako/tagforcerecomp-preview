@@ -219,4 +219,24 @@ void swap_IsDuelRequestFlagSet(SwapCtx &x) {
 }
 SwapReg reg_IsDuelRequestFlagSet({"libduel_eng.IsDuelRequestFlagSet", MODULE, fn::IsDuelRequestFlagSet, swap_IsDuelRequestFlagSet, true});
 
+/* FUN_09f43664(player, zone): count a pile, or report whether a field slot is occupied. */
+void swap_GetDuelZoneCount(SwapCtx &x) {
+    const uint32_t player = x.arg(0) & 1u;
+    const uint32_t zone = x.arg(1);
+    const uint32_t record = playerRecord(player);
+    switch (zone) {
+    case kZoneHand: x.ret(x.at<uint32_t>(record + kRecordHandCount)); return;
+    case kZoneExtraDeck: x.ret(x.at<uint32_t>(record + kRecordExtraDeckCount)); return;
+    case kZoneDeck: x.ret(x.at<uint32_t>(record + kRecordDeckCount)); return;
+    case kZoneGraveyard: x.ret(x.at<uint32_t>(record + kRecordGraveyardCount)); return;
+    case kZoneF: x.ret(x.at<uint32_t>(record + kRecordCount1C)); return;
+    default: {
+        const uint32_t address = kFieldCardSlots + player * kPlayerRecordStride + zone * kFieldCardSlotStride;
+        x.ret((x.at<uint16_t>(address) & 0x1FFFu) != 0 ? 1u : 0u);
+        return;
+    }
+    }
+}
+SwapReg reg_GetDuelZoneCount({"libduel_eng.GetDuelZoneCount", MODULE, fn::GetDuelZoneCount, swap_GetDuelZoneCount, true});
+
 }  // namespace
