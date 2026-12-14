@@ -22,6 +22,7 @@
 | `IsCardNameRestricted` | `FUN_09f4faec` | Checks active field slots for card `0x1368`, compares card ids through `CardIdsEquivalent`, and tests the restriction's effect value. |
 | `FindDeckIndexByUid` | `FUN_09f4a6b8` | Searches the selected player's deck for a card instance UID and returns its index, or `-1`. |
 | `GetEffectiveFieldCardId` | `libduel_eng_EA6BA0BA` | Resolves the card id after the duel's identity-changing field effects and restriction checks. |
+| `FindExtraDeckIndexByUid` | `FUN_09f4a72c` | Scans the player's Extra Deck UID entries and returns the matching index, or `-1`. |
 | `CardHasAttribute` | `FUN_09f49e18` | Compares a card's attribute, read through the `CardAttribute` ehsys import, with a requested code; preserves the original a1 register value across the import call. |
 | `IsActiveFieldCardWithId` | `FUN_09f4c238` | Matches an effective card id, applies the field-slot eligibility mask, then checks the per-slot suppression bit. |
 | `IsFieldCardTargetSelectable` | `FUN_09f4c338` | Checks the slot's +0x08 value and requires bit 1 in its state word to be clear; target-selection callers use it as an eligibility test. |
@@ -93,6 +94,7 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuel47DCValue` (`FUN_09f62c1c`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it and `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.GetDuel47DCValue` reported no mismatch or crash.
 `HasFieldZoneEffectFromSource` (`FUN_09f45878`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this effect query remains unverified at runtime.
 `FindDeckIndexByUid` (`FUN_09f4a6b8`) searches the deck's compact UID entries. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified at runtime.
+`FindExtraDeckIndexByUid` (`FUN_09f4a72c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 

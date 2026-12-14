@@ -115,6 +115,7 @@ struct DuelDeckUidEntry {
     uint16_t uidHighBits;    /* bits 6..13 contribute UID bits 1..8 */
 };
 static_assert(sizeof(DuelDeckUidEntry) == 4, "duel deck UID entry layout");
+constexpr uint32_t kRecordExtraDeckUidEntries = 0x620;
 /* Field-card slot offsets used by the getters: +0x06 defence position, +0x08 face up, +0x0C a linked word, +0x10 state flags. */
 constexpr uint32_t kSlotDefense = 0x06, kSlotFaceUp = 0x08, kSlotLink = 0x0C, kSlotStateFlags = 0x10;
 
@@ -152,6 +153,7 @@ constexpr uint32_t HasFieldCardEffectKind1Or2 = offsetOf(0x09F467F0);
 constexpr uint32_t HasFieldCardEffectKind1Or2WithValue = offsetOf(0x09F46844);
 constexpr uint32_t GetFieldCardEffectValue = offsetOf(0x09F46898);
 constexpr uint32_t GetEffectiveFieldCardId = offsetOf(0x09F4ABF0);
+constexpr uint32_t FindExtraDeckIndexByUid = offsetOf(0x09F4A72C);
 }
 
 }  // namespace duel_eng
