@@ -55,6 +55,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-eighth call chain set: running a screen effect, stepping a stream chunk, finding a pick entry, binding a texture file, sending a command mode | [chains28.cpp](chains28.cpp), [small.h](small.h) | 5 |
 | Twenty-ninth call chain set: a held-button repeat tick, a number as 16-bit text, a fixed set of cards, setting up the module table, setting a screen effect | [chains29.cpp](chains29.cpp), [small.h](small.h) | 5 |
 | Thirtieth call chain set: counting down peer timeouts, two more fixed card sets, a lookup by byte key, an on/off message handler | [chains30.cpp](chains30.cpp), [small.h](small.h) | 5 |
+| Thirty-first call chain set: a signed number as 16-bit text, a texture area, reading whole sectors, a shadow strength from a colour, opening a movie in the game's language | [chains31.cpp](chains31.cpp), [small.h](small.h) | 5 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -961,3 +962,20 @@ Checked:
   flagged by verify (the function is pure) for that function only, 255 times. Active swaps went from 1,902 to 1,907.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (none of the 5 is reached in that replay, so the direct calls are the proof).
+
+## Thirty-first call chain set ([chains31.cpp](chains31.cpp), [small.h](small.h))
+
+- Writing a signed number as 16-bit text, and setting up a texture area (two special sizes: a fixed one and one
+  worked out from the picture size, rounded up to 32 KB).
+- Reading whole 2 KB sectors from a file, and a shadow strength from a colour (a quarter of the alpha for a dark
+  colour, half for a bright one).
+- Opening a movie file whose name depends on the game's language.
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,956 times.
+  The hash was the same with the swaps on and skipped (`cffc7a02822d540a`). A deliberate mistake in the shadow
+  strength was flagged by verify (the function is pure) for that function only. Active swaps went from 1,907 to
+  1,912.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (4 of the 5 reached in play). A first version had the dark and bright cases of the shadow strength swapped; verify
+  and the replay (12 screenshots differed) caught it before this was published.

@@ -823,6 +823,12 @@ constexpr uint32_t CardInSetB = off(0x0884E1F8);
 constexpr uint32_t CardInSetC = off(0x0884E4D8);
 constexpr uint32_t ByteKeyLookup = off(0x088406E8);
 constexpr uint32_t FlagMessageHandle = off(0x0884AFA0);
+/* batch 48 (chains31.cpp) */
+constexpr uint32_t SignedToText16 = off(0x088413C8);
+constexpr uint32_t TextureAreaSetup = off(0x088340EC);
+constexpr uint32_t SectorRead = off(0x0884EEF4);
+constexpr uint32_t ShadowAlphaFromColor = off(0x088479D4);
+constexpr uint32_t MovieOpenLocalized = off(0x08851998);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
