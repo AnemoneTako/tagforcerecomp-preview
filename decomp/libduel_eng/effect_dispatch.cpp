@@ -4,7 +4,7 @@
 
 namespace {
 using namespace duel_eng;
-constexpr const char *kModule = "libduel_eng";
+constexpr const char *MODULE = "libduel_eng";
 
 namespace fn {
 constexpr uint32_t DispatchEffectFeasibility = offsetOf(0x09EB46D0);
@@ -44,7 +44,7 @@ uint32_t hasCallback(SwapCtx &x, EffectCallback slot) {
 void swap_DispatchEffectFeasibility(SwapCtx &x) {
     x.ret(dispatchContextPair(x, EffectCallback::CheckFeasibility));
 }
-SwapReg reg_DispatchEffectFeasibility({"libduel_eng.DispatchEffectFeasibility", kModule,
+SwapReg reg_DispatchEffectFeasibility({"libduel_eng.DispatchEffectFeasibility", MODULE,
     fn::DispatchEffectFeasibility, swap_DispatchEffectFeasibility});
 
 /* EU +0x48F1C: a0=context, a1=player, a2=position. A missing row/callback
@@ -62,7 +62,7 @@ void swap_DispatchCandidatePredicate(SwapCtx &x) {
     x.ret(x.callAddr(callback, context, player, position, x.arg(3),
         x.arg(4), x.arg(5), x.arg(6), x.arg(7)));
 }
-SwapReg reg_DispatchCandidatePredicate({"libduel_eng.DispatchCandidatePredicate", kModule,
+SwapReg reg_DispatchCandidatePredicate({"libduel_eng.DispatchCandidatePredicate", MODULE,
     fn::DispatchCandidatePredicate, swap_DispatchCandidatePredicate});
 
 /* EU +0x48F78: same explicit arguments as the ordinary predicate.
@@ -84,7 +84,7 @@ void swap_RevalidateCandidatePredicate(SwapCtx &x) {
     mode = 0;
     x.ret(result);
 }
-SwapReg reg_RevalidateCandidatePredicate({"libduel_eng.RevalidateCandidatePredicate", kModule,
+SwapReg reg_RevalidateCandidatePredicate({"libduel_eng.RevalidateCandidatePredicate", MODULE,
     fn::RevalidateCandidatePredicate, swap_RevalidateCandidatePredicate});
 
 /* EU +0x49644: forward the two context arguments to cost/preparation.
@@ -92,7 +92,7 @@ SwapReg reg_RevalidateCandidatePredicate({"libduel_eng.RevalidateCandidatePredic
 void swap_DispatchEffectPreparation(SwapCtx &x) {
     x.ret(dispatchContextPair(x, EffectCallback::PrepareCost));
 }
-SwapReg reg_DispatchEffectPreparation({"libduel_eng.DispatchEffectPreparation", kModule,
+SwapReg reg_DispatchEffectPreparation({"libduel_eng.DispatchEffectPreparation", MODULE,
     fn::DispatchEffectPreparation, swap_DispatchEffectPreparation});
 
 /* EU +0x496C4: operand selection may be resumable. Preserve its exact
@@ -100,7 +100,7 @@ SwapReg reg_DispatchEffectPreparation({"libduel_eng.DispatchEffectPreparation", 
 void swap_DispatchOperandSelection(SwapCtx &x) {
     x.ret(dispatchContextPair(x, EffectCallback::SelectOperands));
 }
-SwapReg reg_DispatchOperandSelection({"libduel_eng.DispatchOperandSelection", kModule,
+SwapReg reg_DispatchOperandSelection({"libduel_eng.DispatchOperandSelection", MODULE,
     fn::DispatchOperandSelection, swap_DispatchOperandSelection});
 
 /* These queries look up the program but never execute its callback.
@@ -108,19 +108,19 @@ SwapReg reg_DispatchOperandSelection({"libduel_eng.DispatchOperandSelection", kM
 void swap_HasEffectPreparation(SwapCtx &x) {
     x.ret(hasCallback(x, EffectCallback::PrepareCost));
 }
-SwapReg reg_HasEffectPreparation({"libduel_eng.HasEffectPreparation", kModule,
+SwapReg reg_HasEffectPreparation({"libduel_eng.HasEffectPreparation", MODULE,
     fn::HasEffectPreparation, swap_HasEffectPreparation});
 
 void swap_HasOperandSelection(SwapCtx &x) {
     x.ret(hasCallback(x, EffectCallback::SelectOperands));
 }
-SwapReg reg_HasOperandSelection({"libduel_eng.HasOperandSelection", kModule,
+SwapReg reg_HasOperandSelection({"libduel_eng.HasOperandSelection", MODULE,
     fn::HasOperandSelection, swap_HasOperandSelection});
 
 void swap_HasNativeResolverCallback(SwapCtx &x) {
     x.ret(hasCallback(x, EffectCallback::Resolve));
 }
-SwapReg reg_HasNativeResolverCallback({"libduel_eng.HasNativeResolverCallback", kModule,
+SwapReg reg_HasNativeResolverCallback({"libduel_eng.HasNativeResolverCallback", MODULE,
     fn::HasNativeResolverCallback, swap_HasNativeResolverCallback});
 
 } // namespace

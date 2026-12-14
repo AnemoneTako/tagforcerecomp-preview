@@ -4,7 +4,7 @@
 
 namespace {
 using namespace duel_eng;
-constexpr const char *kModule = "libduel_eng";
+constexpr const char *MODULE = "libduel_eng";
 namespace resolver_fn {
 constexpr uint32_t DispatchEffectResolution = offsetOf(0x09EB4F44);
 constexpr uint32_t RunSpecialResolutionStep = offsetOf(0x09E9964C); // operational name
@@ -59,7 +59,7 @@ void swap_DispatchEffectResolution(SwapCtx &x) {
     x.ret(x.callAddr(callback, context, phase, x.arg(2), x.arg(3),
         x.arg(4), x.arg(5), x.arg(6), x.arg(7)));
 }
-SwapReg reg_DispatchEffectResolution({"libduel_eng.DispatchEffectResolution", kModule,
+SwapReg reg_DispatchEffectResolution({"libduel_eng.DispatchEffectResolution", MODULE,
     resolver_fn::DispatchEffectResolution, swap_DispatchEffectResolution});
 
 } // namespace

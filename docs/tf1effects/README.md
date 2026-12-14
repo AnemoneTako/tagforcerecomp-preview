@@ -24,6 +24,7 @@ The command catalog is historical; identical numeric commands in different proto
 - [Engine map and reviewed layouts](ENGINE_MAP.md)
 - [Native callback dispatch contracts and batch 03 validation](EFFECT_DISPATCH.md)
 - [Native resolution and candidate storage contracts, batch 04](CANDIDATE_RESOLUTION.md)
+- [Native setup keys and progress reporting, batch 05](SETUP_KEYS.md)
 - [Contributor guide for humans and agents](CONTRIBUTOR_GUIDE.md)
 - [Runtime validation report](RUNTIME_VALIDATION.md)
 

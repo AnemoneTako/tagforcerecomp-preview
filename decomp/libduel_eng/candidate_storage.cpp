@@ -4,7 +4,7 @@
 
 namespace {
 using namespace duel_eng;
-constexpr const char *kModule = "libduel_eng";
+constexpr const char *MODULE = "libduel_eng";
 
 namespace candidate_fn {
 constexpr uint32_t AppendNativeCandidate = offsetOf(0x09F240B4);
@@ -44,7 +44,7 @@ void swap_AppendNativeCandidate(SwapCtx &x) {
     if (count < kCandidateSaturationIndex)
         ++count;
 }
-SwapReg reg_AppendNativeCandidate({"libduel_eng.AppendNativeCandidate", kModule,
+SwapReg reg_AppendNativeCandidate({"libduel_eng.AppendNativeCandidate", MODULE,
     candidate_fn::AppendNativeCandidate, swap_AppendNativeCandidate});
 
 /* The lookup is called with the low 16 bits of the card ID. The callback
@@ -76,7 +76,7 @@ void swap_ResetAndEnumerateCandidates(SwapCtx &x) {
     invokeEnumerator(x, index, owner, cardId, argument);
     x.ret(candidateCount(x));
 }
-SwapReg reg_ResetAndEnumerateCandidates({"libduel_eng.ResetAndEnumerateCandidates", kModule,
+SwapReg reg_ResetAndEnumerateCandidates({"libduel_eng.ResetAndEnumerateCandidates", MODULE,
     candidate_fn::ResetAndEnumerateCandidates, swap_ResetAndEnumerateCandidates});
 
 /* EU +0xB8C28: save count AFTER lookup, invoke the enumerator, and return
@@ -92,7 +92,7 @@ void swap_CountCandidateDelta(SwapCtx &x) {
     candidateCount(x) = previous;
     x.ret(current - previous);
 }
-SwapReg reg_CountCandidateDelta({"libduel_eng.CountCandidateDelta", kModule,
+SwapReg reg_CountCandidateDelta({"libduel_eng.CountCandidateDelta", MODULE,
     candidate_fn::CountCandidateDelta, swap_CountCandidateDelta});
 
 } // namespace

@@ -4,7 +4,7 @@
 
 namespace {
 using namespace duel_eng;
-constexpr const char *kModule = "libduel_eng";
+constexpr const char *MODULE = "libduel_eng";
 namespace fn {
 constexpr uint32_t IsSideInversionPolicyCard = offsetOf(0x09E88D4C);
 constexpr uint32_t AdvanceDuelRandomState = offsetOf(0x09EB3084);
@@ -49,7 +49,7 @@ void swap_IsSideInversionPolicyCard(SwapCtx &x) {
         x.ret(0); break;
     }
 }
-SwapReg reg_IsSideInversionPolicyCard({"libduel_eng.IsSideInversionPolicyCard", kModule,
+SwapReg reg_IsSideInversionPolicyCard({"libduel_eng.IsSideInversionPolicyCard", MODULE,
     fn::IsSideInversionPolicyCard, swap_IsSideInversionPolicyCard, true});
 
 /* Advance the original 32-bit LCG; retain unsigned wrap and extract bits 16..30. */
@@ -60,7 +60,7 @@ void swap_AdvanceDuelRandomState(SwapCtx &x) {
     seed = seed * kRngMultiplier + kRngIncrement;
     x.ret((seed >> 16) & 0x7FFFu);
 }
-SwapReg reg_AdvanceDuelRandomState({"libduel_eng.AdvanceDuelRandomState", kModule,
+SwapReg reg_AdvanceDuelRandomState({"libduel_eng.AdvanceDuelRandomState", MODULE,
     fn::AdvanceDuelRandomState, swap_AdvanceDuelRandomState, false,
     [](SwapCtx &x, Regions &out) { out.push_back({x.addr(kRngSeedOffset), sizeof(uint32_t)}); }});
 
@@ -78,7 +78,7 @@ void swap_IsResolverExecutionDeferred(SwapCtx &x) {
     const uint32_t reverseSide = (ctx.sourceEventHigh & kReverseSideMask) != 0;
     x.ret(x.at<uint32_t>(x.addr(kResolverCurrentSideOffset)) != (sourceSide ^ reverseSide));
 }
-SwapReg reg_IsResolverExecutionDeferred({"libduel_eng.IsResolverExecutionDeferred", kModule,
+SwapReg reg_IsResolverExecutionDeferred({"libduel_eng.IsResolverExecutionDeferred", MODULE,
     fn::IsResolverExecutionDeferred, swap_IsResolverExecutionDeferred, true});
 
 /* Search the sorted registry, including its final sentinel. Return its index,
@@ -99,7 +99,7 @@ void swap_FindCandidateEnumeratorIndex(SwapCtx &x) {
     x.ret(x.at<CandidateEnumeratorEntry>(start + first * sizeof(CandidateEnumeratorEntry)).cardId == id
         ? first : kMissingIndex);
 }
-SwapReg reg_FindCandidateEnumeratorIndex({"libduel_eng.FindCandidateEnumeratorIndex", kModule,
+SwapReg reg_FindCandidateEnumeratorIndex({"libduel_eng.FindCandidateEnumeratorIndex", MODULE,
     candidate_lookup_fn::FindCandidateEnumeratorIndex, swap_FindCandidateEnumeratorIndex, true});
 
 /* Serial lookup checks the caller's preferred parity first, then its inverse.
@@ -123,7 +123,7 @@ void swap_FindSerialByCardId(SwapCtx &x) {
     }
     x.ret(0);
 }
-SwapReg reg_FindSerialByCardId({"libduel_eng.FindSerialByCardId", kModule,
+SwapReg reg_FindSerialByCardId({"libduel_eng.FindSerialByCardId", MODULE,
     fn::FindSerialByCardId, swap_FindSerialByCardId, true});
 
 /* Count occupied monster slots, irrespective of face-up or effect eligibility. */
@@ -140,6 +140,6 @@ void swap_CountOccupiedMonsterRecords(SwapCtx &x) {
     }
     x.ret(count);
 }
-SwapReg reg_CountOccupiedMonsterRecords({"libduel_eng.CountOccupiedMonsterRecords", kModule,
+SwapReg reg_CountOccupiedMonsterRecords({"libduel_eng.CountOccupiedMonsterRecords", MODULE,
     fn::CountOccupiedMonsterRecords, swap_CountOccupiedMonsterRecords, true});
 }
