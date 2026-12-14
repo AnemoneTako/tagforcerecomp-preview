@@ -49,6 +49,7 @@ static_assert(sizeof(SerialCardEntry) == 4, "serial card record layout");
 
 /* A four-ID policy in the native summon submission path, not a summon-method classifier.
  * The original compares the full argument, without masking it to 13 bits. */
+/* EU +0x1D54C: a0 = full card ID; r2 = 0 or 1. No guest writes. */
 void swap_IsSideInversionPolicyCard(SwapCtx &x) {
     switch (x.arg(0)) {
     case 6802: case 6644: case 5738: case 5496:
@@ -61,6 +62,8 @@ SwapReg reg_IsSideInversionPolicyCard({"libduel_eng.IsSideInversionPolicyCard", 
     fn::IsSideInversionPolicyCard, swap_IsSideInversionPolicyCard, true});
 
 /* Advance the original 32-bit LCG; retain unsigned wrap and extract bits 16..30. */
+/* EU +0x47884: no arguments; r2 = next 15-bit value. Writes the seed
+ * word exactly once. The declared region lets verify mode compare the write. */
 void swap_AdvanceDuelRandomState(SwapCtx &x) {
     auto &seed = x.at<uint32_t>(x.addr(kRngSeedOffset));
     seed = seed * kRngMultiplier + kRngIncrement;
@@ -72,6 +75,8 @@ SwapReg reg_AdvanceDuelRandomState({"libduel_eng.AdvanceDuelRandomState", kModul
 
 /* The disable word is checked before dereferencing the context. Compare the
  * entire native side word, not just its least-significant bit. */
+/* EU +0x49B6C: a0 = context guest address; r2 = Boolean gate.
+ * No transport enqueue here. The disabled path need not read a0. */
 void swap_IsResolverExecutionDeferred(SwapCtx &x) {
     if (!x.at<uint32_t>(x.addr(kResolverDeferEnabledOffset))) {
         x.ret(0);
@@ -87,6 +92,8 @@ SwapReg reg_IsResolverExecutionDeferred({"libduel_eng.IsResolverExecutionDeferre
 
 /* Search the sorted registry, including its final sentinel. Return its index,
  * not the entry address; absent IDs return -1. */
+/* EU +0xB8B58: a0 = card ID; r2 = index or 0xFFFFFFFF. No writes.
+ * The terminal 0xFFFF row is searchable; lookup does not invoke its callback. */
 void swap_FindCandidateEnumeratorIndex(SwapCtx &x) {
     const uint32_t id = x.arg(0);
     const uint32_t start = x.addr(kCandidateEnumeratorOffset);
@@ -106,6 +113,9 @@ SwapReg reg_FindCandidateEnumeratorIndex({"libduel_eng.FindCandidateEnumeratorIn
 
 /* Serial lookup checks the caller's preferred parity first, then its inverse.
  * The native input is used verbatim; 0 is also the miss value. */
+/* EU +0xDEDA4: a0 = preferred parity (observed domain 0/1), a1 = ID.
+ * r2 = first matching serial or zero; serial zero can itself match.
+ * Do not turn this into a unique-card lookup or change its miss value. */
 void swap_FindSerialByCardId(SwapCtx &x) {
     const uint32_t preference = x.arg(0), id = x.arg(1);
     const uint32_t table = x.addr(kSerialCardTableOffset);
@@ -126,6 +136,8 @@ SwapReg reg_FindSerialByCardId({"libduel_eng.FindSerialByCardId", kModule,
     fn::FindSerialByCardId, swap_FindSerialByCardId, true});
 
 /* Count occupied monster slots, irrespective of face-up or effect eligibility. */
+/* EU +0xE2354: a0 = player (low bit used); r2 = count in slots 0..4.
+ * Read-only; occupancy is distinct from active effects or zone availability. */
 void swap_CountOccupiedMonsterRecords(SwapCtx &x) {
     const uint32_t player = x.arg(0) & 1u;
     const uint32_t slots = x.moved(kFieldCardSlots, kModuleBase) + player * kPlayerRecordStride;
