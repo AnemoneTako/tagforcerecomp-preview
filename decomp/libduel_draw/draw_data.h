@@ -15,6 +15,12 @@ constexpr uint32_t kDrawFlagsWord = 0x09E4CAE4;
 
 /* The two screen sides (0 and 1) map to the engine's player index through this table. The viewer's side is not always player 0. */
 constexpr uint32_t kSideToDuelPlayer = 0x09E6B6A8;
+/* View-side/player mappings used by the duel-view engine accessors. */
+struct DuelSideMappings {
+    uint32_t duelPlayerByViewSide[2];
+    uint32_t viewSideByDuelPlayer[4];
+};
+static_assert(offsetof(DuelSideMappings, viewSideByDuelPlayer) == 8, "duel side reverse-map offset");
 /* A word the drawing code tests for "not zero"; its meaning is not mapped yet. */
 constexpr uint32_t kDrawStateWord09E6B6F4 = 0x09E6B6F4;
 constexpr uint32_t kDuelDrawHeapHandle = 0x09E67180;
@@ -66,6 +72,16 @@ constexpr uint32_t kNeutralTurnPlayer = 2;   /* the engine's turn-player value w
 
 /* Exports of libduel_eng that the drawing code calls (by NID; names are what the function returns or does). */
 namespace eng_export {
+constexpr uint32_t GetDuelViewModeBit = 0xAA91D845;
+constexpr uint32_t GetTurnPlayerForView = 0xD476C5C3;
+constexpr uint32_t GetDuelPhaseForView = 0x684897F4;
+constexpr uint32_t GetDuelTurnForView = 0xE55C82A4;
+constexpr uint32_t GetDuelListIdForView = 0x7F9F4CA7;
+constexpr uint32_t GetHandCardUidForViewPlayer = 0x24DA30F0;
+constexpr uint32_t GetZoneDCardUidForViewPlayer = 0x3B5266EC;
+constexpr uint32_t GetZoneCCardUidForViewPlayer = 0xD5A81C05;
+constexpr uint32_t GetGraveyardCardUidForViewPlayer = 0x8F8E27C7;
+constexpr uint32_t GetZoneFCardUidForViewPlayer = 0x6C1AC035;
 constexpr uint32_t IsDuelTargetAllowed = 0x331C6B94;
 constexpr uint32_t GetPlayerWord14 = 0x5150628D;       /* word at +0x14 of the player's duel record */
 constexpr uint32_t GetPlayerWord1C = 0xC16BC388;       /* word at +0x1C of the player's duel record */
