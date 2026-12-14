@@ -59,15 +59,19 @@ The engine's export table hands these small accessors to the manager, drawing an
 |---|---:|---|
 | `GetDuelRequestBuffer` | `FUN_09f622d0` | Returns the address of the duel request buffer used by the networking path. |
 | `GetDuelHostArguments` | `FUN_09f62e10` | Copies the four saved host callback arguments to the caller's 16-byte buffer. |
+| `SetDuelHostCallback` | `FUN_09f62e04` | Saves the host callback address at `0x09F7E010`. |
 | `GetDuelPlayerRecords` | `FUN_09f622c4` | Returns the base address of the two duel player records. |
 | `GetPlayerDuelDeckBuffer` | `FUN_09f622dc` | Returns the selected player's `0x108`-byte duel deck buffer address; the original does not mask the player index. |
 | `GetDuelUnknown3830Value` | `FUN_09f623f4` | Reads a 16-bit entry from the array at `0x09F7D51C` using the argument as an index; the data's meaning is not mapped. |
 | `GetDuelSetupValue228` | `FUN_09f6240c` | Reads the 32-bit word at setup-data offset `0x228` (`0x09F77AA8`); its meaning is not mapped. |
+| `SetDuelSetupValue10` / `SetDuelSetupValue224` / `SetDuelSetupValue228` | `FUN_09f62768` / `FUN_09f62780` / `FUN_09f62798` | Store the supplied word at the corresponding setup-data offset. |
+| `GetDuelModeBit` | `FUN_09f625ec` | Returns one bit from the duel mode word, using the low five bits of the requested bit index. |
 | `GetTurnPlayer` / `GetPhase` / `GetTurnNumber` | `FUN_09f62600` / `FUN_09f6260c` / `FUN_09f62644` | Whose turn, the phase number, the turn counter (from 0). |
 | `IsMainPhase` | `FUN_09f62618` | True in phase 2 or 4 (Main 1 / Main 2). |
 | `IsGlobal7D478State3` / `GetGlobal7D47C` | `FUN_09f62650` / `FUN_09f62664` | Two duel-wide words whose meaning is not mapped yet. |
 | `GetDuel47DCValue` | `FUN_09f62c1c` | Reads a halfword through the optional pointer at `0x09F7866C`, returning 0 when the pointer is null. |
 | `GetDuelGlobal7D4B4` | `FUN_09f62b8c` | Reads the duel global at `0x09F7D4B4`; the US export calls it W624, but its meaning is not mapped. |
+| `SetDuelGlobal7D4B4` | `FUN_09f62b98` | Stores a word at the same duel global read by `GetDuelGlobal7D4B4`. |
 | `SetGlobal77880` / `GetGlobal77880` | `FUN_09f62670` / `FUN_09f6267c` | Store/read `0x09F77880` (random seed or setup mode: not settled). |
 | `SetLocalPlayer` / `GetLocalPlayer` / `GetLocalOpponent` | `FUN_09f62688` / `FUN_09f62694` / `FUN_09f626a0` | The player shown at the bottom, and the other one. |
 | `IsLocalPlayer` / `IsLocalOpponent` | `FUN_09f626b0` / `FUN_09f626c4` | Compare a player with the local player / its opponent. |
@@ -109,6 +113,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`GetDuelModeBit`, `SetDuelSetupValue10`, `SetDuelSetupValue224`, `SetDuelSetupValue228`, `SetDuelGlobal7D4B4`, and `SetDuelHostCallback` were added as one duel-configuration API batch. Replaying `sessao_20261213_172841` through frame 18,000 reached `SetDuelHostCallback` and `SetDuelSetupValue10` without a mismatch; the other four functions were not called and remain runtime-unverified.
 
 `GetDuelPickLimit` (`FUN_09eb2a80`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this limit remains unverified.
 
