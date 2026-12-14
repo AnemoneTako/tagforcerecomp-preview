@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 32, todo 1042, verified 1034 (of 2108).
+Totals: done 33, todo 1040, verified 1035 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -665,7 +665,7 @@ Totals: done 32, todo 1042, verified 1034 (of 2108).
 | `08823F08` |  |  | verified | 21 chains4 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08823F4C` |  |  | verified | 45 chains28 | 20000 direct calls: same results with swaps on and skipped |
 | `08823FD4` |  |  | verified | 26 chains9 | 20000 direct calls: same results with swaps on and skipped; verify clean |
-| `0882402C` |  |  | todo |  |  |
+| `0882402C` |  |  | done | 68 chains51 | 20000 direct calls with every callee caught: same results with swaps on and skipped; not reached in the replay |
 | `088240DC` |  |  | todo |  |  |
 | `0882418C` |  |  | todo |  |  |
 | `088243D4` |  |  | todo |  |  |
@@ -994,7 +994,7 @@ Totals: done 32, todo 1042, verified 1034 (of 2108).
 | `0883751C` |  |  | todo |  |  |
 | `088377FC` |  |  | verified | 54 chains37 | 20000 direct calls: same results with swaps on and skipped |
 | `0883788C` |  |  | todo |  |  |
-| `0883794C` |  |  | todo |  |  |
+| `0883794C` |  |  | verified | 68 chains51 | reached in the replay; verify clean; 20000 direct calls on random tables: same results; mutation flagged 461 times |
 | `088379D4` |  |  | todo |  |  |
 | `08837CA4` |  |  | todo |  |  |
 | `08837DBC` |  |  | todo |  |  |

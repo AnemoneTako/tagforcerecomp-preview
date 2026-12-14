@@ -75,6 +75,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Forty-eighth call chain set: finishing a text box, the start-up of the game's systems | [chains48.cpp](chains48.cpp), [small.h](small.h) | 2 |
 | Forty-ninth call chain set: removing a network entry, a binary search in a fixed table of 101 entries keyed by 16-bit codes | [chains49.cpp](chains49.cpp), [small.h](small.h) | 2 |
 | Fiftieth call chain set: building a two-part panel on the current layer, drawing a text line at a given position | [chains50.cpp](chains50.cpp), [small.h](small.h) | 2 |
+| Fifty-first call chain set: a request that only runs for kind 5, a binary search in a sorted table of ids | [chains51.cpp](chains51.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1276,3 +1277,19 @@ Checked:
   went from 1,962 to 1,964.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).
+
+## Fifty-first call chain set ([chains51.cpp](chains51.cpp), [small.h](small.h))
+
+- A request for kind 5 only: copies a three-byte header to the stack, asks for two results through a pair of
+  pointers to stack words, prepares, builds a message from the two results and sends it (returns 2, else 0).
+- A binary search in a sorted table of ids (count at +14, entry list at +8), comparing entries without their top bit;
+  returns the address of the matching slot or 0. Like the original, it starts with the upper bound at the count and
+  stops once the lower bound reaches the middle, so the first slot is never matched.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,991 times, with random sorted tables and
+  every call the request makes caught. The hash was the same with the swaps on, skipped and verified
+  (`2efa18da90f1308d`). A deliberate mistake in the search's lower bound was flagged by verify 461 times (and,
+  run without verify, crashed the game, since the search is used in play). Active swaps went from 1,964 to 1,966.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The search is reached in play (verified); the request is not (done).
