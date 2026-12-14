@@ -21,6 +21,11 @@
 | `DepthEnable`, `BlendEnable` | `FUN_09a37898`, `FUN_09a378e4` | Toggle GE depth/blend state and configure depth writes or the blend equation. |
 | `CameraEnd`, `ClearStencil`, `SetDrawOffset` | `FUN_09a37ef0`, `FUN_09a37f90`, `FUN_09a37fd8` | Restore camera matrix stacks and append viewport, clear, and offset commands to a layer's display list. |
 | `GetFramebufferAddress`, `MultiplyModelViewProjection` | `FUN_09a38024`, `FUN_09a38248` | Select a framebuffer in EDRAM and combine projection, view, and current model matrices. |
+| `ConfigureHelpIndexFont`, `IsHelpHeading` | `FUN_09a72664`, `FUN_09a726d8` | Set the help index's text style and recognize its localized heading marker. |
+| `DrawUiRectangle`, `DrawScaledUiSprite` | `FUN_09a72718`, `FUN_09a727d8` | Append a solid rectangle or a scaled sprite to the UI display list. |
+| `ClearHelpText`, `ConfigureHelpTextFont` | `FUN_09a72d98`, `FUN_09a72f38` | Release and reset the help-text window state, then configure its font. |
+| `GetHelpSceneAction`, `ConfigureHelpSceneHeadingFont` | `FUN_09a73d68`, `FUN_09a74088` | Map pad input to help-scene actions and set the heading font. |
+| `ClearHelpGuide`, `ConfigureHelpGuideFont` | `FUN_09a745e0`, `FUN_09a74614` | Release and reset the help-guide window state, then configure its font. |
 
 ## Verification
 
@@ -31,3 +36,5 @@ Chosen from `tools/decomp/decomp_cobertura.sh` on the Free Duel session `sessao_
 The seven render-state and camera helpers above are submitted as a grouped batch. The six display-list/matrix functions call GE helpers with stateful side effects and therefore are not eligible for automatic result comparison. `DepthEnable`, `BlendEnable` and `GetFramebufferAddress` ran in the focused replay of `sessao_20261213_172841` through frame 18,000; `GetFramebufferAddress` had no mismatch. The other four helpers were not reached by that session and remain unverified at runtime.
 
 The nine side-to-player wrappers above were included in a focused verify replay of `sessao_20261213_172841` through frame 18,000. The replay finished without mismatch or crash, but it did not call any of these nine functions, so they remain unverified at runtime.
+
+The ten help UI functions above are a grouped batch. The font, window, and drawing helpers change engine or display-list state and are not eligible for result-only verification; the action and heading queries are eligible. Runtime coverage depends on opening the help screens, and this batch has not yet been exercised in a replay.
