@@ -634,6 +634,26 @@ constexpr uint32_t CardIsQuadD = off(0x0884CF0C);
 constexpr uint32_t CardIsQuadE = off(0x0884E494);
 constexpr uint32_t CardCheckChain = off(0x0884E794);
 constexpr uint32_t QueueEntryAdd = off(0x0885180C);
+/* batch 26 (chains9.cpp) */
+constexpr uint32_t SoundObjectEntry16 = off(0x0885BD90);
+constexpr uint32_t SoundObjectWord = off(0x0885BDD4);
+constexpr uint32_t GpuPair5C5D = off(0x0883A984);
+constexpr uint32_t GpuPair5558 = off(0x0883A9E4);
+constexpr uint32_t GpuPairE8E9 = off(0x0883B8CC);
+constexpr uint32_t SaveTripleGetB = off(0x0883E948);
+constexpr uint32_t SaveBestEntry = off(0x0883FE9C);
+constexpr uint32_t SoundSlotFind = off(0x0885C038);
+constexpr uint32_t GpuStateRestore = off(0x08832FB8);
+constexpr uint32_t PanelDrawA = off(0x08853C60);
+constexpr uint32_t PanelDrawB = off(0x08853CDC);
+constexpr uint32_t SaveFlagBit3Set = off(0x0883F2A0);
+constexpr uint32_t DrawItemRaise = off(0x08837404);
+constexpr uint32_t SoundBankCall = off(0x088635D8);
+constexpr uint32_t ErrorContextSet = off(0x0883BEB8);
+constexpr uint32_t EventKind5Run = off(0x08823FD4);
+constexpr uint32_t TextAreaDraw = off(0x088563D0);
+constexpr uint32_t DrawWithC = off(0x08836878);
+constexpr uint32_t MovieStartChain = off(0x088698C8);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -795,4 +815,11 @@ constexpr uint32_t kRingStart = 0x08902098;    /* where the 16-slot ring search 
 constexpr uint32_t kRingSlots = 0x08901C90;    /* 16 slots of 64 bytes */
 constexpr uint32_t kHandlerChain = 0x088F88A4; /* pointer to the current handler pair */
 constexpr uint32_t kSaveInfoWord = 0x08A65324; /* a save data word passed on with the save info */
+/* batch 26 (chains9.cpp) */
+constexpr uint32_t kSoundObjectCount = 0x08C2416C; /* how many sound objects there are */
+constexpr uint32_t kGpuSavedState = 0x089020DC;    /* a saved GPU state, -1 when none */
+constexpr uint32_t kErrorContext = 0x08903F38;     /* error context block (+84: the current object) */
+constexpr uint32_t kErrorFormat = 0x088EC948;      /* text copied into the path buffer by ErrorContextSet */
+constexpr uint32_t kPanelTableA = 0x088EDD5C;      /* six-entry panel tables */
+constexpr uint32_t kPanelTableB = 0x088EDD98;
 }  // namespace boot
