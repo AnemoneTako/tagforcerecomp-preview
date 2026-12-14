@@ -817,6 +817,12 @@ constexpr uint32_t NumberToText16 = off(0x08840C38);
 constexpr uint32_t CardInFixedSet = off(0x0884CBC4);
 constexpr uint32_t ModuleTableSetup = off(0x08856DA0);
 constexpr uint32_t ScreenEffectSet = off(0x08823A30);
+/* batch 47 (chains30.cpp) */
+constexpr uint32_t PeerTimeoutTick = off(0x08866D70);
+constexpr uint32_t CardInSetB = off(0x0884E1F8);
+constexpr uint32_t CardInSetC = off(0x0884E4D8);
+constexpr uint32_t ByteKeyLookup = off(0x088406E8);
+constexpr uint32_t FlagMessageHandle = off(0x0884AFA0);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

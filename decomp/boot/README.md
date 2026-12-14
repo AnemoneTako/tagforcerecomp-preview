@@ -54,6 +54,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Twenty-seventh call chain set: submitting an audio buffer, opening a card pick, resetting a voice slot, a fixed list check, opening a file with a fixed extension | [chains27.cpp](chains27.cpp), [small.h](small.h) | 5 |
 | Twenty-eighth call chain set: running a screen effect, stepping a stream chunk, finding a pick entry, binding a texture file, sending a command mode | [chains28.cpp](chains28.cpp), [small.h](small.h) | 5 |
 | Twenty-ninth call chain set: a held-button repeat tick, a number as 16-bit text, a fixed set of cards, setting up the module table, setting a screen effect | [chains29.cpp](chains29.cpp), [small.h](small.h) | 5 |
+| Thirtieth call chain set: counting down peer timeouts, two more fixed card sets, a lookup by byte key, an on/off message handler | [chains30.cpp](chains30.cpp), [small.h](small.h) | 5 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -947,3 +948,16 @@ Checked:
   1,897 to 1,902.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (3 of the 5 reached in play).
+
+## Thirtieth call chain set ([chains30.cpp](chains30.cpp), [small.h](small.h))
+
+- Counting down the timers of the 9 network peers (a peer whose timer runs out is passed on to expire).
+- Two more checks against eight fixed card numbers each, and a lookup in a fixed table of 111 entries by a byte key.
+- A small message handler for an on/off value (turn on, turn off, ask, copy).
+
+Checked:
+- The direct-call plugin hooked 24 destinations and made 20,000 random calls, each function at least 3,928 times.
+  The hash was the same with the swaps on and skipped (`9ecd50abd00ebd52`). A deliberate mistake in one card set was
+  flagged by verify (the function is pure) for that function only, 255 times. Active swaps went from 1,902 to 1,907.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (none of the 5 is reached in that replay, so the direct calls are the proof).
