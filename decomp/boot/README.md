@@ -85,6 +85,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-eighth call chain set: writing a number as 16-bit text | [chains58.cpp](chains58.cpp), [small.h](small.h) | 1 |
 | Fifty-ninth call chain set: running a step into a fresh display list and sending it | [chains59.cpp](chains59.cpp), [small.h](small.h) | 2 |
 | Sixtieth call chain set: a third display list run, the growth progress from the system save | [chains60.cpp](chains60.cpp), [small.h](small.h) | 2 |
+| Sixty-first call chain set: a fourth display list run, taking an entry out of a ring list by id | [chains61.cpp](chains61.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1425,3 +1426,18 @@ Checked:
   deliberate mistake in each changed the hash for both. Active swaps went from 1,980 to 1,982.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Neither is reached in play (done).
+
+## Sixty-first call chain set ([chains61.cpp](chains61.cpp), [small.h](small.h))
+
+- A fourth display list run like the fifty-ninth set: the opened list goes through 0883599C and then
+  0883967C(that, a, b, c, d, e), with the last two in r8 and r9.
+- Taking an entry out of a ring list (next at +0, previous at +4) by its 16-bit id at +30: clears its +8 word,
+  releases it through 08832794 when +16 is set, unlinks it and returns the new head (0 when it was alone; the head
+  unchanged when no entry matches).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,930 times, with rings of 1 to 4 entries
+  and every call they make caught. The hash was the same with the swaps on, skipped and verified
+  (`d7be0b6f69f5d54d`). A deliberate mistake in each changed the hash for both. Active swaps went from 1,982 to 1,984.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The ring removal is reached in play (verified); the list run is not (done).

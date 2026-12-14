@@ -928,6 +928,9 @@ constexpr uint32_t SubListRunB = off(0x08835C98);
 /* batch 77 (chains60.cpp) */
 constexpr uint32_t SubListRunC = off(0x08834D3C);
 constexpr uint32_t GrowthProgressGet = off(0x0883D878);
+/* batch 78 (chains61.cpp) */
+constexpr uint32_t SubListRunD = off(0x08836620);
+constexpr uint32_t RingRemoveById = off(0x08832704);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
