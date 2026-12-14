@@ -467,6 +467,45 @@ constexpr uint32_t SaveItemMarkTop = off(0x0883E0F0);
 constexpr uint32_t SaveItemMarkLow = off(0x0883E1F8);
 constexpr uint32_t SaveItemMark3 = off(0x0883E260);
 constexpr uint32_t SaveConfigTop2Set = off(0x0883F124);
+/* batch 21 (chains4.cpp) */
+constexpr uint32_t SaveConfigBits45Set = off(0x0883F1F4);
+constexpr uint32_t SaveConfigBits34Set = off(0x0883F480);
+constexpr uint32_t SaveConfigLow3SetB = off(0x088404BC);
+constexpr uint32_t CardIndexOf = off(0x0884B43C);
+constexpr uint32_t CardIsPairA = off(0x0884CE50);
+constexpr uint32_t CardIsPairB = off(0x0884E61C);
+constexpr uint32_t SoundCurrentEntry = off(0x0885EB80);
+constexpr uint32_t NetLocalInit = off(0x0886C174);
+constexpr uint32_t EffectAreaInit = off(0x088290E8);
+constexpr uint32_t EffectAreaInitWith = off(0x0882912C);
+constexpr uint32_t Mat2IsIdentity = off(0x0881BB2C);
+constexpr uint32_t FontFlushPush = off(0x08846DBC);
+constexpr uint32_t MovieQueueSet = off(0x0885016C);
+constexpr uint32_t MovieQueuePop = off(0x08850990);
+constexpr uint32_t NetSendIfNotOne = off(0x0886A6FC);
+constexpr uint32_t LibcPassThreeA = off(0x08815234);
+constexpr uint32_t LibcPassThreeB = off(0x0881648C);
+constexpr uint32_t EffectCopyIfFive = off(0x08828F84);
+constexpr uint32_t EffectSlotLoad = off(0x0882ADF8);
+constexpr uint32_t FontPendingSet = off(0x08846D4C);
+constexpr uint32_t SoundEntryApply = off(0x0886014C);
+constexpr uint32_t Mat4Copy = off(0x0881C400);
+constexpr uint32_t SystemFlagsSet = off(0x0883CC98);
+constexpr uint32_t SaveEntryLow2Set = off(0x0883EF50);
+constexpr uint32_t NetStepA = off(0x08867C58);
+constexpr uint32_t NetStepB = off(0x08867C94);
+constexpr uint32_t SoundHeapCallIfPositive = off(0x08862FCC);
+constexpr uint32_t SaveItemOpenOrMake = off(0x0884B8FC);
+constexpr uint32_t SoundFindStart = off(0x088632A8);
+constexpr uint32_t SoundSumTwo = off(0x0886351C);
+constexpr uint32_t SaveStateShortSet = off(0x0883E908);
+constexpr uint32_t ScriptStartOnce = off(0x088331F8);
+constexpr uint32_t SoundScaleClamp = off(0x08860360);
+constexpr uint32_t SoundAverageLevel = off(0x0885AE0C);
+constexpr uint32_t EffectRunIfFiveA = off(0x08823468);
+constexpr uint32_t EffectRunIfFiveB = off(0x08823F08);
+constexpr uint32_t ModuleStackCall = off(0x08852E84);
+constexpr uint32_t SoundCall256 = off(0x088610C0);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -592,4 +631,16 @@ constexpr uint32_t kSoundSlots = 0x08C21780;       /* 16 sound slots of 16 bytes
 constexpr uint32_t kSoundBusy = 0x08C218B4;        /* nonzero while the sound system is busy (halfword) */
 constexpr uint32_t kSoundCuePair = 0x08C24150;     /* two cue bytes stored by SoundCueSetPair */
 constexpr uint32_t kGpuJumpSlot = 0x08903F24;      /* where the next two graphics command words are written */
+/* batch 21 (chains4.cpp) */
+constexpr uint32_t kSoundEntryIndex = 0x08C218F0;  /* the current sound entry index (signed halfword), entries follow */
+constexpr uint32_t kNetLocalBlock = 0x08E3C210;    /* a 268-byte network block cleared by NetLocalInit */
+constexpr uint32_t kNetLocalPool = 0x08E3B9E0;     /* 2048-byte pool set up by NetLocalInit */
+constexpr uint32_t kEffectArea = 0x088F88C0;       /* the 0x91A0-byte effect area */
+constexpr uint32_t kEffectPool = 0x088F88B0;       /* the effect area's pool header */
+constexpr uint32_t kEffectAreaWord = 0x08901A40;   /* the effect area's pool answer, then a ready flag */
+constexpr uint32_t kMovieQueueAdd = 0x08BEF794;    /* added to a movie queue value when -1 is given */
+constexpr uint32_t kNetSendState = 0x08E3B2EC;     /* network send state (1 = do not send); data follows */
+constexpr uint32_t kEffectCopyTo = 0x088F88A8;     /* where EffectCopyIfFive copies to */
+constexpr uint32_t kEffectSlots = 0x08901B34;      /* effect slots of 60 bytes */
+constexpr uint32_t kScriptRunning = 0x08903124;    /* nonzero while a script is running */
 }  // namespace boot
