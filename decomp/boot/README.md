@@ -82,6 +82,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-fifth call chain set: one more fixed card id list, a node's horizontal span clipped to the screen | [chains55.cpp](chains55.cpp), [small.h](small.h) | 2 |
 | Fifty-sixth call chain set: sending a network entry's message with a 16-bit tag | [chains56.cpp](chains56.cpp), [small.h](small.h) | 1 |
 | Fifty-seventh call chain set: freeing open streams' buffers, a deck recipe's name in the game's language | [chains57.cpp](chains57.cpp), [small.h](small.h) | 2 |
+| Fifty-eighth call chain set: writing a number as 16-bit text | [chains58.cpp](chains58.cpp), [small.h](small.h) | 1 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1382,3 +1383,16 @@ Checked:
   verified (`43d218ad15d947d6`). A deliberate mistake in each changed the hash. Active swaps went from 1,975 to 1,977.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   The recipe name is reached in play (verified); the stream cleanup is not (done).
+
+## Fifty-eighth call chain set ([chains58.cpp](chains58.cpp), [small.h](small.h))
+
+- Writing a number as 16-bit text: digits lowest first, padded with '0' to a width, ended with 0, then reversed;
+  returns the length. The game takes each digit as the remainder by 15 (10 to 14 become a given letter plus the
+  remainder) while stepping the value down by tens; the swap keeps that exactly.
+
+Checked:
+- The direct-call plugin made 20,000 random calls with small, negative and large values and random widths. The hash
+  was the same with the swap on, skipped and verified (`c87080c9e5fa3ada`). A deliberate mistake (remainder by 16)
+  changed the hash. Active swaps went from 1,977 to 1,978.
+- A full replay gave 15 of 15 identical screenshots with the swap on and skipped, and a long verify replay was clean.
+  Not reached in play (done).

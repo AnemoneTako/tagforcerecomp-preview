@@ -920,6 +920,8 @@ constexpr uint32_t NetEntrySend = off(0x0886771C);
 /* batch 74 (chains57.cpp) */
 constexpr uint32_t StreamBuffersFree = off(0x0881064C);
 constexpr uint32_t RecipeNameGet = off(0x0884A5CC);
+/* batch 75 (chains58.cpp) */
+constexpr uint32_t NumberToWideText = off(0x08840CC0);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

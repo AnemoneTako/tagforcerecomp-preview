@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 42, todo 1029, verified 1037 (of 2108).
+Totals: done 43, todo 1028, verified 1037 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -1285,7 +1285,7 @@ Totals: done 42, todo 1029, verified 1037 (of 2108).
 | `08840B3C` | ReverseWideText | clib.cpp | verified | 01 clib | replay identical on/off; TF_DECOMP_VERIFY clean in replay and direct-call test |
 | `08840BB0` |  |  | verified | 49 chains32 | 20000 direct calls: same results with swaps on and skipped |
 | `08840C38` |  |  | verified | 46 chains29 | 20000 direct calls: same results with swaps on and skipped |
-| `08840CC0` |  |  | todo |  |  |
+| `08840CC0` |  |  | done | 75 chains58 | 20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay |
 | `08840D6C` |  |  | todo |  |  |
 | `08840E6C` |  |  | todo |  |  |
 | `088413C8` |  |  | verified | 48 chains31 | 20000 direct calls: same results with swaps on and skipped |
