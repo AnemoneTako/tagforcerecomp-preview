@@ -42,6 +42,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifteenth call chain set: a frame match counter, a panel request, a capped save value, a scaled sound step, a pool block, a file name's dot, a font line width, a 16-bit text reader | [chains15.cpp](chains15.cpp), [small.h](small.h) | 8 |
 | Sixteenth call chain set: a handle pass-on, free sound slots, a sound entry's address, a sound player state, a panel's last value, a frame slot check, the steps on entering a scene, a sound group start | [chains16.cpp](chains16.cpp), [small.h](small.h) | 8 |
 | Seventeenth call chain set: two effect commands, reading and resetting a file header's size, random capital letters, a save entry flag, finding a sound by its id | [chains17.cpp](chains17.cpp), [small.h](small.h) | 7 |
+| Eighteenth call chain set: two packed graphics commands, a screen mode check, a file table search, swapping a stream limit, writing a 16-bit text character | [chains18.cpp](chains18.cpp), [small.h](small.h) | 6 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -735,3 +736,21 @@ Checked:
   Active swaps went from 1,824 to 1,831.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 7 reached).
+
+## Eighteenth call chain set ([chains18.cpp](chains18.cpp), [small.h](small.h))
+
+- Two packed graphics commands: one sends 0xDF, 0xE0 and 0xE1 words together, the other sends 0xC0 and 0xC1 words
+  and keeps the new 0xC0 base.
+- A screen mode check that asks the mode reader for a change and then sets mode -1 or 33, and a search of the sorted
+  16-byte file table that answers an entry's second word (and stores its third).
+- Swapping a stream's limit 0 or 1 for a new value, and writing one character into 16-bit text (as two halves above
+  0xFFFF, the replacement character for values that cannot be written).
+
+Checked:
+- The direct-call plugin hooked 21 destinations and made 20,000 random calls, each function at least 3,257 times.
+  The hash was the same with the swaps on, skipped and under `TF_DECOMP_VERIFY` (`ef870a59da57a0be`), with no
+  mismatch. A deliberate mistake in the third command of the 0xDF group changed only that function. The first draft
+  of the text writer left two spare registers different from the original; the plugin caught it and it was fixed.
+  Active swaps went from 1,831 to 1,837.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (3 of the 6 reached).

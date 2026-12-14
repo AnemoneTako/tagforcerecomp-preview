@@ -734,6 +734,13 @@ constexpr uint32_t FileHeaderReset = off(0x0882FD78);
 constexpr uint32_t RandomLetters = off(0x08869208);
 constexpr uint32_t SaveEntryFlagSet = off(0x0883E15C);
 constexpr uint32_t SoundIdRecord = off(0x0885F274);
+/* batch 35 (chains18.cpp) */
+constexpr uint32_t GpuTripleDF = off(0x0883B6B8);
+constexpr uint32_t GpuPairC0 = off(0x0883B014);
+constexpr uint32_t ScreenModeCheck = off(0x08869914);
+constexpr uint32_t FileTableFind = off(0x0882F2D8);
+constexpr uint32_t StreamLimitSwap = off(0x0882CD88);
+constexpr uint32_t TextPutChar16 = off(0x08818EE0);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
