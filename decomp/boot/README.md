@@ -77,6 +77,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fiftieth call chain set: building a two-part panel on the current layer, drawing a text line at a given position | [chains50.cpp](chains50.cpp), [small.h](small.h) | 2 |
 | Fifty-first call chain set: a request that only runs for kind 5, a binary search in a sorted table of ids | [chains51.cpp](chains51.cpp), [small.h](small.h) | 2 |
 | Fifty-second call chain set: drawing a two-part count badge, resetting the screen state block | [chains52.cpp](chains52.cpp), [small.h](small.h) | 2 |
+| Fifty-third call chain set: reading one of four flags from a record, a check for ten fixed card ids | [chains53.cpp](chains53.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1310,3 +1311,17 @@ Checked:
   by verify for the reset 9,912 times. Active swaps went from 1,966 to 1,968.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   The reset is reached in play (verified); the badge is not (done).
+
+## Fifty-third call chain set ([chains53.cpp](chains53.cpp), [small.h](small.h))
+
+- Reading a flag: gets the record and returns bit 5, 6 or 7 of its second byte (for 0, 1, 2) or bit 0 of its third
+  byte (for 3); anything else gives 0.
+- A check for ten fixed card ids: 1 for 5509 to 5517 and for 4893, else 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,991 times, with ids around the edges of
+  the list. The hash was the same with the swaps on, skipped and verified (`94a05eda09c5ac7e`). A deliberate mistake
+  in both changed the hash for both and was flagged by verify 383 times for the id check. Active swaps went from
+  1,968 to 1,970.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).

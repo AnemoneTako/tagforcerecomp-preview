@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 34, todo 1038, verified 1036 (of 2108).
+Totals: done 36, todo 1036, verified 1036 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -1224,7 +1224,7 @@ Totals: done 34, todo 1038, verified 1036 (of 2108).
 | `0883F2A0` |  |  | verified | 26 chains9 | 20000 direct calls: same results with swaps on and skipped; verify clean |
 | `0883F300` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883F330` |  |  | todo |  |  |
-| `0883F400` |  |  | todo |  |  |
+| `0883F400` |  |  | done | 70 chains53 | 20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay |
 | `0883F480` |  |  | verified | 21 chains4 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883F4C4` |  |  | verified | 16 fields2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883F4EC` |  |  | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
@@ -1469,7 +1469,7 @@ Totals: done 34, todo 1038, verified 1036 (of 2108).
 | `0884C228` |  |  | verified | 15 lookups | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0884C24C` |  |  | todo |  |  |
 | `0884C2FC` |  |  | todo |  |  |
-| `0884C430` |  |  | todo |  |  |
+| `0884C430` |  |  | done | 70 chains53 | 20000 direct calls: same results with swaps on, skipped and verified; not reached in the replay |
 | `0884C4BC` |  |  | todo |  |  |
 | `0884C584` |  |  | done | 57 chains40 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0884C604` |  |  | todo |  |  |
