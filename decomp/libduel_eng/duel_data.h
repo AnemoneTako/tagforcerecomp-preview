@@ -27,6 +27,9 @@ constexpr int32_t kMonsterZoneFirst = 0, kMonsterZoneEnd = 5;
 constexpr int32_t kSpellTrapZoneFirst = 5, kSpellTrapZoneEnd = 10, kFieldSpellZone = 10;
 constexpr int32_t kFieldZoneCount = 11;
 constexpr uint32_t kMonsterZoneLimitCardId = 0x16DF;
+constexpr uint32_t kCostIncreasingCardId = 0x132C;
+constexpr uint32_t kCostPerCopy = 124;
+constexpr uint32_t kNoRestrictionTarget = 0xFFFFFFFFu;
 
 struct FieldCardSlot {
     uint16_t cardIdAndFlags; /* +0x00; low 13 bits are the card id */
@@ -131,6 +134,7 @@ constexpr uint32_t HasFieldCardEffectKind1Or2 = offsetOf(0x09F467F0);
 constexpr uint32_t HasFieldCardEffectKind1Or2WithValue = offsetOf(0x09F46844);
 constexpr uint32_t GetFieldCardEffectValue = offsetOf(0x09F46898);
 constexpr uint32_t GetEffectiveFieldCardId = offsetOf(0x09F4ABF0);
+constexpr uint32_t CanPayCardCost = offsetOf(0x09F438D8);
 }
 
 }  // namespace duel_eng
