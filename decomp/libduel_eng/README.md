@@ -20,6 +20,7 @@
 | `GetFieldCardEffectValue` | `FUN_09f46898` | Looks up an effect code on a player's field-card slot and returns its 16-bit value, or `-1` when absent. |
 | `IsCardNameRestricted` | `FUN_09f4faec` | Checks active field slots for card `0x1368`, compares card ids through `CardIdsEquivalent`, and tests the restriction's effect value. |
 | `GetEffectiveFieldCardId` | `libduel_eng_EA6BA0BA` | Resolves the card id after the duel's identity-changing field effects and restriction checks. |
+| `FindHandIndexByUid` | `FUN_09f4a888` | Scans the player's hand UID entries and returns the matching index, or `-1`. |
 | `CardHasAttribute` | `FUN_09f49e18` | Compares a card's attribute, read through the `CardAttribute` ehsys import, with a requested code; preserves the original a1 register value across the import call. |
 | `IsActiveFieldCardWithId` | `FUN_09f4c238` | Matches an effective card id, applies the field-slot eligibility mask, then checks the per-slot suppression bit. |
 | `IsFieldCardTargetSelectable` | `FUN_09f4c338` | Checks the slot's +0x08 value and requires bit 1 in its state word to be clear; target-selection callers use it as an eligibility test. |
@@ -77,6 +78,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelUnknown3830Value` (`FUN_09f623f4`) was added later and has not been reached by a runtime replay, so this swap remains unverified.
 
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
+
+`FindHandIndexByUid` (`FUN_09f4a888`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
