@@ -20,6 +20,7 @@
 | `HasFieldCardEffectKind1Or2WithValue` | `FUN_09f46844` | Tests for a kind 1/2 entry with no extra flags and a matching value. |
 | `GetFieldCardEffectValue` | `FUN_09f46898` | Looks up an effect code on a player's field-card slot and returns its 16-bit value, or `-1` when absent. |
 | `IsCardNameRestricted` | `FUN_09f4faec` | Checks active field slots for card `0x1368`, compares card ids through `CardIdsEquivalent`, and tests the restriction's effect value. |
+| `FindDeckIndexByUid` | `FUN_09f4a6b8` | Searches the selected player's deck for a card instance UID and returns its index, or `-1`. |
 | `GetEffectiveFieldCardId` | `libduel_eng_EA6BA0BA` | Resolves the card id after the duel's identity-changing field effects and restriction checks. |
 | `CardHasAttribute` | `FUN_09f49e18` | Compares a card's attribute, read through the `CardAttribute` ehsys import, with a requested code; preserves the original a1 register value across the import call. |
 | `IsActiveFieldCardWithId` | `FUN_09f4c238` | Matches an effective card id, applies the field-slot eligibility mask, then checks the per-slot suppression bit. |
@@ -91,6 +92,7 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelSpecialState` (`FUN_09f62c10`) returns the base of the partially mapped special-state block. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so the getter remains unverified at runtime.
 `GetDuel47DCValue` (`FUN_09f62c1c`) was verified on `sessao_20261213_172841` through frame 18,000. The replay called it and `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.GetDuel47DCValue` reported no mismatch or crash.
 `HasFieldZoneEffectFromSource` (`FUN_09f45878`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this effect query remains unverified at runtime.
+`FindDeckIndexByUid` (`FUN_09f4a6b8`) searches the deck's compact UID entries. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified at runtime.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
