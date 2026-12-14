@@ -149,7 +149,11 @@ constexpr uint32_t LookAt = 0xE2A5CE8D;   /* (guess) (eye, target, up) sets the 
 constexpr uint32_t MeasureTextWidth = 0x66F8E113;   /* text width in 1/64 pixels */
 constexpr uint32_t MatrixMode = 0x4F22C9AA;   /* (guess) 0 projection, 1 view, 2 world */
 constexpr uint32_t PopMatrixStack = 0xF8CDBCAB;   /* (guess) pops the selected GE matrix stack */
+constexpr uint32_t PushMatrixStack = 0xF2BD0694;   /* (guess) pushes the selected GE matrix stack */
+constexpr uint32_t SetCurrentMatrix34 = 0xEF9740B0;   /* (guess) loads a 3x4 float matrix into the selected GE stack */
 constexpr uint32_t GetCurrentMatrix34 = 0x5739D1F8;   /* (guess) writes the selected GE matrix to a 3x4 float buffer */
+constexpr uint32_t GetPerspectiveParameters = 0x1507D27D;   /* (guess) writes the selected projection parameters to four float pointers */
+constexpr uint32_t SetVector4 = 0xF1CE796C;   /* (guess) writes four float-register values to a vector */
 constexpr uint32_t MultiplyMatrices4x4 = 0xD697947E;   /* (guess) out = left * right */
 constexpr uint32_t CopyMatrix4x4 = 0x91EFFDC1;   /* (guess) copies a 4x4 float matrix */
 constexpr uint32_t MemSet = 0x10F3BB61;   /* ehsys memset (goes through the guest stores) */
