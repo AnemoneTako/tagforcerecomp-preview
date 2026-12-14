@@ -86,6 +86,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-ninth call chain set: running a step into a fresh display list and sending it | [chains59.cpp](chains59.cpp), [small.h](small.h) | 2 |
 | Sixtieth call chain set: a third display list run, the growth progress from the system save | [chains60.cpp](chains60.cpp), [small.h](small.h) | 2 |
 | Sixty-first call chain set: a fourth display list run, taking an entry out of a ring list by id | [chains61.cpp](chains61.cpp), [small.h](small.h) | 2 |
+| Sixty-second call chain set: a fifth display list run, a duelist's short value from the game state | [chains62.cpp](chains62.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1441,3 +1442,19 @@ Checked:
   (`d7be0b6f69f5d54d`). A deliberate mistake in each changed the hash for both. Active swaps went from 1,982 to 1,984.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   The ring removal is reached in play (verified); the list run is not (done).
+
+## Sixty-second call chain set ([chains62.cpp](chains62.cpp), [small.h](small.h))
+
+- A fifth display list run, the same as the sixty-first set's with 088398A8 as the step.
+- A duelist's short value from the game state (0883F4EC): side 0 uses the entries at +288 and +1080, side 1 at +684
+  and +1476. When the first entry's count is below 2 the answer is its value at +8; otherwise, in a tag duel (byte
+  +282 is 2), the partner's entry is tried the same way; anything else gives 4. Register r1 keeps the last "below 2"
+  test, as in the original (the first test run caught it).
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,890 times, with random counts, values
+  and tag flags in a fake game state and every call they make caught. The hash was the same with the swaps on,
+  skipped and verified (`d79773fc35b0899a`). A deliberate mistake in each changed the hash for both. Active swaps
+  went from 1,984 to 1,986.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).
