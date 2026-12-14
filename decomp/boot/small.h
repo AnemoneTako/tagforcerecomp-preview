@@ -900,6 +900,12 @@ constexpr uint32_t WordKeyTableFind = off(0x08840758);
 /* batch 67 (chains50.cpp) */
 constexpr uint32_t LayerPanelBuild = off(0x0885A1BC);
 constexpr uint32_t TextDrawAtRow = off(0x08856A24);
+/* batch 68 (chains51.cpp) */
+constexpr uint32_t KindFiveRequest = off(0x0882402C);
+constexpr uint32_t SortedIdTableFind = off(0x0883794C);
+/* batch 69 (chains52.cpp) */
+constexpr uint32_t CountBadgeDraw = off(0x08855470);
+constexpr uint32_t ScreenStateReset = off(0x0883BC14);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
