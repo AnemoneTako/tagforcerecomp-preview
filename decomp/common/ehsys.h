@@ -148,6 +148,7 @@ constexpr uint32_t LoadSoundBanks = 0x70CB33BE;   /* loads sound banks 2, 3, 4, 
 constexpr uint32_t LookAt = 0xE2A5CE8D;   /* (guess) (eye, target, up) sets the view matrix */
 constexpr uint32_t MeasureTextWidth = 0x66F8E113;   /* text width in 1/64 pixels */
 constexpr uint32_t MatrixMode = 0x4F22C9AA;   /* (guess) 0 projection, 1 view, 2 world */
+constexpr uint32_t PushMatrixStack = 0xF2BD0694;   /* (guess) duplicates the selected GE matrix on its stack */
 constexpr uint32_t PopMatrixStack = 0xF8CDBCAB;   /* (guess) pops the selected GE matrix stack */
 constexpr uint32_t PushMatrixStack = 0xF2BD0694;   /* (guess) pushes the selected GE matrix stack */
 constexpr uint32_t SetCurrentMatrix34 = 0xEF9740B0;   /* (guess) loads a 3x4 float matrix into the selected GE stack */
@@ -318,7 +319,12 @@ constexpr uint32_t SetFrontFace = 0xA36635DA;   /* (guess) (list, mode) */
 constexpr uint32_t SetFog = 0x917CC4D5;   /* (guess) (near in f12, far in f13, list, colour) */
 constexpr uint32_t ClearScreenList = 0x459B889D;   /* (guess) (list) returns the list */
 constexpr uint32_t SetAllocator = 0xEBD1986B;   /* (guess) (allocate function, free function) */
-constexpr uint32_t Matrix3Identity = 0x13A603EB;   /* (guess) (matrix) */
+constexpr uint32_t Matrix4Identity = 0x13A603EB;   /* (guess) writes an identity matrix for the 4x4 transform path */
+constexpr uint32_t Matrix3Identity = 0x13A603EB;   /* legacy name; used by existing 3x3 callers */
+constexpr uint32_t Matrix3IdentityNarrow = 0x29D1B9D5;   /* (guess) writes a 3x3 identity matrix */
+constexpr uint32_t Matrix3RotateX = 0xB0BADD91;   /* (guess) out = in rotated around X by the angle in f12 */
+constexpr uint32_t MultiplyMatrices3x3 = 0x7C331AE4;   /* (guess) out = left * right for 3x3 matrices */
+constexpr uint32_t Matrix4RotateX = 0x45D54BCF;   /* (guess) out = in multiplied by an X rotation using f12 */
 constexpr uint32_t SetMatrix3 = 0xF48E70FB;   /* (guess) (list, matrix slot, matrix) */
 constexpr uint32_t SetColorMask = 0x11EBE80C;   /* (guess) (list, red, green, blue, alpha masks) */
 constexpr uint32_t SetStencilFunction = 0xF0243623;   /* (guess) (list, function, reference, mask) */

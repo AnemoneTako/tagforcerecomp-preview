@@ -21,6 +21,10 @@
 | `DepthEnable`, `BlendEnable` | `FUN_09a37898`, `FUN_09a378e4` | Toggle GE depth/blend state and configure depth writes or the blend equation. |
 | `CameraEnd`, `ClearStencil`, `SetDrawOffset` | `FUN_09a37ef0`, `FUN_09a37f90`, `FUN_09a37fd8` | Restore camera matrix stacks and append viewport, clear, and offset commands to a layer's display list. |
 | `GetFramebufferAddress`, `MultiplyModelViewProjection` | `FUN_09a38024`, `FUN_09a38248` | Select a framebuffer in EDRAM and combine projection, view, and current model matrices. |
+| `RestoreProjection`, `StripMatrixTranslation` | `FUN_09a3844c`, `FUN_09a3849c` | Rebuild perspective projection from saved values and clear translation from a 4x4 matrix. |
+| `PushIdentityMatrices`, `PopAllMatrixStacks` | `FUN_09a384f8`, `FUN_09a3856c` | Push identity transforms or pop the projection, view, texture, and model matrix stacks. |
+| `SaveCameraMatrices`, `PushSavedCameraMatrices` | `FUN_09a385c0`, `FUN_09a3863c` | Save the active camera matrices and projection parameters, then restore the matrices onto the GE stacks. |
+| `MultiplyMatrix3ByRotationX`, `MultiplyMatrix4ByRotationX` | `FUN_09a387e8`, `FUN_09a38848` | Post-multiply 3x3 or 4x4 transforms by an X-axis rotation. |
 | `ConfigureHelpIndexFont`, `IsHelpHeading` | `FUN_09a72664`, `FUN_09a726d8` | Set the help index's text style and recognize its localized heading marker. |
 | `DrawUiRectangle`, `DrawScaledUiSprite` | `FUN_09a72718`, `FUN_09a727d8` | Append a solid rectangle or a scaled sprite to the UI display list. |
 | `ClearHelpText`, `ConfigureHelpTextFont` | `FUN_09a72d98`, `FUN_09a72f38` | Release and reset the help-text window state, then configure its font. |
@@ -38,6 +42,8 @@ Chosen from `tools/decomp/decomp_cobertura.sh` on the Free Duel session `sessao_
 The seven render-state and camera helpers above are submitted as a grouped batch. The six display-list/matrix functions call GE helpers with stateful side effects and therefore are not eligible for automatic result comparison. `DepthEnable`, `BlendEnable` and `GetFramebufferAddress` ran in the focused replay of `sessao_20261213_172841` through frame 18,000; `GetFramebufferAddress` had no mismatch. The other four helpers were not reached by that session and remain unverified at runtime.
 
 The nine side-to-player wrappers above were included in a focused verify replay of `sessao_20261213_172841` through frame 18,000. The replay finished without mismatch or crash, but it did not call any of these nine functions, so they remain unverified at runtime.
+
+The eight camera/matrix helpers above are a grouped batch. They call stateful GE matrix routines and are not eligible for `TF_DECOMP_VERIFY` result comparison; the static function-start check and a full build pass, but these eight replacements have not yet been exercised in a replay.
 
 The ten help UI functions above are a grouped batch. The font, window, and drawing helpers change engine or display-list state and are not eligible for result-only verification; the action and heading queries are eligible. Runtime coverage depends on opening the help screens, and this batch has not yet been exercised in a replay.
 

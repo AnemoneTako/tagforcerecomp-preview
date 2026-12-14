@@ -26,6 +26,16 @@ constexpr uint32_t kDrawStateWord09E6B6F4 = 0x09E6B6F4;
 constexpr uint32_t kDuelDrawHeapHandle = 0x09E67180;
 constexpr uint32_t kDuelSpeedOptionTable = 0x09A847A8;
 constexpr uint32_t kDuelViewState = 0x09E4CF58;
+constexpr uint32_t kSavedCameraMatrices = 0x09E6A4A0;
+constexpr uint32_t kSavedProjectionParameters = 0x09E6A5A0;
+constexpr uint32_t kProjectionParameters = 0x09E6A48C;
+
+struct Matrix3x3 { float values[9]; };
+struct Matrix4x4 { float values[16]; };
+struct ProjectionParameters { float fieldOfView, aspect, nearPlane, farPlane; };
+static_assert(sizeof(Matrix3x3) == 36, "Matrix3x3 layout");
+static_assert(sizeof(Matrix4x4) == 64, "Matrix4x4 layout");
+static_assert(sizeof(ProjectionParameters) == 16, "Projection parameter layout");
 constexpr uint32_t kHelpIndexData = 0x09E6B2B0;
 constexpr uint32_t kHelpTextState = 0x09E6B3B4;
 constexpr uint32_t kHelpTextWindowSet = 0x09E6B3C4;
