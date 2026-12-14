@@ -73,6 +73,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Forty-sixth call chain set: a binary search in a fixed table of 111 keyed entries, setting the drawing scissor and region | [chains46.cpp](chains46.cpp), [small.h](small.h) | 2 |
 | Forty-seventh call chain set: whether a character is an upper-case or a lower-case letter | [chains47.cpp](chains47.cpp), [small.h](small.h) | 2 |
 | Forty-eighth call chain set: finishing a text box, the start-up of the game's systems | [chains48.cpp](chains48.cpp), [small.h](small.h) | 2 |
+| Forty-ninth call chain set: removing a network entry, a binary search in a fixed table of 101 entries keyed by 16-bit codes | [chains49.cpp](chains49.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1242,3 +1243,19 @@ Checked:
   (the verify run did not flag it). Active swaps went from 1,958 to 1,960.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   Both are reached in play (verified).
+
+## Forty-ninth call chain set ([chains49.cpp](chains49.cpp), [small.h](small.h))
+
+- Removing a network entry: clears it, moves the later entries (up to the spare ninth) one place down, clears the
+  spare and lowers the entry count.
+- A binary search in a fixed, sorted table of 101 six-byte entries keyed by 16-bit codes: when found, copies two
+  bytes out, puts the low four bits of a third into the output's third byte and returns 1, else 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,996 times. The hash was the same with
+  the swaps on, skipped and verified (`32508e72e7e9aa2f`). The search reads its output's third byte before writing
+  it, so it declares those three bytes for verify (with no declared memory the verify run read the byte the
+  original had already written). A deliberate mistake in the low four bits changed the results and was flagged by
+  verify for the search only (5,051 times). Active swaps went from 1,960 to 1,962.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).

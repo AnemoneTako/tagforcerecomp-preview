@@ -894,6 +894,9 @@ constexpr uint32_t CharIsLower = off(0x08841560);
 /* batch 65 (chains48.cpp) */
 constexpr uint32_t TextBoxFinish = off(0x0886AAF8);
 constexpr uint32_t GameSystemsInit = off(0x0883D30C);
+/* batch 66 (chains49.cpp) */
+constexpr uint32_t NetEntryRemove = off(0x08868A78);
+constexpr uint32_t WordKeyTableFind = off(0x08840758);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
