@@ -75,6 +75,10 @@ uint32_t findEffectProgram(SwapCtx &x, EffectLookupKey key) {
     return x.at<EffectProgramEntry>(result).cardId == key.cardId ? result : 0;
 }
 
+/* EU +0x48D74. a0 points to the activation context; r2 returns a guest
+ * row address or zero. Read-only. The effect group is part of the key.
+ * See docs/tf1effects/ENGINE_MAP.md for callback roles and the hook boundary.
+ */
 void swap_FindEffectProgram(SwapCtx &x) {
     const auto key = x.at<EffectLookupKey>(x.arg(0));
     x.ret(findEffectProgram(x, key));

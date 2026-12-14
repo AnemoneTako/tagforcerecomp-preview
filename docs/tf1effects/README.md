@@ -19,9 +19,15 @@ The independent research inventory associates 2,488 indexed functions with our r
 
 The command catalog is historical; identical numeric commands in different protocols are not necessarily equivalent. Adapter subscription IDs are not necessarily native event IDs. Source paths and test names in these tables refer to the private research archive, not files claimed to exist in this repository. Evidence marked historical has not been rerun as part of this import.
 
+## Reading and contributing
+
+- [Engine map and reviewed layouts](ENGINE_MAP.md)
+- [Contributor guide for humans and agents](CONTRIBUTOR_GUIDE.md)
+- [Runtime validation report](RUNTIME_VALIDATION.md)
+
 ## Initial native swaps
 
-The seven replacements in this draft were compared independently against the EU original instructions using a limited MIPS interpreter and a test double for SwapCtx. They are not yet certified in the Recomp runtime.
+The seven replacements introduced in PR #161 were compared independently against the EU original instructions using a limited MIPS interpreter and a test double for SwapCtx. Later runtime observations are documented separately in [RUNTIME_VALIDATION.md](RUNTIME_VALIDATION.md).
 
 | Module offset | Original MIPS cases | Comparisons (two guest bases) |
 |---|---:|---:|
@@ -36,8 +42,8 @@ The seven replacements in this draft were compared independently against the EU 
 
 All compared returns matched. RNG seed and declared write region matched; no unexpected memory writes in the isolated fixtures. C++17 compiled with -Wall -Wextra -Werror.
 
-## Merge gates
+## Original proposed merge gates and remaining regression work
 
-Do not merge until the real upstream build and static registration checks pass, and vanilla replay reaches all seven swaps with no MISMATCH. Repeat relevant TF3Cards/custom-card scenarios, since TF3Cards hooks the effect registry and uses the RNG and serial lookup paths. The original group-3 lookup wrapper is intentionally left native so it continues to traverse the effect-registry hook. Do not copy the isolated test-double header into decomp/. For rollback use TF_DECOMP_SKIP with the new swap names, or disable all swaps for diagnostic comparison. No changes to existing source files, registry names, core hook ordering, save files, or generated assets are intended.
+The initial draft proposed a full upstream build, static registration checks and a vanilla replay exercising all seven swaps with no MISMATCH. PR #161 has since merged; these checks remain useful regression goals where not yet demonstrated. Repeat relevant TF3Cards/custom-card scenarios, since TF3Cards hooks the effect registry and uses the RNG and serial lookup paths. The original group-3 lookup wrapper is intentionally left native so it continues to traverse the effect-registry hook. Do not copy the isolated test-double header into decomp/. For rollback use TF_DECOMP_SKIP with the new swap names, or disable all swaps for diagnostic comparison. No changes to existing source files, registry names, core hook ordering, save files, or generated assets are intended.
 
 Upstream US/EU crosswalk is a reference only: EXACT_LAYOUT is not a verified byte match. See the upstream project's contribution guide and US/EU provenance policy.
