@@ -96,6 +96,13 @@ constexpr int32_t kPhaseMain1 = 2, kPhaseMain2 = 4;
 constexpr uint32_t kRecordLifePoints = 0x00;
 constexpr uint32_t kRecordHandCount = 0x0C, kRecordDeckCount = 0x10, kRecordGraveyardCount = 0x14;
 constexpr uint32_t kRecordExtraDeckCount = 0x18, kRecordCount1C = 0x1C;   /* 0x1C is probably the banished count */
+constexpr uint32_t kRecordDeckUidEntriesOffset = 0x3A0;
+struct DuelDeckUidEntry {
+    uint8_t unknown00;
+    uint8_t uidLowBit;       /* bit 0 contributes bit 0 of the 9-bit UID */
+    uint16_t uidHighBits;    /* bits 6..13 contribute UID bits 1..8 */
+};
+static_assert(sizeof(DuelDeckUidEntry) == 4, "duel deck UID entry layout");
 /* Field-card slot offsets used by the getters: +0x06 defence position, +0x08 face up, +0x0C a linked word, +0x10 state flags. */
 constexpr uint32_t kSlotDefense = 0x06, kSlotFaceUp = 0x08, kSlotLink = 0x0C, kSlotStateFlags = 0x10;
 
@@ -106,6 +113,7 @@ inline DuelUnknown3830Entry &duelUnknown3830Entry(SwapCtx &x, uint32_t index) {
 
 namespace fn {
 constexpr uint32_t CopyBytes = offsetOf(0x09F62E50);
+constexpr uint32_t FindDeckIndexByUid = offsetOf(0x09F4A6B8);
 constexpr uint32_t ReadCardSlotFlag9 = offsetOf(0x09F49CA0);
 constexpr uint32_t CardHasAttribute = offsetOf(0x09F49E18);
 constexpr uint32_t IsFieldCardCategoryInEffectSet = offsetOf(0x09F49CD8);
