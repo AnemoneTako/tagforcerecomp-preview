@@ -181,6 +181,7 @@ constexpr uint32_t IsDuelRequestFlagSet = offsetOf(0x09F62DD0);
 constexpr uint32_t GetDuelZoneCount = offsetOf(0x09F43664);
 constexpr uint32_t GetDuelPickLimit = offsetOf(0x09EB2A80);
 constexpr uint32_t SetDuelPickIndex = offsetOf(0x09EB2B28);
+constexpr uint32_t GetDuelPickEntryCount = offsetOf(0x09EB2B8C);
 }
 
 }  // namespace duel_eng
