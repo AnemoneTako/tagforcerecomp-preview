@@ -834,6 +834,11 @@ constexpr uint32_t MovieOpenLocalizedB = off(0x08851A50);
 constexpr uint32_t TextToNumber16 = off(0x08840BB0);
 constexpr uint32_t FileKeyRegister = off(0x08833020);
 constexpr uint32_t MatrixIsIdentity = off(0x0881C830);
+/* batch 50 (chains33.cpp) */
+constexpr uint32_t SlotListAdd = off(0x0883FCD0);
+constexpr uint32_t NamedHandlerSet = off(0x0880CE24);
+constexpr uint32_t EntrySizeGet = off(0x088338A8);
+constexpr uint32_t MovieBufferStart = off(0x088520AC);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */

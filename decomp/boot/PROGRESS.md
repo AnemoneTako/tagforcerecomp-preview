@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 11, todo 1090, verified 1007 (of 2108).
+Totals: done 11, todo 1086, verified 1011 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -199,7 +199,7 @@ Totals: done 11, todo 1090, verified 1007 (of 2108).
 | `0880CCCC` |  |  | todo |  |  |
 | `0880CDD4` | CurrentLibraryState | clib.cpp | verified | 01 clib | replay identical on/off; TF_DECOMP_VERIFY clean in replay and direct-call test |
 | `0880CDFC` | IsSpace | clib.cpp | verified | 01 clib | replay identical on/off; TF_DECOMP_VERIFY clean in replay and direct-call test |
-| `0880CE24` |  |  | todo |  |  |
+| `0880CE24` |  |  | verified | 50 chains33 | 20000 direct calls: same results with swaps on and skipped |
 | `0880CEC4` | LocaleInfo | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `0880CED0` |  |  | verified | 19 chains2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0880CF10` |  |  | verified | 14 frames | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
@@ -899,7 +899,7 @@ Totals: done 11, todo 1090, verified 1007 (of 2108).
 | `088335CC` |  |  | verified | 19 chains2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08833600` |  |  | verified | 15 lookups | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08833620` |  |  | todo |  |  |
-| `088338A8` |  |  | todo |  |  |
+| `088338A8` |  |  | verified | 50 chains33 | 20000 direct calls: same results with swaps on and skipped |
 | `0883393C` |  |  | verified | 22 chains5 | 20000 direct calls: same results with swaps on and skipped, 0 verify mismatches |
 | `08833974` |  |  | verified | 22 chains5 | 20000 direct calls: same results with swaps on and skipped, 0 verify mismatches |
 | `088339AC` |  |  | verified | 42 chains25 | 20000 direct calls: same results with swaps on and skipped |
@@ -1242,7 +1242,7 @@ Totals: done 11, todo 1090, verified 1007 (of 2108).
 | `0883FAE8` |  |  | verified | 41 chains24 | 20000 direct calls: same results with swaps on and skipped |
 | `0883FB40` |  |  | todo |  |  |
 | `0883FC98` |  |  | verified | 19 chains2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
-| `0883FCD0` |  |  | todo |  |  |
+| `0883FCD0` |  |  | verified | 50 chains33 | 20000 direct calls: same results with swaps on and skipped |
 | `0883FD60` |  |  | verified | 18 chains | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883FD94` |  |  | verified | 19 chains2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `0883FDCC` |  |  | verified | 32 chains15 | 20000 direct calls: same results with swaps on, skipped and under verify |
@@ -1623,7 +1623,7 @@ Totals: done 11, todo 1090, verified 1007 (of 2108).
 | `08851D24` |  |  | todo |  |  |
 | `08851F00` |  |  | todo |  |  |
 | `08852048` |  |  | verified | 38 chains21 | 20000 direct calls: same results with swaps on and skipped |
-| `088520AC` |  |  | todo |  |  |
+| `088520AC` |  |  | verified | 50 chains33 | 20000 direct calls: same results with swaps on and skipped |
 | `0885214C` |  |  | todo |  |  |
 | `08852260` |  |  | verified | 45 chains28 | 20000 direct calls: same results with swaps on and skipped |
 | `088522E0` |  |  | verified | 12 fields | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
