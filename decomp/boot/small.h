@@ -852,6 +852,10 @@ constexpr uint32_t FilePrintBuffered = off(0x088133DC);
 constexpr uint32_t GpuListSkip = off(0x0883922C);
 constexpr uint32_t GpuAddressCommand = off(0x0883A67C);
 constexpr uint32_t GpuFontPassSend = off(0x088478FC);
+/* batch 54 (chains37.cpp) */
+constexpr uint32_t HeapBestFitFind = off(0x088377FC);
+constexpr uint32_t TableEntryHalfGet = off(0x0883DDB4);
+constexpr uint32_t QueueStepNext = off(0x0885160C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
