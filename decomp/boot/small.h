@@ -602,6 +602,38 @@ constexpr uint32_t SaveEntryShortSet = off(0x0883EFEC);
 constexpr uint32_t DrawWithA = off(0x0883670C);
 constexpr uint32_t DrawWithB = off(0x088369E4);
 constexpr uint32_t FileHeaderWord28 = off(0x0882FDF0);
+/* batch 25 (chains8.cpp) */
+constexpr uint32_t GpuWordNoteKind = off(0x088349A8);
+constexpr uint32_t FileHeaderHalf74 = off(0x0882FC4C);
+constexpr uint32_t SaveEntryAt = off(0x0883EEA4);
+constexpr uint32_t SaveTripleSet = off(0x0883EA38);
+constexpr uint32_t SaveTripleGet = off(0x0883E9EC);
+constexpr uint32_t CardTripleCopy = off(0x0884B984);
+constexpr uint32_t CardPairHalfA = off(0x0884BA64);
+constexpr uint32_t CardPairHalfB = off(0x0884BAB4);
+constexpr uint32_t FileCountLess = off(0x0882CC5C);
+constexpr uint32_t GpuTripleDB = off(0x0883B520);
+constexpr uint32_t GpuTripleDC = off(0x0883B578);
+constexpr uint32_t GpuTripleDD = off(0x0883B5D0);
+constexpr uint32_t GpuWordC5 = off(0x0883B2F0);
+constexpr uint32_t GpuPair4C4D = off(0x0883A4D8);
+constexpr uint32_t RingFindUsed = off(0x0882EF78);
+constexpr uint32_t RingAnyUsed = off(0x0882F048);
+constexpr uint32_t HandlerChainPush = off(0x08827FC0);
+constexpr uint32_t ModuleEntryAddress = off(0x08859F20);
+constexpr uint32_t DisplayModeSet = off(0x08834160);
+constexpr uint32_t SoundRandomBelow = off(0x088608F4);
+constexpr uint32_t EntryFindFree40 = off(0x08832594);
+constexpr uint32_t SaveInfoSubmit = off(0x0883D22C);
+constexpr uint32_t SoundJobPost = off(0x08862EDC);
+constexpr uint32_t SaveSlotWord = off(0x0883E61C);
+constexpr uint32_t CardIsQuadA = off(0x0884C960);
+constexpr uint32_t CardIsQuadB = off(0x0884CB80);
+constexpr uint32_t CardIsQuadC = off(0x0884CC94);
+constexpr uint32_t CardIsQuadD = off(0x0884CF0C);
+constexpr uint32_t CardIsQuadE = off(0x0884E494);
+constexpr uint32_t CardCheckChain = off(0x0884E794);
+constexpr uint32_t QueueEntryAdd = off(0x0885180C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
@@ -754,4 +786,13 @@ constexpr uint32_t kSoundRandom = 0x08C21880;      /* two words of the sound ran
 constexpr uint32_t kModuleEntries = 0x08BF0CEC;    /* pointer to a module entry table (count, offset, words) */
 constexpr uint32_t kSaveChecksum = 0x08A65320;     /* the save data checksum */
 constexpr uint32_t kMovieQueueAddB = 0x08BEF7A0;   /* added to a movie queue's value when -1 is pushed */
+/* batch 25 (chains8.cpp) */
+constexpr uint32_t kGpuKindSeen = 0x08903804;  /* one byte per GPU command kind: already noted */
+constexpr uint32_t kGpuKindCount = 0x08903400; /* how many kinds are noted */
+constexpr uint32_t kGpuKindList = 0x08903404;  /* the noted kinds' words */
+constexpr uint32_t kGpuKindWords = 0x088EC2B0; /* one word per GPU command kind */
+constexpr uint32_t kRingStart = 0x08902098;    /* where the 16-slot ring search starts */
+constexpr uint32_t kRingSlots = 0x08901C90;    /* 16 slots of 64 bytes */
+constexpr uint32_t kHandlerChain = 0x088F88A4; /* pointer to the current handler pair */
+constexpr uint32_t kSaveInfoWord = 0x08A65324; /* a save data word passed on with the save info */
 }  // namespace boot
