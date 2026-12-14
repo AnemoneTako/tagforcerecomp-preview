@@ -26,6 +26,16 @@ constexpr uint32_t kDrawStateWord09E6B6F4 = 0x09E6B6F4;
 constexpr uint32_t kDuelDrawHeapHandle = 0x09E67180;
 constexpr uint32_t kDuelSpeedOptionTable = 0x09A847A8;
 constexpr uint32_t kDuelViewState = 0x09E4CF58;
+constexpr uint32_t kHelpIndexData = 0x09E6B2B0;
+constexpr uint32_t kHelpTextState = 0x09E6B3B4;
+constexpr uint32_t kHelpTextWindowSet = 0x09E6B3C4;
+constexpr uint32_t kHelpSceneState = 0x09E6B4A0;
+constexpr uint32_t kHelpGuideState = 0x09E6B5C8;
+constexpr uint32_t kHelpGuideWindowSet = 0x09E6B5D4;
+
+struct HelpIndexData { uint32_t headingTextTable; };
+struct HelpSceneState { uint8_t unknown00[0x1C]; uint32_t inputMode; };
+static_assert(offsetof(HelpSceneState, inputMode) == 0x1C, "Help scene input-mode offset");
 
 /* 32-byte state shared by duel-view input and interaction helpers. */
 struct DuelViewState {
