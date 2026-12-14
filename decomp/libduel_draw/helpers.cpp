@@ -49,6 +49,10 @@ uint32_t sceneRecordAddress(SwapCtx &x, int32_t player, int32_t slot) {
 
 void drawFlagsRegions(SwapCtx &, Regions &out) { out.push_back({kDrawFlagsWord, 4}); }
 
+/* FUN_09a2d8dc(): shared heap handle used by duel drawing. */
+void swap_GetDuelDrawHeapHandle(SwapCtx &x) { x.ret(x.at<uint32_t>(kDuelDrawHeapHandle)); }
+SwapReg reg_GetDuelDrawHeapHandle({"libduel_draw.GetDuelDrawHeapHandle", MODULE, fn::GetDuelDrawHeapHandle, swap_GetDuelDrawHeapHandle, true});
+
 /* FUN_09a1779c(mask, mode) */
 void swap_SetDrawFlags(SwapCtx &x) { x.ret(setDrawFlags(x, x.arg(0), (int32_t)x.arg(1))); }
 SwapReg reg_SetDrawFlags({"libduel_draw.SetDrawFlags", MODULE, fn::SetDrawFlags, swap_SetDrawFlags, false, drawFlagsRegions});
