@@ -839,6 +839,11 @@ constexpr uint32_t SlotListAdd = off(0x0883FCD0);
 constexpr uint32_t NamedHandlerSet = off(0x0880CE24);
 constexpr uint32_t EntrySizeGet = off(0x088338A8);
 constexpr uint32_t MovieBufferStart = off(0x088520AC);
+/* batch 51 (chains34.cpp) */
+constexpr uint32_t ChunkPairFind = off(0x088354E0);
+constexpr uint32_t CommandHeaderSetOn = off(0x088573A0);
+constexpr uint32_t CommandHeaderSetOff = off(0x088572EC);
+constexpr uint32_t PeerNameKnown = off(0x08866B3C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
