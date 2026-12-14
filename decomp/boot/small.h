@@ -779,6 +779,14 @@ constexpr uint32_t BlockSwap = off(0x08843A04);
 constexpr uint32_t CardFlagsResetAll = off(0x0883E468);
 constexpr uint32_t RecordFieldAddress = off(0x0886355C);
 constexpr uint32_t SoundRangeIndex = off(0x0885BCC4);
+/* batch 41 (chains24.cpp) */
+constexpr uint32_t GpuCommands54to57 = off(0x0883AB40);
+constexpr uint32_t RankIndexFind = off(0x0884BB04);
+constexpr uint32_t TableSlotSet = off(0x0882F8B4);
+constexpr uint32_t AddressListFind = off(0x08866C8C);
+constexpr uint32_t DrawRectScaled = off(0x08856444);
+constexpr uint32_t CountTier = off(0x0883FAE8);
+constexpr uint32_t SortedFind16 = off(0x08844EE0);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
