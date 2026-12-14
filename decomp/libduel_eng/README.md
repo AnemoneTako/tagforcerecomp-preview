@@ -101,6 +101,15 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `SetDuelPickIndex` | `FUN_09eb2b28` | Stores the current selected index at offset +8 in the duel pick-state header. |
 | `GetDuelPickEntryCount` | `FUN_09eb2b8c` | Returns the number of entries in the active duel pick list. |
 | `IsDuelRequestFlagSet` | `FUN_09f62dd0` | Returns 0 for negative indices or indices at least 96; otherwise delegates to the module's request-flag reader. |
+| `RunDuelRoutineWithSecondArgumentZero (guess)` | `FUN_09eb1094` | Calls the EU routine at `09eae5fc` with r5 set to zero; its meaning is not mapped. |
+| `IsRequestFlag49Set` / `IsRequestFlag50Set` | `FUN_09eb13fc` / `FUN_09eb2b20` | Check request flags 49 and 50 through `IsDuelRequestFlagSet`. |
+| `FindDuelCardUseEntry (guess)` | `FUN_09eb3ec4` | Forwards all registers to the EU card-use-entry search at `09f4a8fc`. |
+| `CountAvailableMonsterZonesForSecondArgument` | `FUN_09ed2f9c` | Counts available monster zones for the value originally in r5. |
+| `CountSlotEffectCode0x1513` / `CountSlotEffectCode0x1A90` / `CountSlotEffectCode0x1439` | `FUN_09f4abd8` / `FUN_09f4abe0` / `FUN_09f4abe8` | Count the corresponding effect code on the selected field-card slot. |
+| `CountFaceUpFieldCardsWithoutExcludedSlot (guess)` | `FUN_09f4d2b0` | Calls the EU field-card counter with its excluded-slot argument set to `-1`. |
+| `CountMonsterCardsWithAttributeWithoutExcludedSlot (guess)` | `FUN_09f4d838` | Calls the EU monster-card attribute counter with its excluded-slot argument set to `-1`. |
+
+These ten call-through swaps were derived from the complete EU-generated bodies. Each forwards the original r4-r11 values, applying only the register change present in its EU body; names marked "(guess)" remain tentative. Runtime verification is pending.
 
 Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,800, with the mods it was recorded with): `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.` reported no mismatch, and the captures at every 1,000 frames were byte-identical with and without this file's swaps. Reached by that duel: 19 of the 32 (turn player, phase, turn number, LP get/set, the hand/deck/Graveyard/Extra Deck counts, listed card id, local player get/set/opponent, `IsLocalPlayer`, `IsHumanControlled`, `SetPlayerControlType`, `SetGlobal77880`, `GetZoneDefense`, `GetChainRecords`). Not reached yet: `IsMainPhase`, `IsGlobal7D478State3`, `GetGlobal7D47C`, `GetGlobal77880`, `IsLocalOpponent`, `IsCpuControlled`, `IsControlType2`, `IsPlayer0ControlType3`, `GetCount1C`, `GetZoneCardId`, `GetZoneFaceUp`, `GetZoneStateBit5`, `GetZoneLink`.
 
