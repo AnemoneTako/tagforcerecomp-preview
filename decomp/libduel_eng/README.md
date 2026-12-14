@@ -26,6 +26,7 @@
 | `FindGraveyardIndexByUid` | `FUN_09f4a7a0` | Scans the player's Graveyard UID entries and returns the matching index, or `-1`. |
 | `FindZoneFIndexByUid` | `FUN_09f4a814` | Scans the player's Zone F UID entries and returns the matching index, or `-1`; the pile's gameplay meaning is not mapped. |
 | `FindHandIndexByUid` | `FUN_09f4a888` | Scans the player's hand UID entries and returns the matching index, or `-1`. |
+| `CanPayCardCost` | `FUN_09f438d8` | Rejects restricted card ids; otherwise compares the player's LP with 124 times the number of active `0x132C` cards, as in the EU generated body. |
 | `CardHasAttribute` | `FUN_09f49e18` | Compares a card's attribute, read through the `CardAttribute` ehsys import, with a requested code; preserves the original a1 register value across the import call. |
 | `IsActiveFieldCardWithId` | `FUN_09f4c238` | Matches an effective card id, applies the field-slot eligibility mask, then checks the per-slot suppression bit. |
 | `IsFieldCardTargetSelectable` | `FUN_09f4c338` | Checks the slot's +0x08 value and requires bit 1 in its state word to be clear; target-selection callers use it as an eligibility test. |
@@ -104,6 +105,7 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 
 `FindZoneFIndexByUid` (`FUN_09f4a814`) searches the list counted at player-record +0x1C. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
 `FindHandIndexByUid` (`FUN_09f4a888`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
+`CanPayCardCost` (`FUN_09f438d8`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this check remains unverified. The US reference describes a 500-LP multiplier; this implementation follows the EU generated instructions, which multiply the active `0x132C` count by 124.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
