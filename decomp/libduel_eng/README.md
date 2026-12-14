@@ -84,6 +84,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `GetDuelPickLimit` | `FUN_09eb2a80` | Uses the pick-list kind to choose a limit capped by the entry count; kinds below 6 return 0, while kinds `0x26`, `0x47` and `0x48` allow the full list. |
 | `GetDuelPickCardAddressByIndex` | `FUN_09eb2b54` | Returns the address of the four-byte pick-list entry at the requested index. |
 | `GetDuelPickZoneByIndex` | `FUN_09eb2c34` | Returns the zone byte associated with the pick-list entry at the requested index. |
+| `SetDuelPickOrdinalByIndex` | `FUN_09eb2ef4` | For indices below 512, updates the ordinal byte of a pick-list location while preserving its zone byte. |
 | `SetDuelPickIndex` | `FUN_09eb2b28` | Stores the current selected index at offset +8 in the duel pick-state header. |
 | `IsDuelRequestFlagSet` | `FUN_09f62dd0` | Returns 0 for negative indices or indices at least 96; otherwise delegates to the module's request-flag reader. |
 
@@ -102,6 +103,8 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelPickLimit` (`FUN_09eb2a80`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this limit remains unverified.
 
 `GetDuelPickZoneByIndex` (`FUN_09eb2c34`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this lookup remains unverified.
+
+`SetDuelPickOrdinalByIndex` (`FUN_09eb2ef4`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not call it, so this setter remains unverified at runtime.
 
 `GetDuelPickCardAddressByIndex` (`FUN_09eb2b54`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this address getter remains unverified.
 

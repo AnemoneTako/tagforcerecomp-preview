@@ -16,4 +16,17 @@ void swap_GetDuelPickZoneByIndex(SwapCtx &x) {
     x.ret(x.at<uint8_t>(kDuelPickLocations + x.arg(0) * 2u));
 }
 SwapReg reg_GetDuelPickZoneByIndex({"libduel_eng.GetDuelPickZoneByIndex", MODULE, fn::GetDuelPickZoneByIndex, swap_GetDuelPickZoneByIndex, true});
+
+/* FUN_09eb2ef4(index, ordinal): replace the high byte while preserving the entry's zone byte. */
+void swap_SetDuelPickOrdinalByIndex(SwapCtx &x) {
+    const int32_t index = (int32_t)x.arg(0);
+    if (index >= 0x200) return;
+    const uint32_t address = kDuelPickLocations + x.arg(0) * 2u;
+    const uint32_t zone = x.at<uint8_t>(address);
+    x.at<uint16_t>(address) = (uint16_t)(zone | ((x.arg(1) & 0xFFu) << 8));
+}
+void pickOrdinalRegions(SwapCtx &x, Regions &out) {
+    if ((int32_t)x.arg(0) < 0x200) out.push_back({kDuelPickLocations + x.arg(0) * 2u, 2});
+}
+SwapReg reg_SetDuelPickOrdinalByIndex({"libduel_eng.SetDuelPickOrdinalByIndex", MODULE, fn::SetDuelPickOrdinalByIndex, swap_SetDuelPickOrdinalByIndex, false, pickOrdinalRegions});
 }
