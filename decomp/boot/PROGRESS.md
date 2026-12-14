@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 43, todo 1028, verified 1037 (of 2108).
+Totals: done 45, todo 1026, verified 1037 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -948,9 +948,9 @@ Totals: done 43, todo 1028, verified 1037 (of 2108).
 | `08835918` |  |  | todo |  |  |
 | `0883599C` |  |  | todo |  |  |
 | `08835A04` |  |  | todo |  |  |
-| `08835C98` |  |  | todo |  |  |
+| `08835C98` |  |  | done | 76 chains59 | 20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay |
 | `08835D34` | MatrixCommit | settings.cpp | verified | 10 settings | 20000 direct calls (settings filled with random values, destinations caught): same results with swaps on and skipped, verify clean |
-| `08835D40` |  |  | todo |  |  |
+| `08835D40` |  |  | done | 76 chains59 | 20000 direct calls with every callee caught: same results with swaps on, skipped and verified; not reached in the replay |
 | `08835DD4` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08835DDC` |  |  | todo |  |  |
 | `08835E74` |  |  | todo |  |  |

@@ -83,6 +83,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Fifty-sixth call chain set: sending a network entry's message with a 16-bit tag | [chains56.cpp](chains56.cpp), [small.h](small.h) | 1 |
 | Fifty-seventh call chain set: freeing open streams' buffers, a deck recipe's name in the game's language | [chains57.cpp](chains57.cpp), [small.h](small.h) | 2 |
 | Fifty-eighth call chain set: writing a number as 16-bit text | [chains58.cpp](chains58.cpp), [small.h](small.h) | 1 |
+| Fifty-ninth call chain set: running a step into a fresh display list and sending it | [chains59.cpp](chains59.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1396,3 +1397,17 @@ Checked:
   changed the hash. Active swaps went from 1,977 to 1,978.
 - A full replay gave 15 of 15 identical screenshots with the swap on and skipped, and a long verify replay was clean.
   Not reached in play (done).
+
+## Fifty-ninth call chain set ([chains59.cpp](chains59.cpp), [small.h](small.h))
+
+- Two siblings that close the current display list at base + sync - 8, open one on the current layer, run a step on
+  it (0883599C, or 08835918 with the word at 0x08903984), close that, reopen the layer's list with its size kept on the
+  stack, make it the base and send it to the graphics chip as kind 2. They share one template.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,908 times, with every display list call
+  caught and the opener filling in the size slot. The hash was the same with the swaps on, skipped and verified
+  (`68faee0d05db072c`). A deliberate mistake (base - 4, kind 3) changed the hash for both. Active swaps went from
+  1,978 to 1,980.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  Neither is reached in play (done).

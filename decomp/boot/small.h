@@ -922,6 +922,9 @@ constexpr uint32_t StreamBuffersFree = off(0x0881064C);
 constexpr uint32_t RecipeNameGet = off(0x0884A5CC);
 /* batch 75 (chains58.cpp) */
 constexpr uint32_t NumberToWideText = off(0x08840CC0);
+/* batch 76 (chains59.cpp) */
+constexpr uint32_t SubListRunA = off(0x08835D40);
+constexpr uint32_t SubListRunB = off(0x08835C98);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
