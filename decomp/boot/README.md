@@ -57,6 +57,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirtieth call chain set: counting down peer timeouts, two more fixed card sets, a lookup by byte key, an on/off message handler | [chains30.cpp](chains30.cpp), [small.h](small.h) | 5 |
 | Thirty-first call chain set: a signed number as 16-bit text, a texture area, reading whole sectors, a shadow strength from a colour, opening a movie in the game's language | [chains31.cpp](chains31.cpp), [small.h](small.h) | 5 |
 | Thirty-second call chain set: a second localized movie open, a number read from 16-bit text, registering a file key, an identity matrix check | [chains32.cpp](chains32.cpp), [small.h](small.h) | 4 |
+| Thirty-third call chain set: adding a value to a small list, a handler chosen by name, an entry's size, starting a movie's buffer | [chains33.cpp](chains33.cpp), [small.h](small.h) | 4 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -993,5 +994,21 @@ Checked:
   the swaps on and skipped (`28a8d7220ab9080e`). A deliberate mistake in the matrix check (always answering yes) was
   flagged by verify (the function is pure) for that function only. A first, weaker mistake changed only a case
   the test never produces, so it was replaced. Active swaps went from 1,912 to 1,916.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (2 of the 4 reached in play).
+
+## Thirty-third call chain set ([chains33.cpp](chains33.cpp), [small.h](small.h))
+
+- Adding a 16-bit value to one of several small lists (at most 6 values each), unless it is already there.
+- Setting an object's handler when its name is one of two known names.
+- Reading an entry's size from a file (a stored value in newer files, the gap to the next entry in older ones).
+- Starting a movie's read buffer: lining it up on 16 bytes, working out how many sector groups fit and asking for a
+  refill when the movie streams.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 4,921 times. The hash was the same with
+  the swaps on and skipped (`2b157975a55baa2f`). A deliberate mistake in the list size limit changed the results.
+  A first version had one of the two known names' addresses wrong; the on/skip compare and a trace of the
+  return values caught it. Active swaps went from 1,916 to 1,920.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 4 reached in play).
