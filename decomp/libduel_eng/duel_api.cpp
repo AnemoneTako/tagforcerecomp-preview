@@ -165,6 +165,13 @@ COUNT_GETTER(GetExtraDeckCount, 0x09F629C4, kRecordExtraDeckCount)
 COUNT_GETTER(GetCount1C, 0x09F62A0C, kRecordCount1C)
 #undef COUNT_GETTER
 
+/* FUN_09f62be4(player, bit): read one bit from the player's state-flags word. */
+void swap_GetPlayerStateFlag(SwapCtx &x) {
+    const uint32_t flags = x.at<uint32_t>(playerRecord(x.arg(0)) + kPlayerStateFlagsOffset);
+    x.ret((flags >> (x.arg(1) & 31u)) & 1u);
+}
+SwapReg reg_GetPlayerStateFlag({"libduel_eng.GetPlayerStateFlag", MODULE, offsetOf(0x09F62BE4), swap_GetPlayerStateFlag, true});
+
 /* ---- one field zone (player, zone) ---- */
 
 /* FUN_09f62a30(player, zone): the card id in a zone. */

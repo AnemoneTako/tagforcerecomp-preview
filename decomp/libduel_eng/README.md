@@ -63,6 +63,7 @@ The engine's export table hands these small accessors to the manager, drawing an
 | `IsHumanControlled` / `IsCpuControlled` / `IsControlType2` / `IsPlayer0ControlType3` | `FUN_09f626f4` / `FUN_09f62714` / `FUN_09f62734` / `FUN_09f62754` | Test a player's controller (0, 1 = CPU, 2; player 0 for 3). |
 | `GetLifePoints` / `SetLifePoints` | `FUN_09f627b0` / `FUN_09f627d4` | A player's LP (record +0). |
 | `GetHandCount` / `GetDeckCount` / `GetGraveyardCount` / `GetExtraDeckCount` / `GetCount1C` | `FUN_09f6297c` / `FUN_09f629a0` / `FUN_09f629e8` / `FUN_09f629c4` / `FUN_09f62a0c` | Card counts at record +0x0C/+0x10/+0x14/+0x18/+0x1C (+0x1C probably banished). |
+| `GetPlayerStateFlag` | `FUN_09f62be4` | Returns one bit (0 or 1) from the player's state-flags word at record +0x11C; masks the player index and bit index as the original does. |
 | `GetListedCardId` | `FUN_09f627f8` | Card id of an entry in the 4-byte list at `0x09F7BC58`. |
 | `GetZoneCardId` / `GetZoneFaceUp` / `GetZoneDefense` / `GetZoneStateBit5` / `GetZoneLink` | `FUN_09f62a30` / `FUN_09f62ab8` / `FUN_09f62aec` / `FUN_09f62b20` / `FUN_09f62b58` | A zone's card id, +0x08 face up, +0x06 defence, bit 5 of +0x10, word +0x0C. |
 | `GetChainRecords` | `FUN_09f62c38` | Returns the address `0x09F781E0`. |
@@ -83,6 +84,7 @@ Verified 2026-12-13 on the recorded duel `sessao_20261212_204023` (frames 0-7,80
 `GetDuelGlobal7D4B4` (`FUN_09f62b8c`) was added later. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this getter remains unverified.
 
 `GetDuelList2` (`FUN_09f62bd0`) returns the list2 state address. Its contents and runtime use are not yet mapped, so this getter remains unverified until a replay reaches it.
+`GetPlayerStateFlag` (`FUN_09f62be4`) reads an indexed bit from the player state-flags word. Replaying `sessao_20261213_172841` through frame 18,000 did not reach it, so this accessor remains unverified at runtime.
 
 Written from the EU generated code. The names were cross-checked against the US decompilation's export names (thiago-cipitelli/tagforce-decomp, GPL-3.0), used as a reference only: no code was taken from it.
 
