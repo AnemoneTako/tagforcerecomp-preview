@@ -76,6 +76,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Forty-ninth call chain set: removing a network entry, a binary search in a fixed table of 101 entries keyed by 16-bit codes | [chains49.cpp](chains49.cpp), [small.h](small.h) | 2 |
 | Fiftieth call chain set: building a two-part panel on the current layer, drawing a text line at a given position | [chains50.cpp](chains50.cpp), [small.h](small.h) | 2 |
 | Fifty-first call chain set: a request that only runs for kind 5, a binary search in a sorted table of ids | [chains51.cpp](chains51.cpp), [small.h](small.h) | 2 |
+| Fifty-second call chain set: drawing a two-part count badge, resetting the screen state block | [chains52.cpp](chains52.cpp), [small.h](small.h) | 2 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1293,3 +1294,19 @@ Checked:
   run without verify, crashed the game, since the search is used in play). Active swaps went from 1,964 to 1,966.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
   The search is reached in play (verified); the request is not (done).
+
+## Fifty-second call chain set ([chains52.cpp](chains52.cpp), [small.h](small.h))
+
+- Drawing a count badge: for a positive count, attaches the node to the first badge layer with its frame sprite,
+  then finds the child, attaches it to the second layer and picks the sprite for the count (clamped to 1..12).
+- Resetting the screen state block (92 bytes): 480 x 272 for both the screen and the scissor size, a flag of 1,
+  the values 50000 and 10000 and four 16s; everything else 0.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 9,911 times. The hash was the same with
+  the swaps on and skipped (`d69979940200da56`). Under verify the reset declares its 92 bytes, so verify runs it
+  several times and its fill call is caught more often, which changes the plugin hash; verify itself reported no
+  mismatch. A deliberate mistake (one default value and the count sprite) changed the hash for both and was flagged
+  by verify for the reset 9,912 times. Active swaps went from 1,966 to 1,968.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean.
+  The reset is reached in play (verified); the badge is not (done).
