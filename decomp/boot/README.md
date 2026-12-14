@@ -62,6 +62,7 @@ pull request per batch; [PROGRESS.md](PROGRESS.md) lists every function and its 
 | Thirty-fifth call chain set: resetting a table of 768 slots, a pair of capped counters, printing to a file through a 1 KB buffer | [chains35.cpp](chains35.cpp), [small.h](small.h) | 3 |
 | Thirty-sixth call chain set: three graphics chip command builders (a jump over reserved list space, an address command, a fixed text drawing setup) | [chains36.cpp](chains36.cpp), [small.h](small.h) | 3 |
 | Thirty-seventh call chain set: a best-fit block search, one of three 16-bit values from a table entry, stepping a ring of queued items | [chains37.cpp](chains37.cpp), [small.h](small.h) | 3 |
+| Thirty-eighth call chain set: a heap's used and free totals, setting a level on an "EHF" object, closing an entry by id | [chains38.cpp](chains38.cpp), [small.h](small.h) | 3 |
 
 ## Window drawing ([window.cpp](window.cpp), [window_content.cpp](window_content.cpp), [window.h](window.h), [boot.h](boot.h))
 
@@ -1072,3 +1073,18 @@ Checked:
   (the function is pure) for that function only. Active swaps went from 1,930 to 1,933.
 - A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
   (2 of the 3 reached in play).
+
+## Thirty-eighth call chain set ([chains38.cpp](chains38.cpp), [small.h](small.h))
+
+- Adding up a heap's used and free block lengths and storing the two totals where asked.
+- Setting a level on an object that starts with the "EHF" mark: limited by the object's own limit, remembered
+  globally, with the first level kept, then applied.
+- Closing an entry found by its id: flushing its data first, or only marking it to close later when it is busy.
+
+Checked:
+- The direct-call plugin made 20,000 random calls, each function at least 6,601 times. The hash was the same with
+  the swaps on and skipped (`43ef83f924b80b84`). A deliberate mistake (used and free totals swapped) changed the
+  results. Verify did not flag it, since the totals go to memory, which verify does not compare here. Active swaps
+  went from 1,933 to 1,936.
+- A full replay gave 15 of 15 identical screenshots with the swaps on and skipped, and a long verify replay was clean
+  (1 of the 3 reached in play).

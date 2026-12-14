@@ -856,6 +856,10 @@ constexpr uint32_t GpuFontPassSend = off(0x088478FC);
 constexpr uint32_t HeapBestFitFind = off(0x088377FC);
 constexpr uint32_t TableEntryHalfGet = off(0x0883DDB4);
 constexpr uint32_t QueueStepNext = off(0x0885160C);
+/* batch 55 (chains38.cpp) */
+constexpr uint32_t HeapTotalsGet = off(0x08837480);
+constexpr uint32_t EhfLevelSet = off(0x0882FCD4);
+constexpr uint32_t EntryClose = off(0x0885F7E0);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
