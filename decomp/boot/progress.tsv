@@ -871,3 +871,12 @@
 0880c330	verified	27 chains10	20000 direct calls: same results with swaps on and skipped; verify clean
 0881c0e8	verified	27 chains10	20000 direct calls: same results with swaps on and skipped; verify clean
 0883e4e4	verified	27 chains10	20000 direct calls: same results with swaps on and skipped; verify clean
+0883ff00	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+0883e668	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+0880a820	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+08810adc	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+0883d298	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+0885e604	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+088481c0	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+0884b940	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
+088245bc	verified	28 chains11	20000 direct calls: same results with swaps on, skipped and under verify
