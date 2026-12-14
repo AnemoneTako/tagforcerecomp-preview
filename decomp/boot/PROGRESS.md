@@ -5,7 +5,7 @@ swaps in this folder and `progress.tsv`. Status: **todo** (still generated code)
 the original), **verified** (checked: replays with the swap on and off match, and/or `TF_DECOMP_VERIFY` found no difference),
 **skipped** (left generated, with the reason). Batch = the pull request that brought it.
 
-Totals: done 25, todo 1054, verified 1029 (of 2108).
+Totals: done 26, todo 1052, verified 1030 (of 2108).
 
 | Address | Swap | File | Status | Batch | Note |
 |---|---|---|---|---|---|
@@ -895,7 +895,7 @@ Totals: done 25, todo 1054, verified 1029 (of 2108).
 | `08833430` |  |  | todo |  |  |
 | `08833530` | PackFindEntry | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `08833538` | PackFindData | wrappers.cpp | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
-| `08833540` |  |  | todo |  |  |
+| `08833540` |  |  | verified | 62 chains45 | 20000 direct calls: same results with swaps on and skipped |
 | `088335CC` |  |  | verified | 19 chains2 | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08833600` |  |  | verified | 15 lookups | 20000 direct calls (settings randomised, destinations caught): same results with swaps on, skipped and under verify |
 | `08833620` |  |  | todo |  |  |
@@ -2004,7 +2004,7 @@ Totals: done 25, todo 1054, verified 1029 (of 2108).
 | `088674A8` |  |  | verified | 09 wrappers | 20000 direct calls with the destination caught: same arguments arrive and same results, swaps on and skipped |
 | `088674B0` |  |  | todo |  |  |
 | `088675AC` |  |  | todo |  |  |
-| `0886766C` |  |  | todo |  |  |
+| `0886766C` |  |  | done | 62 chains45 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0886771C` |  |  | todo |  |  |
 | `088677D8` |  |  | done | 57 chains40 | 20000 direct calls: same results with swaps on and skipped; not reached in the replay |
 | `0886788C` |  |  | todo |  |  |

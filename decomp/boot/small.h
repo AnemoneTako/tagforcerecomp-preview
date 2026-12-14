@@ -882,6 +882,9 @@ constexpr uint32_t SlotsRelease4 = off(0x08863E30);
 /* batch 61 (chains44.cpp) */
 constexpr uint32_t KindCallBuild = off(0x08824FD8);
 constexpr uint32_t ScaledPairCall = off(0x0885DFEC);
+/* batch 62 (chains45.cpp) */
+constexpr uint32_t PackEntryData = off(0x08833540);
+constexpr uint32_t NetEntryPost = off(0x0886766C);
 }  // namespace fn
 
 constexpr uint32_t kLocaleInfo = 0x0887179C;   /* the C library's number format details */
