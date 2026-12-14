@@ -102,6 +102,7 @@ constexpr uint32_t GetInput = 0xF5E3080C;   /* pad state */
 constexpr uint32_t GetLanguage = 0x31454993;   /* system language 0..5 */
 constexpr uint32_t GetLanguageText = 0x4510ECA2;   /* (table, index) string of the current language */
 constexpr uint32_t GetLineHeight = 0x2FD4863E;   /* text line height in 1/64 pixels */
+constexpr uint32_t GetRegionGameId = 0x57018B7C;   /* (guess) (buffer, 0, size) writes the game's region/title id */
 constexpr uint32_t GetMessageSpeed = 0x7790CFC1;   /* 0..2 */
 constexpr uint32_t IsNetworkHost = 0x906A916B;   /* (guess) in a network duel, whether this console is the host */
 constexpr uint32_t GetNetworkScene = 0x1460C6FD;   /* (guess) value set by SetNetworkScene */
@@ -123,6 +124,7 @@ constexpr uint32_t GetNetworkPlayerAnswers = 0x6919FD3F;   /* (guess) how many h
 constexpr uint32_t ReceiveNetworkMessage = 0x3F68D487;   /* (guess) (type, unknown, unknown): nonzero when such a message arrived */
 constexpr uint32_t SetNetworkFlag = 0x71B237CA;   /* (guess) a flag of the network layer, set by the result screen */
 constexpr uint32_t SendNetworkMessage = 0x0EBC2488;   /* (guess) (message of 0x100 bytes: kind, arguments) */
+constexpr uint32_t StringAppend = 0x476FD94A;   /* strcat */
 constexpr uint32_t GetSpritePlayback = 0xB8770B92;   /* (guess) (sprite, out, out) writes two values of a sprite resource's animation; the second one is the frame it is on */
 constexpr uint32_t GetSpriteFrameCount = 0x558B2DCB;   /* frame count of a sprite resource; -1 when null */
 constexpr uint32_t GetText = 0xE58C0FDC;   /* string from a string table */
@@ -130,6 +132,7 @@ constexpr uint32_t GetTutorial = 0xFD0CE644;   /* 0/1 */
 constexpr uint32_t GetUiMode = 0x1F190478;   /* layout mode of the menus (0, 1 or 3 pick the shift/offsets; the PSP build returns 6) */
 constexpr uint32_t GetVolume = 0x94A4EC34;   /* (channel) 0..15 */
 constexpr uint32_t GetWindowContentRect = 0x6B9DF7E8;   /* (windows, style, outX, outY, outW, outH) */
+constexpr uint32_t GuSync = 0xE8D57DC6;   /* sceGuSync (mode, what) */
 constexpr uint32_t InitHeap = 0x1856E536;
 constexpr uint32_t InitWindowSet = 0x30FECAEF;   /* (set, heap) clears a window set and loads the window sheet */
 constexpr uint32_t IsFadeDone = 0x450CD6C5;
@@ -325,6 +328,8 @@ constexpr uint32_t SetColorMask = 0x11EBE80C;   /* (guess) (list, red, green, bl
 constexpr uint32_t SetStencilFunction = 0xF0243623;   /* (guess) (list, function, reference, mask) */
 constexpr uint32_t SetDepthBias = 0x890D2BD0;   /* (guess) (list, bias in f12) */
 constexpr uint32_t SetPerspectiveProjection = 0x8CA1052F;   /* (guess) (field of view, aspect, near, far in f12..f15) */
+constexpr uint32_t PowerFloat = 0x424598D9;   /* (guess) powf: base in f12, exponent in f13, result in f0 */
+constexpr uint32_t CeilingFloat = 0x0A0CC3A4;   /* (guess) ceilf: value in f12, result in f0 */
 }  // namespace nid
 
 

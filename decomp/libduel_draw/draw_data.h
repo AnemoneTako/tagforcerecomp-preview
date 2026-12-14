@@ -15,6 +15,12 @@ constexpr uint32_t kDrawFlagsWord = 0x09E4CAE4;
 
 /* The two screen sides (0 and 1) map to the engine's player index through this table. The viewer's side is not always player 0. */
 constexpr uint32_t kSideToDuelPlayer = 0x09E6B6A8;
+/* View-side/player mappings used by the duel-view engine accessors. */
+struct DuelSideMappings {
+    uint32_t duelPlayerByViewSide[2];
+    uint32_t viewSideByDuelPlayer[4];
+};
+static_assert(offsetof(DuelSideMappings, viewSideByDuelPlayer) == 8, "duel side reverse-map offset");
 /* A word the drawing code tests for "not zero"; its meaning is not mapped yet. */
 constexpr uint32_t kDrawStateWord09E6B6F4 = 0x09E6B6F4;
 constexpr uint32_t kDuelDrawHeapHandle = 0x09E67180;
@@ -30,6 +36,37 @@ struct ProjectionParameters { float fieldOfView, aspect, nearPlane, farPlane; };
 static_assert(sizeof(Matrix3x3) == 36, "Matrix3x3 layout");
 static_assert(sizeof(Matrix4x4) == 64, "Matrix4x4 layout");
 static_assert(sizeof(ProjectionParameters) == 16, "Projection parameter layout");
+constexpr uint32_t kHelpIndexData = 0x09E6B2B0;
+constexpr uint32_t kHelpTextState = 0x09E6B3B4;
+constexpr uint32_t kHelpTextWindowSet = 0x09E6B3C4;
+constexpr uint32_t kHelpSceneState = 0x09E6B4A0;
+constexpr uint32_t kHelpGuideState = 0x09E6B5C8;
+constexpr uint32_t kHelpGuideWindowSet = 0x09E6B5D4;
+constexpr uint32_t kLifePointPerspective = 0x09E6AFC8;
+constexpr uint32_t kLifePointCounterTexture = 0x09E6AFE0;
+constexpr uint32_t kLifePointShowTexture = 0x09E6AFE4;
+constexpr uint32_t kLifePointPanelTexture = 0x09E6AFE8;
+constexpr uint32_t kLifePointDigitUv = 0x09A80AAC;
+constexpr uint32_t kLifePointGlyphUvCompact = 0x09A80AFC;
+constexpr uint32_t kLifePointGlyphUvWide = 0x09A80B4C;
+
+struct HelpIndexData { uint32_t headingTextTable; };
+struct HelpSceneState { uint8_t unknown00[0x1C]; uint32_t inputMode; };
+struct LifePointPerspective { float fieldOfView, aspect, nearPlane, farPlane; };
+struct LifePointDigit { int32_t nextValue; uint8_t unknown04[12]; };
+struct LifePointCounterState {
+    uint8_t unknown00[24];
+    int32_t screenX, screenY;
+    uint8_t unknown20[16];
+    LifePointDigit digits[5];
+    uint8_t unknown90[12];
+    int32_t wide;
+};
+struct LifePointShowState { uint8_t unknown00[16]; int32_t screenX, screenY; };
+static_assert(offsetof(HelpSceneState, inputMode) == 0x1C, "Help scene input-mode offset");
+static_assert(offsetof(LifePointCounterState, digits) == 48, "Life-point digit array offset");
+static_assert(offsetof(LifePointCounterState, wide) == 140, "Life-point width-mode offset");
+static_assert(offsetof(LifePointShowState, screenX) == 16, "Life-point show position offset");
 
 /* 32-byte state shared by duel-view input and interaction helpers. */
 struct DuelViewState {
@@ -76,6 +113,16 @@ constexpr uint32_t kNeutralTurnPlayer = 2;   /* the engine's turn-player value w
 
 /* Exports of libduel_eng that the drawing code calls (by NID; names are what the function returns or does). */
 namespace eng_export {
+constexpr uint32_t GetDuelViewModeBit = 0xAA91D845;
+constexpr uint32_t GetTurnPlayerForView = 0xD476C5C3;
+constexpr uint32_t GetDuelPhaseForView = 0x684897F4;
+constexpr uint32_t GetDuelTurnForView = 0xE55C82A4;
+constexpr uint32_t GetDuelListIdForView = 0x7F9F4CA7;
+constexpr uint32_t GetHandCardUidForViewPlayer = 0x24DA30F0;
+constexpr uint32_t GetZoneDCardUidForViewPlayer = 0x3B5266EC;
+constexpr uint32_t GetZoneCCardUidForViewPlayer = 0xD5A81C05;
+constexpr uint32_t GetGraveyardCardUidForViewPlayer = 0x8F8E27C7;
+constexpr uint32_t GetZoneFCardUidForViewPlayer = 0x6C1AC035;
 constexpr uint32_t IsDuelTargetAllowed = 0x331C6B94;
 constexpr uint32_t GetPlayerWord14 = 0x5150628D;       /* word at +0x14 of the player's duel record */
 constexpr uint32_t GetPlayerWord1C = 0xC16BC388;       /* word at +0x1C of the player's duel record */

@@ -25,6 +25,12 @@
 | `PushIdentityMatrices`, `PopAllMatrixStacks` | `FUN_09a384f8`, `FUN_09a3856c` | Push identity transforms or pop the projection, view, texture, and model matrix stacks. |
 | `SaveCameraMatrices`, `PushSavedCameraMatrices` | `FUN_09a385c0`, `FUN_09a3863c` | Save the active camera matrices and projection parameters, then restore the matrices onto the GE stacks. |
 | `MultiplyMatrix3ByRotationX`, `MultiplyMatrix4ByRotationX` | `FUN_09a387e8`, `FUN_09a38848` | Post-multiply 3x3 or 4x4 transforms by an X-axis rotation. |
+| `ConfigureHelpIndexFont`, `IsHelpHeading` | `FUN_09a72664`, `FUN_09a726d8` | Set the help index's text style and recognize its localized heading marker. |
+| `DrawUiRectangle`, `DrawScaledUiSprite` | `FUN_09a72718`, `FUN_09a727d8` | Append a solid rectangle or a scaled sprite to the UI display list. |
+| `ClearHelpText`, `ConfigureHelpTextFont` | `FUN_09a72d98`, `FUN_09a72f38` | Release and reset the help-text window state, then configure its font. |
+| `GetHelpSceneAction`, `ConfigureHelpSceneHeadingFont` | `FUN_09a73d68`, `FUN_09a74088` | Map pad input to help-scene actions and set the heading font. |
+| `ClearHelpGuide`, `ConfigureHelpGuideFont` | `FUN_09a745e0`, `FUN_09a74614` | Release and reset the help-guide window state, then configure its font. |
+| `EndLifePoint2D`, `DrawLifePointCounterBack`, `GetLifePointDigit`, `DrawLifePointDigit2D`, `DrawLifePointShowBack`, `DrawLifePointGlyph`, `DrawLifePointPanel2D` | `FUN_09a66310`, `FUN_09a67084`, `FUN_09a67acc`, `FUN_09a67734`, `FUN_09a67fd4`, `FUN_09a682d4`, `FUN_09a683b0` | Restore the life-point projection, select visible decimal digits, and draw the compact or wide LP counter panels, backgrounds, and glyphs. |
 
 ## Verification
 
@@ -37,3 +43,7 @@ The seven render-state and camera helpers above are submitted as a grouped batch
 The nine side-to-player wrappers above were included in a focused verify replay of `sessao_20261213_172841` through frame 18,000. The replay finished without mismatch or crash, but it did not call any of these nine functions, so they remain unverified at runtime.
 
 The eight camera/matrix helpers above are a grouped batch. They call stateful GE matrix routines and are not eligible for `TF_DECOMP_VERIFY` result comparison; the static function-start check and a full build pass, but these eight replacements have not yet been exercised in a replay.
+
+The ten help UI functions above are a grouped batch. The font, window, and drawing helpers change engine or display-list state and are not eligible for result-only verification; the action and heading queries are eligible. Runtime coverage depends on opening the help screens, and this batch has not yet been exercised in a replay.
+
+The seven life-point display functions above are a grouped batch. The digit selector is pure; the other six update projection or graphics display-list state. This batch has passed static registration checking and the isolated build, but has not been exercised in a runtime replay.
