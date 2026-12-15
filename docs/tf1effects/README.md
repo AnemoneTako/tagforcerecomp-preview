@@ -56,3 +56,4 @@ Upstream US/EU crosswalk is a reference only: EXACT_LAYOUT is not a verified byt
 
 - [Admission context, operand persistence and stat accessors](ADMISSION_OPERANDS.md)
 - [Effect admission and context scheduler](CONTEXT_SCHEDULER.md)
+- [Physical descriptors and Deck storage](DECK_STORAGE.md)
