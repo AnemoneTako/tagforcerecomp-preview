@@ -1,0 +1,11 @@
+5FC04: 21/21 instructions reached, 0 differences
+6160C: 20/20 instructions reached, 0 differences
+62990: 21/21 instructions reached, 0 differences
+63BE4: 20/20 instructions reached, 0 differences
+6D640: 21/21 instructions reached, 0 differences
+7624C: 22/22 instructions reached, 0 differences
+8E950: 24/24 instructions reached, 0 differences
+931E4: 23/23 instructions reached, 0 differences
+94EE8: 24/24 instructions reached, 0 differences
+9C0B4: 24/24 instructions reached, 0 differences
+30720 cases, 220/220 distinct instructions, 0 differences
