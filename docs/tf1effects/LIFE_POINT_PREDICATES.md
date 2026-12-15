@@ -33,14 +33,42 @@ context +20 and +22. No null or invalid-address path is defined by these functio
 HI is zero. LO retains the displacement of the last multiplied player (opponent,
 owner, owner, and for 1694C opponent on early success or owner otherwise).
 
+## Where the context comes from
+
+The EU load segment begins at file offset 0x60. Subtract that offset from
+a registry file position before adding the module base. Each eight-byte
+entry holds a card ID and a relocated handler pointer at +4. The table
+numbers below identify the ranges in increasing address order, starting at zero.
+
+| Table | Guest base in this copy | Row indices | Calls passing the row in r5 | Dispatcher |
+|---|---|---|---|---|
+| 0 | 09F699C0 | 74–76, 78 | 09E7C824, 09E7C92C | 09E7C420 |
+| 2 | 09F6A478 | 24 | 09E87FA8 | 09E87760 |
+| 7 | 09F6B470 | 58 | 09E88C18 | 09E87760 |
+
+The table walks have upper bounds 257, 61 and 87 respectively and can
+stop early. Each dispatcher retains the row across eligibility checks
+and reads the callback pointer only on paths that pass those checks.
+
+* At 09E7C668 and 09E7C794 the first dispatcher passes a context at
+  guest SP +56 or +32 respectively. It forwards its incoming r6 in r5.
+  At the latter call the delay slot sets the context pointer itself.
+* At 09E878DC and 09E87A34 the second dispatcher uses the same two
+  context positions and clears r5 in the call delay slot.
+* All four predicates read only r4 on entry. The callback result in r2
+  controls the following branch. A zero result skips the success path.
+  An observed call through a different row in the same table does not
+  demonstrate that any of these six card IDs passed the checks.
+
 ## Reproduce from the source root with local EU generated C
 
 The test disables tracing and hooks on the original bodies. Seed 128 covers all
-packed source values, an edge grid and random words. The second base uses a
+packed source values. At each base the test runs the 16⁴ edge grid twice,
+flipping the owner for every tuple, then runs 65,536 randomized cases. The second base uses a
 relocated destination table with inverted values at the original address.
 Only the residual table address is rebased in the oracle. The harness compares
-all GPRs, HI/LO and the context header, payload and both LP words. It requires
-both outcomes per swap. This isolated check cannot establish runtime reachability.
+all GPRs, HI/LO, the full 24-byte context and both LP words. It requires
+both outcomes for each owner at each base for every swap. This isolated check cannot establish runtime reachability.
 
 ```sh
 set -eu
