@@ -66,3 +66,34 @@ sed -n '/^void libduel_eng_f_09f24ff4(CPU .c) {/,/^}/p' gen/libduel_eng.c >"$tmp
 g++ -std=c++17 -O2 -Wall -Wextra -Werror -fno-strict-aliasing -Idecomp -Iruntime/core -I"$tmp" tools/test/tf1effects/field_4172/driver.cpp decomp/libduel_eng/field_4172_requests.cpp -o "$tmp/test"
 "$tmp/test"
 ~~~
+
+
+## Independent native execution
+
+A separate test executes the supplied EU PRX instructions with Unicorn.
+It relocates the two verified absolute data references and the two direct
+JAL targets for each load base. The C++ wrapper invokes the same controlled
+callee behavior. Compare full call traces, final registers, HI/LO, player
+memory and the guest frame. The fixed matrix covers 4096 vectors at each
+of 09E6B800 and 09000000, with all 76 instruction offsets visited. Instruction
+coverage is evidence of exercised paths and does not prove arbitrary callees.
+
+Run from the repository root with Python Unicorn installed and the extracted
+EU PRX available locally. The script checks the exact original file hash.
+
+~~~sh
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -fPIC -shared \
+    -Idecomp -Iruntime/core \
+    tools/test/tf1effects/field_4172/native_driver.cpp \
+    decomp/libduel_eng/field_4172_requests.cpp -o /tmp/field4172.so
+python3 tools/test/tf1effects/field_4172/native_differential.py \
+    --prx /path/to/your/libduel_eng.prx --library /tmp/field4172.so
+~~~
+
+
+The local Wine replay sessao_20261214_232837 reached this swap and completed
+with reference-identical final frame 11257 and unchanged original save hashes.
+The runtime's verifier skips swaps without pure or declared regions. This
+side-effecting callback has neither, so the replay establishes compatibility
+for that recording and does not provide in-game differential verification.
+The official Windows MSYS2 recorded-session build was unavailable locally.
