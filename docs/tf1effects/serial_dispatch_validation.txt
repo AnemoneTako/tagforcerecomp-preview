@@ -1,0 +1,11 @@
+57C20: 24/24 instructions reached, 0 differences
+8D1BC: 20/20 instructions reached, 0 differences
+898CC: 23/23 instructions reached, 0 differences
+900B8: 23/23 instructions reached, 0 differences
+85ED8: 22/22 instructions reached, 0 differences
+9DE2C: 22/22 instructions reached, 0 differences
+96E34: 21/21 instructions reached, 0 differences
+977A8: 19/19 instructions reached, 0 differences
+F2090: 20/20 instructions reached, 0 differences
+F441C: 17/17 instructions reached, 0 differences
+30720 cases, 211/211 distinct instructions, 0 differences
