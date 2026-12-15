@@ -28,6 +28,7 @@ The command catalog is historical; identical numeric commands in different proto
 - [Contributor guide for humans and agents](CONTRIBUTOR_GUIDE.md)
 - [Runtime validation report](RUNTIME_VALIDATION.md)
 - [Initial swap quality review](INITIAL_SWAP_REVIEW.md)
+- [Native feasibility matcher and reproducible test](FEASIBILITY.md)
 - Search existing historical proposals: `python3 docs/tf1effects/search_contracts.py 09eb4574`
 
 ## Initial native swaps
