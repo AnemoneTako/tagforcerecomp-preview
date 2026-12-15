@@ -32,6 +32,14 @@ EXPECTED = {
     "libduel_eng.RaiseNativeSetupKey": 0x48640,
     "libduel_eng.AddNativeSetupKey": 0x48688,
     "libduel_eng.MatchEffectFeasibility": 0x49520,
+    "libduel_eng.BuildAdmissionContextAndCheck": 0x65AE0,
+    "libduel_eng.AppendPackedCardRef": 0xA2E18,
+    "libduel_eng.ReadPersistedOperandIdentity": 0xA3118,
+    "libduel_eng.EnqueueSelectedOperandCommand": 0xC45C8,
+    "libduel_eng.ResolveRevalidatedFieldTarget": 0x780D8,
+    "libduel_eng.ResolveThroughSharedTargetHelper": 0x7835C,
+    "libduel_eng.ReadCalculatedAttack": 0xEEA04,
+    "libduel_eng.ReadCalculatedDefense": 0xEEA44,
 }
 
 def main():
