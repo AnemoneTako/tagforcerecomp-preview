@@ -15,12 +15,15 @@ struct EffectLookupKey {
     uint16_t sourceEvent;
 };
 static_assert(sizeof(EffectLookupKey) == 4, "effect lookup key layout");
+static_assert(offsetof(EffectLookupKey, sourceEvent) == 2, "packed source event offset");
 
 struct EffectProgramTable {
     uint32_t offset;
     uint32_t count;
 };
 
+// Tables are sorted by card ID and include their final searchable row.
+// These counts describe the EU build, not a general-purpose registry capacity.
 constexpr EffectProgramTable kGroup0{0x100644, 765};
 constexpr EffectProgramTable kGroup1{0x104DFC, 455};
 constexpr EffectProgramTable kGroup2{0x1078A4, 176};
