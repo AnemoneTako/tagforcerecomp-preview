@@ -31,6 +31,7 @@ EXPECTED = {
     "libduel_eng.WriteNativeSetupKey": 0x48574,
     "libduel_eng.RaiseNativeSetupKey": 0x48640,
     "libduel_eng.AddNativeSetupKey": 0x48688,
+    "libduel_eng.MatchEffectFeasibility": 0x49520,
 }
 
 def main():
