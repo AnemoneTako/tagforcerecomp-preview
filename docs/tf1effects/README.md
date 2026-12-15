@@ -53,3 +53,5 @@ All compared returns matched. RNG seed and declared write region matched; no une
 The initial draft proposed a full upstream build, static registration checks and a vanilla replay exercising all seven swaps with no MISMATCH. PR #161 has since merged; these checks remain useful regression goals where not yet demonstrated. Repeat relevant TF3Cards/custom-card scenarios, since TF3Cards hooks the effect registry and uses the RNG and serial lookup paths. The original group-3 lookup wrapper is intentionally left native so it continues to traverse the effect-registry hook. Do not copy the isolated test-double header into decomp/. For rollback use TF_DECOMP_SKIP with the new swap names, or disable all swaps for diagnostic comparison. No changes to existing source files, registry names, core hook ordering, save files, or generated assets are intended.
 
 Upstream US/EU crosswalk is a reference only: EXACT_LAYOUT is not a verified byte match. See the upstream project's contribution guide and US/EU provenance policy.
+
+- [Admission context, operand persistence and stat accessors](ADMISSION_OPERANDS.md)
