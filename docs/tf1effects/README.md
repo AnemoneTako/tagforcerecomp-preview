@@ -55,3 +55,4 @@ The initial draft proposed a full upstream build, static registration checks and
 Upstream US/EU crosswalk is a reference only: EXACT_LAYOUT is not a verified byte match. See the upstream project's contribution guide and US/EU provenance policy.
 
 - [Admission context, operand persistence and stat accessors](ADMISSION_OPERANDS.md)
+- [Effect admission and context scheduler](CONTEXT_SCHEDULER.md)
