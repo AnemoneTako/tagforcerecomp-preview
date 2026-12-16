@@ -182,3 +182,26 @@ The module is not complete: all functions without a C++ swap still run as genera
 ## Latest verification (2026-10-23)
 
 A complete CPU-vs-CPU Free Duel (`python tools/test/tf.py duelo --auto --fim --lento`) with `TF_DECOMP_VERIFY=1 TF_DECOMP_VERIFY_ONLY=libduel_eng.` ran to the end with no mismatch and no crash. `CopyGuestWord`, `GuestWordsEqual`, `PlayerStateBit1`, `IsGlobal7D4A8State6`, `SaveMonsterZones` and `RestoreMonsterZones` were exercised. `IsGlobal7D4C8SetAndState11`, `IsRecordBitDiffersAndState5`, `CurrentListItemAddress` and `IsCursorAtListEnd` were not reached by that duel and stay unverified. Comparing end results of swaps-on and swaps-off duels is not valid in this setup: two swaps-off runs with the same seed ended differently.
+
+## Engine knowledge batch 02
+
+One hundred additional complete EU callbacks have original-source and original-MIPS
+caller-contract tests. Contracts, ABI details and reproduction commands are in
+[remaining leaf predicates](../../docs/tf1effects/REMAINING_LEAF_PREDICATES.md),
+[early count gates](../../docs/tf1effects/EARLY_CONTEXT_COUNT_GATES.md),
+[context filter gates](../../docs/tf1effects/EARLY_CONTEXT_FILTER_GATES.md),
+[context query chains](../../docs/tf1effects/EARLY_CONTEXT_QUERY_CHAINS.md),
+[life/count gates](../../docs/tf1effects/EARLY_CONTEXT_LIFE_GATES.md),
+[descriptor queries](../../docs/tf1effects/EARLY_CONTEXT_DESCRIPTOR_QUERIES.md)
+[source-zone query gates](../../docs/tf1effects/SOURCE_ZONE_QUERY_GATES.md)
+[late owner-query gates](../../docs/tf1effects/LATE_OWNER_QUERY_GATES.md),
+[context selection gates](../../docs/tf1effects/CONTEXT_SELECTION_QUERY_GATES.md),
+[selection threshold gates](../../docs/tf1effects/SELECTION_THRESHOLD_QUERY_GATES.md)
+and [five-zone scans](../../docs/tf1effects/ZONE_SCAN_QUERY_GATES.md).
+These tests establish the documented bounded contracts. Actual in-game
+execution coverage remains unverified for this batch. Registrations without
+purity/regions are skipped by the engine's differential verifier. Recorded
+compatibility replays and matching captures do not establish that every new
+callback was reached. The module remains incomplete.
+
+The [batch validation summary](../../docs/tf1effects/ENGINE_KNOWLEDGE_BATCH_02.md) separates exact host/native case counts, real dependency modes, compatibility build/replay scope and remaining game coverage.
