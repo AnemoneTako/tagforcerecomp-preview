@@ -333,6 +333,9 @@ constexpr uint32_t SetDepthBias = 0x890D2BD0;   /* (guess) (list, bias in f12) *
 constexpr uint32_t SetPerspectiveProjection = 0x8CA1052F;   /* (guess) (field of view, aspect, near, far in f12..f15) */
 constexpr uint32_t PowerFloat = 0x424598D9;   /* (guess) powf: base in f12, exponent in f13, result in f0 */
 constexpr uint32_t CeilingFloat = 0x0A0CC3A4;   /* (guess) ceilf: value in f12, result in f0 */
+constexpr uint32_t SetRequestFlag = 0x4BF558F1;   /* (index) sets byte `index` of BOOT's 96 request flag bytes to 1 (BOOT swap RequestFlagSet) */
+constexpr uint32_t GetModelFrame = 0x0B962FD4;   /* (model) the model's current animation frame as a float in f0; -1.0 without a model */
+constexpr uint32_t SelectModelAnimation = 0x54F69CFE;   /* (guess) (model, animation index, flags) picks one of the model's animations; -1 when the index is out of range */
 }  // namespace nid
 
 
