@@ -37,7 +37,15 @@ base = 0
 
 def mutation(off, values):
     global query
-    trace.append((off, tuple(values), read(base + 0x111C60, 4)))
+    trace.append(
+        (
+            off,
+            tuple(values),
+            read(base + 0x111C60, 4),
+            read(0x8801000, 24),
+            read(values[29], 16),
+        )
+    )
     boundaries = [0, 1, 2, 3, 0xFFFFFFFF, 0x80000000, 0x7FFFFFFF]
     result = boundaries[(index // (7**query)) % 7]
     query += 1
