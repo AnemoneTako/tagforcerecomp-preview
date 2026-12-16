@@ -78,6 +78,15 @@ static void invoke(CPU *c, uint32_t fn) {
   SH(0x08801000, id);
   SB(0x08801004, calls());
   SB(0x08801002, calls());
+  constexpr uint32_t mutationValues[] = {
+      0,    1,    2,    3,      5,        6,          7,          19,   20,
+      999,  1000, 1200, 1201,   1299,     1300,       1999,       2000, 2400,
+      2401, 4000, 4001, 0xe000, 1u << 17, UINT32_MAX, 0x80000000u};
+  for (unsigned owner = 0; owner < 2; ++owner)
+    for (uint32_t offset : {0u, 12u, 16u, 0xf8u, 0x11cu}) {
+      const auto value = mutationValues[calls() % 25];
+      std::memcpy(mem_ptr(0x09f79cec + owner * 4012 + offset), &value, 4);
+    }
 }
 void psp_call(CPU *c, uint32_t address) { invoke(c, address - 0x09e6b800); }
 void libduel_eng_f_09eb4c80(CPU *c) { invoke(c, 0x49480); }
@@ -212,11 +221,16 @@ int main() {
       for (auto &b : before)
         b = rng();
       std::memcpy(mem_ptr(0x08810000 - 32), before, 48);
+      std::array<uint8_t, 0x5000> initialData{}, expectedData{};
+      std::memcpy(initialData.data(), mem_ptr(0x09f79000), initialData.size());
       vectorIndex = i;
       calls.seed(i);
       trace.clear();
       entry.fn(&original);
       const auto expectedTrace = trace;
+      std::memcpy(expectedData.data(), mem_ptr(0x09f79000),
+                  expectedData.size());
+      std::memcpy(mem_ptr(0x09f79000), initialData.data(), initialData.size());
       uint8_t expectedContext[24], expectedStack[48];
       std::memcpy(expectedContext, mem_ptr(0x08801000), 24);
       std::memcpy(expectedStack, mem_ptr(0x08810000 - 32), 48);
@@ -227,6 +241,8 @@ int main() {
       SwapCtx x{&actual, nullptr, 0x09e6b800};
       swap->fn(x);
       if (expectedTrace != trace ||
+          std::memcmp(expectedData.data(), mem_ptr(0x09f79000),
+                      expectedData.size()) ||
           std::memcmp(original.r, actual.r, sizeof(actual.r)) ||
           original.hi != actual.hi || original.lo != actual.lo ||
           std::memcmp(expectedContext, mem_ptr(0x08801000), 24) ||

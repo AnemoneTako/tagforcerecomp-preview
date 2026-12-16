@@ -42,6 +42,11 @@ def mutation(off, values):
             off,
             tuple(values),
             read(base + 0x111C60, 4),
+            tuple(
+                read(base + 0x10E4EC + owner * 4012 + offset, 4)
+                for owner in range(2)
+                for offset in [0, 12, 16, 0xF8, 0x11C]
+            ),
             read(0x8801000, 24),
             read(values[29], 32),
         )
@@ -89,6 +94,41 @@ def mutation(off, values):
     values[2] = result
     write(0x8801002, bytes([generator.randrange(256)]))
     write(0x8801004, bytes([generator.randrange(256)]))
+    mutation_values = [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        19,
+        20,
+        999,
+        1000,
+        1200,
+        1201,
+        1299,
+        1300,
+        1999,
+        2000,
+        2400,
+        2401,
+        4000,
+        4001,
+        0xE000,
+        1 << 17,
+        0xFFFFFFFF,
+        0x80000000,
+    ]
+    for owner in range(2):
+        for offset in [0, 12, 16, 0xF8, 0x11C]:
+            write(
+                base + 0x10E4EC + owner * 4012 + offset,
+                struct.pack(
+                    "<I", mutation_values[generator.randrange(len(mutation_values))]
+                ),
+            )
     return values
 
 

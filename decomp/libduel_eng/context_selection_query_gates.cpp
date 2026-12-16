@@ -186,7 +186,7 @@ void filterAndPositiveOwnerThenSourceGate(SwapCtx &x) {
   ctx::pair(x, select_fn::SourceGate, context, second);
 }
 /** Require nonzero +E366C(oppositeOwner), then inspect the reloaded owner's
- * unsigned unknownF8 halfword. Accept when its low 13-bit card field is zero.
+ * unsigned unknownF8 halfword. Accept when its low 13 bits are zero.
  */
 void otherThresholdAndPlayerF8Empty(SwapCtx &x) {
   const auto context = x.arg(0);

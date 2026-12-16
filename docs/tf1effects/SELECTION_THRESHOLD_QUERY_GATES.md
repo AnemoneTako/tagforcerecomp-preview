@@ -244,3 +244,14 @@ Actual game execution coverage remains unverified until individually observed.
 Compilation, static registration and compatibility replay do not establish
 callback runtime coverage. The larger contribution stays draft when required
 runtime comparison is missing. Build/replay outcomes are reported separately.
+
+The mutable-player-record extension additionally changes both players' LP,
+hand/deck counts, unknownF8 and state flags inside controlled callees. It
+compares those fields at each original-instruction call boundary and the
+complete surrounding module region at return. Host tests snapshot/restore
+that entire region before comparing original and C++ runs. This tests that
+post-call player data is re-read rather than cached across callee effects.
+The original-instruction oracle still uses the original game instructions;
+only declared callee side effects are controlled.
+
+Both host modes and their undefined-behavior trap builds passed after the mutable-data extension. Independent MIPS comparison passed 61,440 executions at both bases with all 402 instruction offsets visited. Strict MinGW compilation and the official static scanner passed. The combined 100-swap private-mirror executable built successfully; actual runtime coverage is reported in the batch validation summary.

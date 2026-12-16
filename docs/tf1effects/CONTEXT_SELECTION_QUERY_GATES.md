@@ -117,7 +117,7 @@ Boundary observables include all integer registers at each call and return, HI/L
 ### 09E82AE4, OtherThresholdAndPlayerF8Empty
 
 Require nonzero +E366C(oppositeOwner), then inspect the reloaded owner's
-unsigned unknownF8 halfword. Accept when its low 13-bit card field is zero.
+unsigned unknownF8 halfword. Accept when its low 13 bits are zero.
 
 Native call-return sites are module+17308. The complete function spans 112 bytes. The private registration crosswalk has 1 exact association records; no additional effect behavior is inferred.
 
@@ -242,3 +242,14 @@ Actual game execution coverage remains unverified until individually observed.
 Compilation, static registration and compatibility replay do not establish
 callback runtime coverage. The larger contribution stays draft when required
 runtime comparison is missing. Build/replay outcomes are reported separately.
+
+The mutable-player-record extension additionally changes both players' LP,
+hand/deck counts, unknownF8 and state flags inside controlled callees. It
+compares those fields at each original-instruction call boundary and the
+complete surrounding module region at return. Host tests snapshot/restore
+that entire region before comparing original and C++ runs. This tests that
+post-call player data is re-read rather than cached across callee effects.
+The original-instruction oracle still uses the original game instructions;
+only declared callee side effects are controlled.
+
+Both host modes and their undefined-behavior trap builds passed after the mutable-data extension. Independent MIPS comparison passed 61,440 executions at both bases with all 362 instruction offsets visited. Strict MinGW compilation and the official static scanner passed. The combined 100-swap private-mirror executable built successfully; actual runtime coverage is reported in the batch validation summary.
