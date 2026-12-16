@@ -185,7 +185,7 @@ A complete CPU-vs-CPU Free Duel (`python tools/test/tf.py duelo --auto --fim --l
 
 ## Engine knowledge batch 02
 
-Fifty additional complete EU callbacks have original-source and original-MIPS
+Fifty-nine additional complete EU callbacks have original-source and original-MIPS
 caller-contract tests. Contracts, ABI details and reproduction commands are in
 [remaining leaf predicates](../../docs/tf1effects/REMAINING_LEAF_PREDICATES.md),
 [early count gates](../../docs/tf1effects/EARLY_CONTEXT_COUNT_GATES.md),
@@ -193,7 +193,8 @@ caller-contract tests. Contracts, ABI details and reproduction commands are in
 [context query chains](../../docs/tf1effects/EARLY_CONTEXT_QUERY_CHAINS.md),
 [life/count gates](../../docs/tf1effects/EARLY_CONTEXT_LIFE_GATES.md),
 [descriptor queries](../../docs/tf1effects/EARLY_CONTEXT_DESCRIPTOR_QUERIES.md)
-and [source-zone query gates](../../docs/tf1effects/SOURCE_ZONE_QUERY_GATES.md).
+[source-zone query gates](../../docs/tf1effects/SOURCE_ZONE_QUERY_GATES.md)
+and [late owner-query gates](../../docs/tf1effects/LATE_OWNER_QUERY_GATES.md).
 These tests establish the documented bounded contracts. Actual in-game
 execution coverage remains unverified for this batch. Registrations without
 purity/regions are skipped by the engine's differential verifier. Recorded
