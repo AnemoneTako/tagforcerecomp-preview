@@ -49,12 +49,10 @@ constexpr uint32_t kLifePointPanelTexture = 0x09E6AFE8;
 constexpr uint32_t kLifePointDigitUv = 0x09A80AAC;
 constexpr uint32_t kLifePointGlyphUvCompact = 0x09A80AFC;
 constexpr uint32_t kLifePointGlyphUvWide = 0x09A80B4C;
-constexpr uint32_t kSavedProjectionParameters = 0x09E6A48C;
 constexpr uint32_t kSavedDuelMatrices = 0x09E6A4A0;
 
 struct HelpIndexData { uint32_t headingTextTable; };
 struct HelpSceneState { uint8_t unknown00[0x1C]; uint32_t inputMode; };
-struct ProjectionParameters { float fieldOfView, aspect, nearPlane, farPlane; };
 struct LifePointDigit { int32_t nextValue; uint8_t unknown04[12]; };
 struct LifePointCounterState {
     uint8_t unknown00[24];
@@ -65,8 +63,8 @@ struct LifePointCounterState {
     int32_t wide;
 };
 struct LifePointShowState { uint8_t unknown00[16]; int32_t screenX, screenY; };
-struct Matrix4x4 { float row0[4], row1[4], row2[4], row3[4]; };
-static_assert(sizeof(Matrix4x4) == 64, "GE matrix snapshot stride");
+struct Matrix4x4Rows { float row0[4], row1[4], row2[4], row3[4]; };
+static_assert(sizeof(Matrix4x4Rows) == 64, "GE matrix snapshot stride");
 struct DuelMatrixSnapshot {
     Matrix4x4 projection;
     Matrix4x4 view;
