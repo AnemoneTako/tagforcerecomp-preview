@@ -182,3 +182,11 @@ libraries compiled with strict warnings and all 221,184 original-instruction
 cases for their 54 functions passed again. The five earlier leaf callbacks use
 a separate bridge and were unaffected. This does not add implemented functions
 or increase unique test-vector counts in the batch inventory.
+
+The combined 59-swap build completed plain-game Wine replay
+`sessao_20261214_232837` through capture frame 11257. The final BMP was
+byte-identical to the original-only reference and real save-file hashes were
+unchanged. No newly registered callback was reached, so this is compatibility
+evidence and provides no additional runtime callback verification. The official
+session command stopped at the Windows MSYS2 path on Linux; the separate
+MinGW/Wine build/replay is reported with that limitation.
