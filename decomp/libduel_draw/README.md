@@ -37,6 +37,16 @@
 | `GetFieldCursor` (`scene_helpers.cpp`) | `FUN_09a2652c` | Copy the packed field cursor (side, zone, index) with the index made valid for its zone: 0 in zones 12/13, the last card in zones 14/15. |
 | `IsModelAnimationDone`, `RewindModel` (`scene_helpers.cpp`) | `FUN_09a38d30`, `FUN_09a38d80` | Whether a model's animation reached its last frame; select animation 0 and update by zero frames. |
 
+## Notes from reading the generated code
+
+- **Field cursor** (`kFieldCursor`, `0x09E64380`): one halfword, bit 0 the screen side, bits 1..5 the zone, bits 6..15 the index in the zone. `GetFieldCursor` shows that zones 14 and 15 count their cards with `GetSideWord14` / `GetSideWord1C` (the cursor goes to the last card), so those two engine words are card counts of two piles of a player (which piles is not mapped yet). Zones 12 and 13 always use index 0.
+- **Scene mode** (`kSceneModeIndex`, `0x09E6718C`): `SetSceneMode` stores it and, for 0 or more, raises BOOT's request flag with the same number (`kRequestFlags`, `0x08A653B8`, 96 bytes; `ehsys::nid::SetRequestFlag`). `MarkEffectRequests` raises flags 42 and 45. `CloseSceneMode5` sets `kSceneModeStep` (`0x09E671C8`) to 2.
+- **Pile tint** (`SetPileColour`): dims only when the word at `0x09E4D650` is non-zero and bit 4 of the ehsys graphics state word is set.
+- **Model animation**: `IsModelAnimationDone` compares `GetModelFrame` (a float in f0) with `GetModelProperty` (the last frame); `RewindModel` selects animation 0 and updates by a step of 0.0 (an all-zero parameter block).
+- **Projection parameters**: `0x09E6A48C` holds the current projection parameters (`kProjectionParameters`, read by `FUN_09a3844c`); `0x09E6A5A0` is the copy `FUN_09a385c0` saves after the four matrices (`kSavedProjectionParameters`). They used to share one name with two values.
+- **Duplicate swaps (open)**: `camera_matrix.cpp` and `matrix_stack.cpp` both register swaps for the same six functions (`0x09A3844C`, `0x09A3849C`, `0x09A384F8`, `0x09A3856C`, `0x09A385C0`, `0x09A3863C`). Only one of each pair can be active; one set should be removed after comparing them.
+- **Running the replay check**: `tfdecomp.py check --session` runs `tools/test/replay.sh` in MSYS2, which needs `python`. In a plain MSYS shell `/ucrt64/bin` is not on the path; start it with `MSYSTEM=UCRT64` (as the replay of this batch had to be).
+
 ## Verification
 
 The ten scene helpers in `scene_helpers.cpp` pass the static function-start check and compile with `-Wall -Wextra`. They have not been built into the game or exercised in a replay yet, so they are unverified at runtime. `SetSceneMode`, `MarkEffectRequests` and `GetFieldCursor` declare the memory they write and `IsModelAnimationDone` is pure, so these four can be checked with `TF_DECOMP_VERIFY`; the other six write display lists or start a fade and can only be compared by captures.
