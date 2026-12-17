@@ -36,6 +36,12 @@
 | `ResetBoardViewport`, `SetPileColour`, `DrawSpriteAt`, `CursorAlphaTestHook` (`scene_helpers.cpp`) | `FUN_09a1f668`, `FUN_09a20b94`, `FUN_09a22698`, `FUN_09a27214` | Record the board list with a full-screen viewport; tint the card piles dark grey or plain; draw one sprite-sheet rectangle unscaled; switch the cursor model's alpha test. |
 | `GetFieldCursor` (`scene_helpers.cpp`) | `FUN_09a2652c` | Copy the packed field cursor (side, zone, index) with the index made valid for its zone: 0 in zones 12/13, the last card in zones 14/15. |
 | `IsModelAnimationDone`, `RewindModel` (`scene_helpers.cpp`) | `FUN_09a38d30`, `FUN_09a38d80` | Whether a model's animation reached its last frame; select animation 0 and update by zero frames. |
+| `small_helpers_a.cpp` (23) | `0x09A15300`..`0x09A2D8F8` | Module start and archive registration, sorting the module's lookup tables, clearing draw/scene blocks, the scene list walk, keyframe-curve colour, speed tables, the left card panel, texture setup, and the two draw heaps (alloc/free). |
+| `small_helpers_b.cpp` (23) | `0x09A2D908`..`0x09A39150` | The scene-mode state block (`SceneState`, handler table), scene draw bits, scene input and window, the card picture panel, framebuffer-as-texture, matrix scale/translate/transpose and model-view-projection, sounds started or stopped at a frame, duel speed values. |
+| `small_helpers_c.cpp` (22) | `0x09A391A4`..`0x09A764E4` | A handler record, the centred window, stencil list reset, LP/overlay/camera block clears, the card-name banner, a vector tween, storing the view matrix, UI flags, the help-scene close fade, sorting four tables, card-name lookups, the side-to-player map, hand and deck counts. |
+| `small_helpers_d.cpp` (22) | `0x09A764FC`..`0x09A769BC` | Wrappers that turn a screen side into the engine player and ask libduel_eng: extra deck count, field slots and zones, card commands, field-card statistics, the UID search, effect values, zone entries, and two unmapped engine actions. |
+
+New engine NID names used by these four files are declared at the top of each file (`nid_more` / `eng_more`, marked "(guess)" where the meaning is inferred); they should move to `ehsys.h` / `draw_data.h` once reviewed. `0xE32C01D3` is named `GetActiveStepCode` in `small_helpers_a.cpp` and `GetCardCommandQueryMode` in `small_helpers_d.cpp`: one engine word read two ways, meaning not settled.
 
 ## Notes from reading the generated code
 
@@ -49,7 +55,7 @@
 
 ## Verification
 
-The ten scene helpers in `scene_helpers.cpp` pass the static function-start check and compile with `-Wall -Wextra`. They have not been built into the game or exercised in a replay yet, so they are unverified at runtime. `SetSceneMode`, `MarkEffectRequests` and `GetFieldCursor` declare the memory they write and `IsModelAnimationDone` is pure, so these four can be checked with `TF_DECOMP_VERIFY`; the other six write display lists or start a fade and can only be compared by captures.
+The ten scene helpers in `scene_helpers.cpp` and the 90 functions in `small_helpers_a..d.cpp` pass the static function-start check (100 new swaps, no errors) and the full build. None of the 100 has been exercised in a replay yet, so they are unverified at runtime. `SetSceneMode`, `MarkEffectRequests` and `GetFieldCursor` declare the memory they write and `IsModelAnimationDone` is pure, so these four can be checked with `TF_DECOMP_VERIFY`; the other six write display lists or start a fade and can only be compared by captures.
 
 Chosen from `tools/decomp/decomp_cobertura.sh` on the Free Duel session `sessao_20261014_205658` (frames 0..6000): 426 of the module's functions run there; these are the hottest tiny ones. A complete Free Duel played by the CPU on both sides (`python tools/test/tf.py duelo --auto --fim --lento`) ends identically with and without the swaps (frame 28926, J0 = 0 LP, J1 = 800 LP, turn 24). `TF_DECOMP_VERIFY` was not run clean on this module yet: the verify run of the recorded session diverges on a `libtitle.InitTitleList` mismatch before the duel starts, and the duel route of `tf.py` did not finish under verify.
 
